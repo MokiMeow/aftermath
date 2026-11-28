@@ -18,7 +18,7 @@ Aftermath protects the original purchase intent, supplier evidence, current buye
 | Model proposal | Exact action/incident schema, typed-objective allowlist, bounded loop and no shell/tool access |
 | Public replay | Browser-memory interaction, no operator credential or executor request; desktop/mobile behavior checked |
 
-The v0.3.0 Windows/Python 3.13 suite passed **191 tests**, with zero skips and Ruff clean. [Current local receipt](../results/regression-v030-receipt.json). The submitted revision's 165-test observations remain preserved: [local receipt](../results/regression-v3-receipt.json), [Windows CI receipt](../results/regression-v3-ci-receipt.json).
+The v0.3.0 Windows/Python 3.13 suite passed **192 tests**, with zero skips and Ruff clean. [Current local receipt](../results/regression-v030-receipt.json). The submitted revision's 165-test observations remain preserved: [local receipt](../results/regression-v3-receipt.json), [Windows CI receipt](../results/regression-v3-ci-receipt.json).
 
 ## Runtime and model boundaries
 
