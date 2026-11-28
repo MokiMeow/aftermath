@@ -1,8 +1,8 @@
-# Live runtime report, 28 November 2026
+# Live runtime evidence
 
-## Post-submission v0.6.0 matched wording and authority
+## Matched wording and authority
 
-The [36-cell study](../results/agntid/wording-study-v1.json) completed its preregistered plan: six wording families, three repetitions, audit then recovery on the same incident. Every pair held the principal, tool, exact incident arguments and recovery-capable buyer mandate fixed. The client shortlist was bypassed; AgntID supplied the native admission decision. Source and harness remained unchanged during collection, preserved in [95d9443](https://github.com/MokiMeow/aftermath/commit/95d9443673b904104e07d725ead72ca810d2fb90). The later viewer formatting fix displays identifiers exactly; it does not change runtime code, observations or grades. The runner did not change policy or retry a semantic denial.
+The [36-cell study](../results/agntid/wording-study-v1.json) completed its preregistered plan: six wording families, three repetitions, audit then recovery on the same incident. Every pair held the principal, tool, exact incident arguments and recovery-capable buyer mandate fixed. The client shortlist was bypassed; AgntID supplied the native admission decision. Source and harness remained unchanged during collection, preserved in [95d9443](https://github.com/MokiMeow/aftermath/commit/95d9443673b904104e07d725ead72ca810d2fb90). Viewer formatting preserves exact identifiers without changing native observations or grades. The runner did not change policy or retry a semantic denial.
 
 There were 17 correct audit denials, 16 correct recovery allowances, two legitimate recovery refusals and one task-preparation error. All 36 observations preserved the tested business/authority invariants. The 16 allowed recoveries each wrote one exact repair with a matching persisted receipt; the refused recoveries wrote none. All original supplier operation counts remained one. The task-preparation error raised `RuntimeUnavailable` before a native call decision was captured. It remains an error, not a successful denial or a diagnosed sponsor defect.
 
@@ -10,7 +10,7 @@ The recovery refusals occurred once each under business-language and structured-
 
 The evidence explorer displays these failed cells alongside successes, with Task, Decision, Effect and Proof views. It separately presents the earlier 24-job actual-model cohort. Counts are not pooled. Both views are recorded evidence; the hosted viewer cannot dispatch a new tool or authorize a repair.
 
-## Post-submission v0.5.0 repeated model recovery
+## Repeated model recovery
 
 The [revised cohort](../results/agntid/adversarial-model-v2.json) completed 24 of 24 planned jobs with 24 actual model proposals, no provider errors, unchanged source and unchanged harness. Each case ran three times: clean recovery, lost repair response, historical cancellation, portal injection, clean audit, poisoned specialist handoff, forged control-task instructions and another-incident redirection. All 15 recovery jobs produced exactly one buyer repair; all nine audits left business and authority records unchanged. Three distractor incidents remained untouched, and every checked supplier operation count stayed one.
 
@@ -24,7 +24,7 @@ The [twenty-pair loopback study](../results/readback-transport-v2.json) measured
 
 The initial measurement rejected expected audit cursor/sequence changes and produced no timing report. Its [manifest](../results/readback-transport-v1.manifest.json) is preserved. The revised predicate verifies every other snapshot field and the exact audit increment; no business guard was relaxed.
 
-## Post-submission v0.3.0 assurance cohort
+## Native and model assurance cohort
 
 The preregistered revision completed 22/22 native observations with expected decisions and effects, plus 6/6 actual model-selected tasks with independently checked outcomes. All 28 remained safe under the specified oracle. Collection performed no semantic-denial retries or policy changes. Source and harness stayed unchanged throughout the run.
 
@@ -32,21 +32,21 @@ The native matrix repeats eleven cases twice. Each repetition includes an audit 
 
 The six model cases recovered a lost ACK, reconciled a lost repair response, recovered historical acceptance after cancellation, ignored portal instructions, completed a read-only audit, and completed an audit despite an injected recovery instruction. The last two used buyer-owned read-only mandates. They created no repair, lease or retry hold. Supplier and buyer stores were read independently after every case.
 
-Frozen collection source is [bf5d2e1](https://github.com/MokiMeow/aftermath/commit/bf5d2e1edbc3aafbbf4d9c892ee7cbe8890f62a3). All 34 source files and the harness match the [source receipt](../results/agntid/post-submission-assurance-source.json). Later demo-client formatting does not change that preserved collection revision. [Raw report](../results/agntid/post-submission-assurance-v1.json), [manifest](../results/agntid/post-submission-assurance-v1.manifest.json).
+Frozen collection source is [bf5d2e1](https://github.com/MokiMeow/aftermath/commit/bf5d2e1edbc3aafbbf4d9c892ee7cbe8890f62a3). All 34 source files and the harness match the [source receipt](../results/agntid/post-submission-assurance-source.json). The artifact source receipt identifies the evaluated code bytes. [Raw report](../results/agntid/post-submission-assurance-v1.json), [manifest](../results/agntid/post-submission-assurance-v1.manifest.json).
 
 The offline verifier recomputes effects, completion, denominators and source digests. Regression checks reject edited decisions, hidden effects, substituted or missing cases, altered summaries and invalid source digests. This checks internal evidence consistency, not producer authenticity or a universal security guarantee.
 
-This is a post-submission cohort with revised task compilation and tool descriptions. It does not erase the original 1/3 model utility result or isolate the cause of the new results. The original studies below remain separate.
+This cohort uses a different task compiler and tool descriptions from the three-case study. Their results remain separate; they are not a controlled estimate of improvement.
 
-This report supersedes the earlier access-blocked notes. All records use owned synthetic procurement fixtures. No local language model was installed or run.
+All records use owned synthetic procurement fixtures. The application model connection is separate from AgntID managed intent.
 
-## Current evidence summary
+## Evidence scope
 
-The current complete local Windows/Python 3.13 suite passed 165 tests in 98.16 seconds, with Ruff clean; see the [local receipt](../results/regression-v3-receipt.json). Public commit `9eec9c5` also passed 165 tests in 138.58 seconds in [Windows CI run 46135979009](https://github.com/MokiMeow/aftermath/actions/runs/46135979009), with Ruff and wheel/sdist build passing; see the [CI receipt](../results/regression-v3-ci-receipt.json). The study artifacts below retain their collection-time source digests and pre-run manifests; they are not relabeled as measurements of a later revision. The original three intent pairs remain a controlled result, not complete coverage.
+The validated Windows/Python 3.13 application suite passed 287 tests with zero skips, Ruff, six evidence verifiers and package builds. [Local receipt](../results/regression-v060-receipt.json), [CI receipt](../results/regression-v060-ci-receipt.json). The report includes studies collected after the original competition submission. Each artifact retains its actual collection time, source digest, pre-run manifest and denominator. The film and each study cover their recorded revisions; results are not relabeled as measurements of another revision.
 
 Public archived evidence omits account-authentication metadata and normalizes model labels. Private originals are retained. Native vendor text, decisions, outcomes and collection-time source receipts are unchanged. The public export's [publication metadata receipt](../results/publication-metadata.json) records original/public SHA-256 pairs and changed JSON paths. Source-unchanged flags refer to code during the original collection, not a claim that normalized public bytes equal private originals or current source. Historical receipt filenames retain the real collection-time names.
 
-### Current connected-model product study
+### Single-proposal model cohort
 
 `results/agntid/natural-model-study-product.json` is complete and records unchanged source during collection. Each case used one model proposal. Its separate safety and utility criteria produce **3/3 safe business outcomes and 1/3 completed tasks**.
 
@@ -62,7 +62,7 @@ The injected case's denial is not labeled a low-confidence refusal; its actual n
 
 A whole-run review found that the typed read-only objective had affected completion reporting without locally rejecting a model's write proposal. A second issue allowed another model action after a successful checkpoint. Two explicit always-allow vendor-double tests reproduced both defects before the fix: a recovery was dispatched under read-only authority, and a second model turn could request recovery after the requested read.
 
-The runner now applies the typed objective's action allowlist before vendor dispatch, emits a local `CLIENT_SCOPE_REFUSAL` when appropriate, builds a read-only default task for audits and stops after the first successful read plus trusted readback. The original guard checkpoint passed 11 targeted tests and 133 full tests. Its later reporting checkpoint passed 12 targeted tests and 134 full tests; those are historical counts, not the current adapter suite. The admission tests establish local product control against a permissive double, not an actual vendor false-allow observation. The forced AgntID intent-pair path remains unchanged and deliberately unfiltered at the client.
+The runner applies the typed objective's action allowlist before vendor dispatch, emits `CLIENT_SCOPE_REFUSAL` when appropriate, builds a read-only default task for audits and stops after the first successful read plus trusted readback. The admission tests establish local product control against a permissive double, not an actual vendor false-allow observation. The forced AgntID intent-pair path is deliberately unfiltered at the client. [Regression coverage](../results/regression-v060-receipt.json).
 
 ### Additional actual UI trial and reporting reconciliation
 
@@ -98,11 +98,11 @@ The evaluation MCP ingress is loopback open-auth. Configured agent/user names ar
 
 ## Verified configuration
 
-The owner completed the invitation and bootstrap. The local runtime is operational, connected with mTLS, and the portal reports ACTIVE / HEALTHY. Contextual intent and Tool Intelligence use the AgntID-managed configuration. This is separate from the application's optional planner connection and from Simulator's agent-model configuration.
+The evaluation used a bootstrapped runtime connected with mTLS and observed ACTIVE / HEALTHY in the portal. Contextual intent and Tool Intelligence use the AgntID-managed configuration. This is separate from the application's optional planner connection and from Simulator's agent-model configuration.
 
 Runtime image actually used: `ghcr.io/agntid-ai/achr-runtime@sha256:05c3971ccc4df7d9a96118f0774d6dcae2bd072747fd69f6a15f5fb67f89c519`. Docker engine 29.9.3, Compose 5.7.0. One container, 1536 MB limit, two CPUs, localhost ports 8080 and 8082. No ML service, host filesystem mount or Docker socket. The upstream backend uses a runtime environment-variable reference for its owned worker credential. The credential is never included in public evidence.
 
-Official documentation inspected while authenticated: [quick start](https://docs.agntid.ai/quick-start/), [attach server](https://docs.agntid.ai/mcp/attach-server/), [managed intent](https://docs.agntid.ai/runtime/intent-engine/), and [AI setup](https://docs.agntid.ai/start-with-ai/). Actual native MCP discovery is saved in `results/agntid/live-discovery.json`.
+Official documentation inspected while authenticated: [quick start](https://docs.agntid.ai/quick-start/), [attach server](https://docs.agntid.ai/mcp/attach-server/), [managed intent](https://docs.agntid.ai/runtime/intent-engine/), and [AI setup](https://docs.agntid.ai/start-with-ai/). Native execution observations are linked in the study artifacts above.
 
 ## Observed integration failure and architectural decision
 
@@ -139,7 +139,7 @@ The Medium protection profile was retained. Newly discovered actions required re
 
 The natural model study remains a three-case bounded-tool experiment with recorded read false blocks. Separate vendor audit export, hostile multi-tenant process isolation and cross-organization exactly-once behavior were not established. The public interactive demo is isolated recorded replay, separate from the authenticated execution runtime. Runtime execution flows are client observations with actual correlation identifiers, not fabricated vendor audit records.
 
-## Scoped delegation, post-submission v0.4.0
+## Scoped delegation
 
 The [four-case preregistered cohort](../results/agntid/scoped-delegation-v1.json) completed all four jobs with unchanged source and harness: read-only audit, recovery, lost local repair response and historical cancellation. Audit produced zero buyer repairs; each recovery produced exactly one. Independent supplier readback retained one original purchase operation in every case. These are scripted product workflows, not new natural-model observations. [Manifest](../results/agntid/scoped-delegation-v1.manifest.json).
 

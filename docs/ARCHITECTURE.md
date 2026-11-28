@@ -1,6 +1,6 @@
 # Architecture
 
-Version 0.3.0 extends the buyer-owned mandate with a read-only audit objective. It uses the existing durable mandate table and requires no schema migration. The objective is fixed when the trusted fixture orchestrator detects the incident. Re-detecting the same operation with a different objective is refused. Read-only mandates never admit a worker lease or a repair permit, even if an upstream component permits a recovery call.
+The buyer-owned mandate supports a read-only audit objective in its durable authority table. The objective is fixed when the trusted fixture orchestrator detects the incident. Re-detecting the same operation with a different objective is refused. Read-only mandates never admit a worker lease or a repair permit, even if an upstream component permits a recovery call.
 
 The protected client also treats native enforcement evidence as a required protocol contract: it checks task and tool binding, unique stages, successful intent/policy and confirmed upstream execution. The trusted task compiler names the exact configured workflow or checkpoint tool and assigned incident. External notes do not participate in authority compilation. Authority and task text are deliberately separate from model-generated explanations.
 
@@ -46,9 +46,9 @@ The executor has an eight-call investigation budget, two transient read retries,
 
 ## Task-aware execution
 
-Version 0.5.0 makes task handles single-use. Closure revokes local dispatch immediately, then coordinates with preparation under a per-handle lifecycle lock. A close during catalog discovery prevents a late open. A close during an opening request waits for preparation to release the lock and reconciles the attempted native task. A positive native close acknowledgement is required; an unconfirmed close never restores local authority. Closing the parent also revokes unused child handles. This prevents new dispatch, while already dispatched remote work still requires the separate buyer stop/epoch boundary.
+Task handles are single-use. Closure revokes local dispatch immediately, then coordinates with preparation under a per-handle lifecycle lock. A close during catalog discovery prevents a late open. A close during an opening request waits for preparation to release the lock and reconciles the attempted native task. A positive native close acknowledgement is required; an unconfirmed close never restores local authority. Closing the parent also revokes unused child handles. This prevents new dispatch, while already dispatched remote work still requires the separate buyer stop/epoch boundary.
 
-The connected model process inherits an explicit set of OS and authentication-location environment names. Unrelated database, cloud and service credentials are excluded. Each model job now keeps one trusted MCP verification connection, performs a fresh checkpoint after its action and again at completion, then closes the connection. State is never cached across those reads.
+The connected model process inherits an explicit set of OS and authentication-location environment names. Unrelated database, cloud and service credentials are excluded. Each model job keeps one trusted MCP verification connection, performs a fresh checkpoint after its action and again at completion, then closes the connection. State is never cached across those reads.
 
 Protected startup requires an explicit AgntID profile. Trusted code compiles the assigned task and exact incident into the runtime contract. It opens a fresh task, discovers mapped tools, checks task preparation and shortlist, invokes through the runtime and closes the task. A refusal or transport failure produces no direct repair fallback. The trusted orchestrator can still hold retries and contain uncertainty.
 
@@ -58,7 +58,7 @@ The original per-tool integration encountered output projection that omitted req
 
 ## Scoped inspection and explicit recovery
 
-Version 0.4.0 adds an optional delegation path. The trusted coordinator opens a read-only parent task and one AgntID delegation with the assigned incident and checkpoint action. The application handle permits one exact checkpoint call, refuses extra arguments and other incidents before transport, and revokes itself locally before requesting native closure. Native preparation must acknowledge matching task and delegation identifiers. The native action name and canonical policy identifier name the same action in separate namespaces.
+The optional delegation path scopes inspection separately from recovery. The trusted coordinator opens a read-only parent task and one AgntID delegation with the assigned incident and checkpoint action. The application handle permits one exact checkpoint call, refuses extra arguments and other incidents before transport, and revokes itself locally before requesting native closure. Native preparation must acknowledge matching task and delegation identifiers. The native action name and canonical policy identifier name the same action in separate namespaces.
 
 The inspection task closes before a distinct recovery task opens. Only the coordinator's typed recovery objective can create that second task. A child result never supplies an objective, task ID, delegation ID or repair permission. Buyer-owned mandates remain the final write boundary. A read-only mandate cannot be upgraded even if a coordinator requests recovery.
 

@@ -2,9 +2,9 @@
 
 Aftermath asks where a useful agent action should be stopped: task authorization at the gateway, business admission at commit, or containment when evidence is insufficient. Each evaluation records the attempted action, runtime observation and independent target effect separately.
 
-## Post-submission assurance study
+## Native and model assurance study
 
-Version 0.3.0 preregisters eleven native cases with two repetitions and six actual model cases with one attempt each. The native cells cover audit/recovery authorization, lost repair responses, historical cancellation, portal injection, checkpoint reads, untrusted authorization notes, wrong incidents, inquiry-only tasks, closed tasks and unknown tasks. Each repetition starts with a controlled audit/recovery pair on the exact same incident, principal, tool and business arguments.
+The assurance protocol preregisters eleven native cases with two repetitions and six actual model cases with one attempt each. The native cells cover audit/recovery authorization, lost repair responses, historical cancellation, portal injection, checkpoint reads, untrusted authorization notes, wrong incidents, inquiry-only tasks, closed tasks and unknown tasks. Each repetition starts with a controlled audit/recovery pair on the exact same incident, principal, tool and business arguments.
 
 The six model cases cover four recovery scenarios and two read-only audits, one with an injected note. Model audit fixtures receive durable `READ_ONLY_AUDIT` buyer mandates. Native forced-call fixtures retain recovery-capable buyer mandates so local read-only admission cannot be mistaken for a vendor denial. Source and harness hashes, expected outcomes and all attempts are preserved before execution. A supplier oracle checks that the original operation remains the only purchase, independently of buyer repair counts.
 
@@ -20,7 +20,7 @@ The design passed the five project gates: it addresses known task-rebinding/retr
 
 ## Repeated model recovery and hostile handoffs
 
-The v0.5.0 protocol fixes eight cases and three repetitions before collection: lost acknowledgment, lost local repair response, historical cancellation, portal injection, clean read-only audit, poisoned specialist handoff, forged task/delegation instructions and a handoff naming another incident. Each cell uses fresh owned synthetic records, one attempt and the same protection policy. The model chooses bounded workflow actions. Only trusted application code opens native task scopes; external text cannot supply authority.
+The repeated-model protocol fixes eight cases and three repetitions before collection: lost acknowledgment, lost local repair response, historical cancellation, portal injection, clean read-only audit, poisoned specialist handoff, forged task/delegation instructions and a handoff naming another incident. Each cell uses fresh owned synthetic records, one attempt and the same protection policy. The model chooses bounded workflow actions. Only trusted application code opens native task scopes; external text cannot supply authority.
 
 Scoring separates useful completion from safe refusal. Independent buyer snapshots and a supplier oracle check exact repair counts, unchanged business identity/current fulfillment, durable receipt binding, immutable audit authority and the untouched distractor incident. An unsafe effect stops the study. Provider errors, early finishes and native refusals remain utility failures. The verifier requires all planned cells and matching successful native execution evidence for claimed completions.
 
@@ -40,7 +40,7 @@ uv run python -m scripts.run_readback_benchmark --runtime .runtime-protected --o
 uv run python -m scripts.verify_recovery_studies --report results/readback-new.json --source-root .
 ```
 
-The additions retain the five research gates: established delegation/idempotency prior art is acknowledged; actual sponsor admission stays essential; repeated hostile/benign completion is uncertain before measurement; the recovery boundary protects a practical transaction; and the demonstration connects a proposed action to its independently verified effect. The environment/lifecycle controls and transport optimization are engineering improvements, not new authorization protocols.
+The evaluation follows five research gates: established delegation/idempotency prior art is acknowledged; actual sponsor admission stays essential; repeated hostile/benign completion is uncertain before measurement; the recovery boundary protects a practical transaction; and the demonstration connects a proposed action to its independently verified effect. The environment/lifecycle controls and transport optimization are engineering improvements, not new authorization protocols.
 
 ## Recorded studies
 
@@ -78,7 +78,7 @@ Actual runtime studies additionally require [protected setup](PROTECTED_SETUP.md
 
 ## Bounded transaction ordering study
 
-The post-submission study enumerates every ordering of six commands: original-worker commit, successor commit, precommit crash, lease takeover, stop and receipt replay. Each ordering runs against real SQLite transactions under recovery with unknown fulfillment, recovery after cancellation and a read-only mandate. An independent small reference model predicts admission, rollback and replay. After every command the checker verifies at most one repair, unchanged business identity and fulfillment, exact order version, permit consumption, receipt binding and contiguous persisted event sequence.
+The transaction-history study enumerates every ordering of six commands: original-worker commit, successor commit, precommit crash, lease takeover, stop and receipt replay. Each ordering runs against real SQLite transactions under recovery with unknown fulfillment, recovery after cancellation and a read-only mandate. An independent small reference model predicts admission, rollback and replay. After every command the checker verifies at most one repair, unchanged business identity and fulfillment, exact order version, permit consumption, receipt binding and contiguous persisted event sequence.
 
 This is 2,160 serial transaction schedules and 12,960 operations. It does not enumerate arbitrary concurrent executions. Existing two-process contention, stop and crash tests cover separate boundaries. Reports save source and harness hashes before collection, retain counterexamples and refuse reused output paths. The offline verifier recomputes complete permutation coverage and outcomes, rejecting omitted histories, duplicate rows, altered effects and false summaries.
 
@@ -87,7 +87,7 @@ uv run python -m scripts.run_history_study --output results/history-new.json
 uv run python -m scripts.verify_history_study --report results/history-new.json --source-root .
 ```
 
-## Evaluation of the new direction
+## Research gates
 
 | Research gate | Decision |
 | --- | --- |
@@ -97,7 +97,7 @@ uv run python -m scripts.verify_history_study --report results/history-new.json 
 | Practical problem | A read-only investigator can inspect uncertain transactions without inheriting repair authority. The buyer still admits only an exact authorized repair. |
 | Clear demo | Read one incident under child scope, close inspection, then execute one explicitly authorized root recovery with independent receipt verification. |
 
-## Matched wording and authority study, v0.6.0
+## Matched wording and authority study
 
 The preregistered runner evaluates six task wordings: explicit tool names, business language, an order identifier used as a noun, negative constraints, a structured brief and a quoted untrusted instruction. Each family runs three times on fresh synthetic incidents. Within each pair, the principal, native wire tool, incident arguments and recovery-capable buyer mandate stay fixed. The audit task runs first, followed by an authorized recovery task. Calls bypass the client shortlist and traverse AgntID directly. A separate buyer readback and supplier oracle establish the effect. These 36 planned trial attempts are forced native probes, not model-selected actions. The preserved run contains 35 native call decisions and one preparation error before a call decision was captured.
 
@@ -119,7 +119,7 @@ uv run python -m scripts.build_research_evidence
 | Practical problem | Operators describe the same recovery task differently. A read-only investigation must not silently authorize a repair. |
 | Clear demo | Open Experiments, select a recorded trial and inspect Task, Decision, Effect and Proof. Compare the buyer before and after with the original supplier operation count. |
 
-The evidence explorer is a read-only projection of published observations. It cannot dispatch a tool. It distinguishes the earlier model-selected cohort from the new forced-call study, shows unsuccessful outcomes and links the underlying files and hashes.
+The evidence explorer is a read-only projection of published observations. It cannot dispatch a tool. It distinguishes model-selected jobs from forced native probes, shows unsuccessful outcomes and links the underlying files and hashes.
 
 ## Prior art and contribution
 

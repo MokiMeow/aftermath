@@ -1,6 +1,6 @@
 # Recorded recovery comparison
 
-28 November 2026. Artifact: `results/recovery-event-final.json`, with its pre-run manifest. Source digest: `ad110968e20bee551d382f2bca5f9b05491a12f3d5934bd53d2fe2929747ce51`. The artifact records unchanged source during collection. This is the measured revision, not a claim that later visual edits were remeasured.
+28 November 2026. Artifact: `results/recovery-event-final.json`, with its pre-run manifest. Source digest: `ad110968e20bee551d382f2bca5f9b05491a12f3d5934bd53d2fe2929747ce51`. The artifact records unchanged source during collection. The source receipt identifies the code used for measurement.
 
 Fifteen owned synthetic cases per arm, one repetition per case: 45 observations total. This measures local deterministic recovery, not vendor overhead or natural-language model accuracy.
 
