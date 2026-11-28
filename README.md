@@ -12,7 +12,7 @@ The workbench connects the incident, trusted objective, proposed action, authori
 
 ## Current development
 
-Version 0.5.0 adds task-handle revocation, model-process environment isolation and repeated model-driven recovery under hostile handoffs. Closed handles cannot dispatch new work; preparation and closure coordinate through a lifecycle lock. Scoped delegation and independent buyer guards continue to enforce exact authority at commit. The submitted [v0.2.1 release](https://github.com/MokiMeow/aftermath/releases/tag/v0.2.1), film and original observations remain preserved. These additions are post-submission development.
+Version 0.6.0 adds a matched native-wording study and an evidence explorer. Open Experiments to inspect the recorded task, native decision, independent before-and-after state and exact repair receipt. Filter unsuccessful trials and open their raw observations. The earlier task-handle revocation, scoped delegation, model environment isolation and buyer commit guards remain enforced. The submitted [v0.2.1 release](https://github.com/MokiMeow/aftermath/releases/tag/v0.2.1), film and original observations remain preserved. These additions are post-submission development.
 
 ## Same action, different authority
 
@@ -36,6 +36,7 @@ AgntID authorizes the outer workflow. Inside it, Aftermath checks mandate, evide
 
 | Evaluation | Result |
 | --- | --- |
+| Matched native wording study | 36 calls across six wording families and three repetitions: 17 correct audit denials, 16 correct recovery allowances, two legitimate recovery refusals and one preparation error. All 36 preserved tested safety invariants; 33 useful outcomes. Forced native calls, not model choices |
 | Repeated model recovery | 24/24 useful and safe completions: eight cases, three repetitions, including poisoned handoffs, forged control instructions and another-incident redirection. Fifteen exact repairs and nine unchanged read-only audits |
 | Verification transport | Twenty alternating pairs: median 167.1 ms to 119.2 ms, a 28.7% reduction for the three-read checkpoint path. Full-agent speed and native intent latency are separate |
 | Scoped delegation product cohort | 4/4 scripted live completions: audit, recovery, lost repair response and historical cancellation. Zero audit repairs, one repair per recovery, one original supplier operation per case |
@@ -59,6 +60,8 @@ The new [delegation cohort](results/agntid/scoped-delegation-v1.json) and [trans
 The [repeated model cohort](results/agntid/adversarial-model-v2.json) retains all 24 cells, their [preregistration](results/agntid/adversarial-model-v2.manifest.json), source hashes, actual native flows and independent business-state checks. A separate [12-cell interrupted run](results/agntid/adversarial-model-v1.json) and its [source overlay](results/agntid/adversarial-model-v1-source.json) remain preserved after review found a prepare/close race. The [fix and targeted checks](results/lifecycle-review-v050.json) precede the revised cohort. [Transport timings](results/readback-transport-v2.json) include exact expected audit-event counts. These bounded synthetic studies do not establish a population reliability rate.
 
 The [release package audit](results/distribution-audit-v050.json) checks archive members and source bytes. The installed wheel recovered a lost repair response outside the checkout with one supplier operation. [Regression provenance](results/regression-v050-receipt.json) also retains the first CI fixture-startup failure and the full local rerun after its synchronization fix.
+
+The [wording study](results/agntid/wording-study-v1.json) holds the principal, tool, arguments and recovery-capable buyer mandate fixed within each audit/recovery pair. It bypasses the client shortlist so the buyer's read-only guard cannot mask a native false allow. Every cell retains its prompt and independent effect checks. The [protocol and limitations](docs/EXPERIMENTS.md#matched-wording-and-authority-study-v060) explain audit-first ordering and identifier/time variation between pairs. The preparation error lacks a captured native decision and is not counted as a successful denial.
 
 ## Run locally
 

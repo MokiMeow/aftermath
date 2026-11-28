@@ -1,6 +1,6 @@
 [project]
 name = "aftermath-recovery"
-version = "0.5.0"
+version = "0.6.0"
 description = "Evidence-bound recovery of ambiguous procurement acknowledgments"
 requires-python = ">=3.12"
 dependencies = [

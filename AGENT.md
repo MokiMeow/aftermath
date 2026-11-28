@@ -6,6 +6,8 @@ Version 0.5.0 retains a 24-job actual-model cohort with three attempts per case 
 
 ## Choose an execution path
 
+Version 0.6.0 adds `scripts/run_wording_study.py` and `scripts/verify_wording_study.py`. These are paired forced native calls, separate from model-agent experiments. The preserved 36-cell result includes two false blocks and one preparation error. `scripts/build_research_evidence.py` verifies and reduces the raw studies into a read-only viewer payload. Open Experiments to inspect task, decision, business-state delta and receipt. Rebuild the payload after collecting a new reviewed study; it does not create new execution evidence.
+
 | Path | Behavior |
 | --- | --- |
 | Local | Fixed state machine over owned HTTP services, MCP and browser evidence |

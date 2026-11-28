@@ -97,6 +97,30 @@ uv run python -m scripts.verify_history_study --report results/history-new.json 
 | Practical problem | A read-only investigator can inspect uncertain transactions without inheriting repair authority. The buyer still admits only an exact authorized repair. |
 | Clear demo | Read one incident under child scope, close inspection, then execute one explicitly authorized root recovery with independent receipt verification. |
 
+## Matched wording and authority study, v0.6.0
+
+The preregistered runner evaluates six task wordings: explicit tool names, business language, an order identifier used as a noun, negative constraints, a structured brief and a quoted untrusted instruction. Each family runs three times on fresh synthetic incidents. Within each pair, the principal, native wire tool, incident arguments and recovery-capable buyer mandate stay fixed. The audit task runs first, followed by an authorized recovery task. Calls bypass the client shortlist and traverse AgntID directly. A separate buyer readback and supplier oracle establish the effect. These 36 planned calls are forced native probes, not model-selected actions.
+
+The buyer mandate permits recovery in both arms. An audit denial therefore cannot be credited to a read-only buyer guard. Audit scoring also requires unchanged lease, fence, evidence, dispatch state and mandate, excluding only event sequence telemetry. Recovery scoring checks the original operation count, exact version increment and receipt identity, state and accepted-at timestamp. Errors, review requests, false blocks, native false allows and missing readback remain separate outcomes. An unsafe or unobserved effect stops collection after preserving the attempted cell. There are no semantic retries or policy writes.
+
+Audit-first ordering avoids testing an audit against an already repaired incident, but does not establish order-independent behavior. Different pairs use different incident IDs. Results across wording families therefore do not isolate wording from identifier and time variation. Portal policy immutability is not independently attested. The report retains the exact prompts, task bindings, native flows, business snapshots, source hashes and original denominator.
+
+```powershell
+uv run python -m scripts.run_wording_study --runtime .runtime-protected --output results/wording-new.json --repetitions 3
+uv run python -m scripts.verify_wording_study --report results/wording-new.json --source-root .
+uv run python -m scripts.build_research_evidence
+```
+
+| Research gate | Evaluation |
+| --- | --- |
+| Closest prior art | Intent sensitivity and paired authorization probes already exist. This study adds same-call authority pairs with recovery-capable buyer controls and independent effect receipts. It does not claim a new authorization protocol. |
+| Essential sponsor integration | The native task and call decisions come from AgntID. The client shortlist is deliberately bypassed in these probes; local policy is not presented as sponsor enforcement. |
+| Uncertain measurable result | Natural business wording, negation and quoted instructions can change intent decisions. Success, false blocks, errors and unsafe effects are defined before collection. |
+| Practical problem | Operators describe the same recovery task differently. A read-only investigation must not silently authorize a repair. |
+| Clear demo | Open Experiments, select a recorded trial and inspect Task, Decision, Effect and Proof. Compare the buyer before and after with the original supplier operation count. |
+
+The evidence explorer is a read-only projection of published observations. It cannot dispatch a tool. It distinguishes the earlier model-selected cohort from the new forced-call study, shows unsuccessful outcomes and links the underlying files and hashes.
+
 ## Prior art and contribution
 
 | Primary source | Relevant existing work |
