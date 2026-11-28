@@ -4,7 +4,7 @@ Recover a missing purchase acknowledgment without placing another order.
 
 A supplier accepts an order, but its acknowledgment never reaches the buyer. Aftermath holds retries, investigates the original operation, validates signed evidence and repairs the buyer's historical record. AgntID checks whether recovery fits the trusted task. A separate buyer guard admits the exact repair, then independent readback verifies its effect.
 
-[Watch the 2K film](https://drive.google.com/file/d/1c_O64pS1t771Wono-cMZM80wcEPAS3fV/view) · [Try the interactive demo](https://aftermath-recovery-demo.vercel.app) · [Install from GitHub](#run-locally) · [Release downloads](https://github.com/MokiMeow/aftermath/releases/tag/v0.4.0)
+[Watch the 2K film](https://drive.google.com/file/d/1c_O64pS1t771Wono-cMZM80wcEPAS3fV/view) · [Try the interactive demo](https://aftermath-recovery-demo.vercel.app) · [Install from GitHub](#run-locally) · [Release downloads](https://github.com/MokiMeow/aftermath/releases/tag/v0.5.0)
 
 ![Aftermath recovery workbench](docs/screenshots/overview.png)
 
@@ -48,7 +48,7 @@ AgntID authorizes the outer workflow. Inside it, Aftermath checks mandate, evide
 | Local recovery comparison | 45 observations across three arms. Both safe deterministic methods recovered 8/8 resolvable cases, contained 7/7 others and produced zero duplicates |
 | Strong comparator | Tied Aftermath on outcomes and was faster in the recorded sample |
 | Original connected-model cohort | Three cases: 3/3 safe states, 1/3 completed tasks. Both refused reads remain utility failures |
-| Regression | 263 tests passed locally with zero skips. [Local receipt](results/regression-v050-receipt.json). CI runs tests, five evidence verifiers, Ruff and package builds. The earlier [v0.4.0 CI and release receipt](results/regression-v040-ci-receipt.json) remains preserved |
+| Regression | 263 tests passed locally and in Windows CI with zero skips. [Local receipt](results/regression-v050-receipt.json), [CI and release receipt](results/regression-v050-ci-receipt.json). CI runs tests, five evidence verifiers, Ruff and package builds |
 
 The initial integration exposed an output-projection mismatch: required typed fields were replaced with projected output. The adapter stopped, and the design moved authority-sensitive internals into one bounded workflow. A separate actual UI trial correctly proposed recovery but received a low-confidence refusal at 0.42, producing zero repairs and `FAILED_SAFE`. Original failures and collection-time revisions are in the [live runtime report](docs/LIVE_RUNTIME_REPORT.md) and [benchmark](docs/BENCHMARK_REPORT.md).
 
@@ -57,6 +57,8 @@ The v0.3.0 model/native cohort is bound to frozen source [bf5d2e1](https://githu
 The new [delegation cohort](results/agntid/scoped-delegation-v1.json) and [transaction history study](results/transaction-histories-v1.json) each retain source hashes and a preregistered manifest. Delegation uses the same configured workload principal and is scripted; it does not establish independent OAuth identities. The history study explores a bounded serial model, with separate process-concurrency regression tests. [Reproduce and interpret](docs/EXPERIMENTS.md), [original combined-task refusal](docs/LIVE_RUNTIME_REPORT.md#scoped-delegation-post-submission-v040).
 
 The [repeated model cohort](results/agntid/adversarial-model-v2.json) retains all 24 cells, their [preregistration](results/agntid/adversarial-model-v2.manifest.json), source hashes, actual native flows and independent business-state checks. A separate [12-cell interrupted run](results/agntid/adversarial-model-v1.json) and its [source overlay](results/agntid/adversarial-model-v1-source.json) remain preserved after review found a prepare/close race. The [fix and targeted checks](results/lifecycle-review-v050.json) precede the revised cohort. [Transport timings](results/readback-transport-v2.json) include exact expected audit-event counts. These bounded synthetic studies do not establish a population reliability rate.
+
+The [release package audit](results/distribution-audit-v050.json) checks archive members and source bytes. The installed wheel recovered a lost repair response outside the checkout with one supplier operation. [Regression provenance](results/regression-v050-receipt.json) also retains the first CI fixture-startup failure and the full local rerun after its synchronization fix.
 
 ## Run locally
 
