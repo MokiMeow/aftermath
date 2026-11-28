@@ -1,0 +1,32 @@
+{
+  "source_commit": "b24bd4d08f56ad902fc39d9ce285304eae3a56b8",
+  "run_url": "https://github.com/MokiMeow/aftermath/actions/runs/46158549546",
+  "conclusion": "success",
+  "tests": 287,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "seconds": 194.83,
+  "checks": [
+    "Set up job",
+    "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+    "Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+    "Run python -m pip install uv==0.13.8",
+    "Run uv sync --locked --extra dev",
+    "Run uv run playwright install chromium --only-shell",
+    "Run uv run ruff check aftermath tests scripts",
+    "Run uv run pytest -q --tb=short",
+    "Verify preserved experiment evidence",
+    "Verify bounded transaction history evidence",
+    "Verify scoped delegation evidence",
+    "Verify repeated model recovery evidence",
+    "Verify paired readback transport evidence",
+    "Verify matched wording study including failed cells",
+    "Run uv build",
+    "Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+    "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+    "Complete job"
+  ],
+  "release_url": "https://github.com/MokiMeow/aftermath/releases/tag/v0.6.0",
+  "release_asset_digests_match": true
+}

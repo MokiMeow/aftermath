@@ -1,0 +1,51 @@
+{
+  "canonical_url": "https://aftermath-recovery-demo.vercel.app",
+  "checked_epoch": 1795878606.1883698,
+  "mode": "RECORDED_DEMO",
+  "external_effects": 0,
+  "built_file_checks": [
+    {
+      "path": "index.html",
+      "status": 200,
+      "sha256": "e86109b46b6cc7c8a2f4c9fc2ef17ac1c6daafda030fd3a68f661b503af1bd3b",
+      "matches_built_file": true
+    },
+    {
+      "path": "static/research.js",
+      "status": 200,
+      "sha256": "2ca4e7d4b950b558ccde05e40a2122cb984ad727d075453c5f6532a7619283f7",
+      "matches_built_file": true
+    },
+    {
+      "path": "static/research-evidence.json",
+      "status": 200,
+      "sha256": "e6314ca1456db88ec1767afb5e441ac1b8336d33198c90d08c967e6cbc7e581d",
+      "matches_built_file": true
+    },
+    {
+      "path": "static/research.css",
+      "status": 200,
+      "sha256": "282b8195fba8891f53dcc1b0fe350afd83de36d8d0965a21eb12ce8a1dfaf753",
+      "matches_built_file": true
+    }
+  ],
+  "browser": {
+    "engine": "Playwright Chromium headless",
+    "desktop": [
+      1440,
+      1050
+    ],
+    "mobile": [
+      390,
+      844
+    ],
+    "model_records": 24,
+    "native_wording_records": 36,
+    "failed_trials_visible": 3,
+    "exact_operation_identifier": true,
+    "horizontal_overflow": false,
+    "javascript_errors": []
+  },
+  "video_bundle": false,
+  "deployment_id": "dpl_6pb4z5B3HyWgGX5mWofaF4vVqnfm"
+}

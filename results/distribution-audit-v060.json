@@ -1,0 +1,34 @@
+{
+  "version": "0.6.0",
+  "built_from": "clean public export",
+  "source_commit": "b24bd4d08f56ad902fc39d9ce285304eae3a56b8",
+  "audit": "ARCHIVE_MEMBERS_AND_SOURCE_BYTES",
+  "wheel_runtime_smoke": {
+    "state": "RECOVERED",
+    "case": "lost_repair_ack",
+    "supplier_operation_count": 1,
+    "import_outside_checkout": true,
+    "trace_sha256": "8e66516582f762b1625c42a2ae0065bd5f55be40640a97e13dcbb79176185429",
+    "mode": "LOCAL_POLICY_NOT_AGNTID"
+  },
+  "artifacts": [
+    {
+      "file": "aftermath_recovery-0.6.0-py3-none-any.whl",
+      "bytes": 1802702,
+      "sha256": "da32401a387cf4e0c76bfeb61dfc859ad2e16a66de13b1db613da3b5836d5fae",
+      "file_members": 46,
+      "source_files_verified": 41,
+      "verified_source_manifest_sha256": "b7316b7baa379a1bbd285121ee3edbaca50696ba32364b25aa129b31f40e61a6",
+      "private_or_obsolete_members": []
+    },
+    {
+      "file": "aftermath_recovery-0.6.0.tar.gz",
+      "bytes": 3226211,
+      "sha256": "79944bfad15dd2483f21cd1c0afbe9f32ca50e3863b8f6cc7d29cb40d640ff37",
+      "file_members": 191,
+      "source_files_verified": 190,
+      "verified_source_manifest_sha256": "56c6b5861cf4fe4124127270c31926343dcb3eea07f9ef6c178c23a65c462937",
+      "private_or_obsolete_members": []
+    }
+  ]
+}
