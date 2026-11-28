@@ -99,6 +99,10 @@ def console_app(config):
                 result = await run_recovery(load(Path(config["worker_config"])), iid)
             if result.get("containment_confirmed") is False:
                 contained = await buyer("POST", f"/control/incidents/{iid}/quarantine")
+                result["worker_state_before_containment"] = result.get("state")
+                result["worker_containment_confirmed"] = result["containment_confirmed"]
+                result["state"] = contained["state"]
+                result["containment_confirmed"] = True
                 result["orchestrator_containment"] = contained
             persist_report("recovery", result | {"incident_id": iid})
         except Exception:

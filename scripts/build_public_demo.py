@@ -7,7 +7,15 @@ import shutil
 from pathlib import Path
 
 
-def build(output: Path):
+def build(output: Path, film: Path | None = None):
+    if film is not None:
+        film = film.resolve()
+        if not film.is_file() or film.suffix.lower() != ".mp4":
+            raise ValueError("Film must be an existing .mp4 file")
+        with film.open("rb") as handle:
+            header = handle.read(12)
+        if len(header) < 12 or header[4:8] != b"ftyp":
+            raise ValueError("Film must contain an MP4 ftyp header")
     root=Path(__file__).resolve().parents[1]
     recordings=root / "results/agntid/live-acceptance-scoped.json"
     study=json.loads(recordings.read_text(encoding="utf-8"))
@@ -46,6 +54,11 @@ def build(output: Path):
         index=index.replace('<script src="/static/app.js"', '<script src="/static/demo-client.js" defer></script><script src="/static/app.js"')
     (output / "index.html").write_text(index,encoding="utf-8",newline="")
     (output / "demo-config.js").write_text("window.AFTERMATH_PUBLIC_DEMO=true;\n",encoding="utf-8",newline="")
+    if film is not None:
+        shutil.copyfile(static / "film.html", output / "film.html")
+        target = output / "aftermath-demo-2k.mp4"
+        if film != target:
+            shutil.copyfile(film, target)
     (output / "vercel.json").write_text(json.dumps({"cleanUrls":True,"headers":[{"source":"/(.*)","headers":[
         {"key":"X-Content-Type-Options","value":"nosniff"},{"key":"Referrer-Policy","value":"no-referrer"},
         {"key":"Permissions-Policy","value":"camera=(), microphone=(), geolocation=()"},
@@ -57,4 +70,6 @@ def build(output: Path):
 if __name__=="__main__":
     parser=argparse.ArgumentParser()
     parser.add_argument("--output",type=Path,default=Path(".runtime-public-demo"))
-    build(parser.parse_args().output)
+    parser.add_argument("--film",type=Path,default=None,help="Include a verified local MP4 and its player page")
+    args=parser.parse_args()
+    build(args.output, film=args.film)

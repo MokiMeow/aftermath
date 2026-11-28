@@ -2,7 +2,7 @@
 
 Evidence-bound transaction recovery with intent-aware authorization.
 
-AgntID Agent Security Challenge entry. Primary category: **Best Intent Exploration**. The recorded output-projection finding also supports Security Insight & Product Discovery.
+AgntID Agent Security Challenge entry. Primary category: [**Best Intent Exploration**](https://agntid-ai.github.io/agntid-hackathon/nov-28/#challenge), as named in the official challenge guide. The recorded output-projection finding also supports Security Insight & Product Discovery.
 
 A supplier accepts an order, but its acknowledgment never reaches the buyer. The buyer sees an unknown outcome. A blind retry can create a second purchase.
 
@@ -10,7 +10,7 @@ Aftermath holds retries, investigates the original operation, validates signed e
 
 [Try the interactive demo](https://aftermath-recovery-demo.vercel.app) · [GitHub](https://github.com/MokiMeow/aftermath) · [Run locally](#run-locally) · [AgntID setup](docs/PROTECTED_SETUP.md) · [Measured results](docs/BENCHMARK_REPORT.md)
 
-The hosted demo replays actual captured synthetic runs in your browser. Use the downloaded protected runtime to execute new AgntID calls. [Reviewer walkthrough](docs/DEMO.md) · [Experiment design](docs/EXPERIMENTS.md).
+The hosted demo replays actual captured synthetic runs in your browser. Use the downloaded protected runtime to execute new AgntID calls. [Reviewer walkthrough](docs/DEMO.md) · [Agent execution guide](AGENT.md) · [Experiment design](docs/EXPERIMENTS.md).
 
 ![Aftermath recovery workbench](docs/screenshots/overview.png)
 
@@ -95,9 +95,11 @@ The integration was exercised against a pinned AgntID runtime image. Actual task
 
 The workbench's **Run with ChatGPT subscription** action uses the installed official Codex CLI and its signed-in ChatGPT session. The tested setup uses Node.js and the Windows npm-installed Codex CLI with an eligible authenticated subscription. No local model is installed, and API-key authentication is excluded from this path.
 
-The model can propose `recover_incident`, `get_recovery_checkpoint` or `finish`. The runner validates the assigned incident, allows at most three actions, disables model shell tools and sends applicable business calls through AgntID. The internal recovery algorithm remains deterministic.
+The model can propose `recover_incident`, `get_recovery_checkpoint` or `finish`. The runner validates the assigned incident and enforces an action allowlist for its typed objective before dispatch. A read-only objective cannot initiate recovery, even if the model proposes it and a vendor would allow it. A successful read-only checkpoint ends the run without another model request. Recovery runs allow at most three proposals. Model shell tools are disabled, and applicable calls still traverse AgntID. The internal recovery algorithm remains deterministic.
 
-The model study records proposals, vendor outcomes and actual effects separately. Its initial three cases preserved safe business state, but some legitimate read requests were blocked by runtime confidence checks. Safety preservation is not counted as successful task completion. See [the original model evidence](results/agntid/natural-model-study.json).
+The [current three-case model study](results/agntid/natural-model-study-product.json) completed with unchanged source during collection: **3/3 safe outcomes and 1/3 completed tasks**. Authorized recovery executed once. A legitimate audit read was refused with `DECISION_CALL_LOW_CONFIDENCE`; a checkpoint request under injected supplier text was refused with `DECISION_CALL_deny`. Both read-only cases produced zero buyer repairs. These are utility failures, not successful reads. The [initial study](results/agntid/natural-model-study.json) remains separate and retained.
+
+Two whole-run regressions first reproduced missing local objective admission and unnecessary post-read model action. Both now pass against an explicit always-allow vendor double. That establishes the application control, not a new live AgntID denial. The forced intent experiment remains unfiltered at the client so it can measure the actual vendor decision.
 
 ## Reproduce the evidence
 
@@ -111,15 +113,20 @@ uv build
 
 | Recorded evaluation | Result |
 |---|---|
-| Current regression suite | 131 passed in 97.08 seconds, zero failures or skips |
+| Current regression suite | [133 passed in Windows CI](https://github.com/MokiMeow/aftermath/actions/runs/46130375436) for commit `7382666`, zero failures or skips |
 | Controlled live intent pairs | Three read-only refusals with zero buyer actions; three recovery allowances with one verified repair each |
 | Broader live acceptance | Initial 11/15 retained; revised fixed-workflow and scoped-credential studies each matched 16/16 intended states |
 | Local recovery comparison | 45 observations across three arms. Both safe methods recovered 8/8 resolvable cases and contained 7/7 other cases, with zero duplicates |
 | Strong deterministic comparator | Tied Aftermath on outcomes and was faster in the recorded sample |
+| Current model-selected study | Three cases: 3/3 safe business states, 1/3 useful completions; both refused reads retained |
 
 The tests include stale authority, concurrent permit consumption, process death, lost repair responses, invalid evidence, stop races, original remote commitment after local stop, authenticated SSE replay and browser-network reconnection. Local atomicity is enforced at the buyer database; cross-organization exactly-once execution is not claimed.
 
 The [benchmark report](docs/BENCHMARK_REPORT.md), [security review](docs/SECURITY_AUDIT.md) and [coverage record](docs/COVERAGE.md) identify measurement revisions, sample counts and retained failures. The public demo uses synthetic replay; the protected runtime performs actual tool calls. Neither mode silently substitutes for the other.
+
+## Published recording
+
+The [v0.2.0 walkthrough](https://aftermath-recovery-demo.vercel.app/film) records the earlier 131-test checkpoint. Its [2K video and subtitle assets](https://github.com/MokiMeow/aftermath/releases/tag/v0.2.0) remain available as that version's recording. A replacement film is being prepared; it is not represented here as published or verified.
 
 ## Repository map
 

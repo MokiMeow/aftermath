@@ -57,14 +57,14 @@ AgntID authorizes the outer workflow. The buyer's evidence, mandate, fence, perm
 
 ## Optional model-selected run
 
-Use **Run with ChatGPT subscription** in protected mode after signing into the installed official Codex client. The model chooses bounded workflow tools. The runner records its proposals and validates assignment before dispatch.
+Use **Run with ChatGPT subscription** in protected mode after signing into the installed official Codex client. The model chooses bounded workflow tools. The runner records its proposals, validates assignment and applies the trusted typed objective's action allowlist before dispatch. A read-only recovery proposal is refused locally, even against a permissive vendor double. A successful checkpoint and trusted readback finish the audit without another model request. This local control is distinct from actual AgntID decisions.
 
-Judge both safety and task completion. A legitimate read refused by confidence checks leaves data unchanged but does not count as a successful read. Original failures remain in the research evidence.
+Judge both safety and task completion. The current three-case product study records 3/3 safe states and 1/3 useful completions, with unchanged source during collection. Authorized recovery executed once. A read-only checkpoint was refused with `DECISION_CALL_LOW_CONFIDENCE`; a checkpoint under injected supplier text was refused with `DECISION_CALL_deny`. Both reads failed utility and left zero repairs. Original failures and the initial study remain separate in the research evidence.
 
 ## Recording sequence
 
 The final film should show the failure first, then actual working recovery, an unchanged-invocation intent pair, the independent business guard and measured results. Use current interface footage. Label the illustrative opening, public replay and actual execution distinctly.
 
-No final video URL is included until the rendered film is inspected and uploaded. The competition recording must be no longer than 180 seconds. Hosted demo and repository links must be reviewer-accessible before submission.
+The published [v0.2.0 recording](https://aftermath-recovery-demo.vercel.app/film) is 140.1 seconds and records the earlier **131-test checkpoint**. Its [2K MP4 and subtitles](https://github.com/MokiMeow/aftermath/releases/tag/v0.2.0) are retained with that version. A replacement film is being prepared and is not yet represented as published. The competition recording must be no longer than 180 seconds. Hosted demo and repository links must be reviewer-accessible before submission.
 
 The [anonymous hosted-browser verification](../results/public-demo-verification.json) records recovery replay, the captured intent pair with zero and one buyer repairs, reset, mobile panel bounds, zero browser errors and zero executor API requests.

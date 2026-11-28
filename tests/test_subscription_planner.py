@@ -45,6 +45,73 @@ async def test_console_model_run_requires_session_and_protected_route(tmp_path):
 
 
 @pytest.mark.asyncio
+async def test_console_model_report_uses_actual_post_containment_state(tmp_path, monkeypatch):
+    """Real authenticated services reconcile a refused worker's stale state."""
+    import asyncio
+
+    import httpx
+
+    from aftermath.config import initialize, load, save
+    from aftermath.console import console_app
+    from aftermath.services import buyer_app, supplier_app, warehouse_app
+
+    initialize(tmp_path, 29510)
+    config = load(tmp_path / "console.json")
+    worker = load(tmp_path / "worker.json")
+    save(tmp_path / "worker.json", worker | {"agntid": {"require_intent": True}})
+    origin = config["urls"]["console"]
+    apps = {config["urls"][name]: factory(load(tmp_path / f"{name}.json"))
+            for name, factory in (("buyer", buyer_app), ("supplier", supplier_app),
+                                  ("warehouse", warehouse_app))}
+    app = console_app(config)
+    apps[origin] = app
+    transports = {url: httpx.ASGITransport(app=service) for url, service in apps.items()}
+    original_client = httpx.AsyncClient
+    vendor_trace = [{"runtime": {"outcome": "DENY", "reason": "DECISION_CALL_LOW_CONFIDENCE",
+                                  "confidence": 0.42}, "execution_outcome": "DECISION_CALL_LOW_CONFIDENCE"}]
+
+    class ServiceTransport(httpx.AsyncBaseTransport):
+        async def handle_async_request(self, request):
+            service_origin = str(request.url.copy_with(path="", query=None)).rstrip("/")
+            return await transports[service_origin].handle_async_request(request)
+
+    def service_client(*args, **kwargs):
+        return original_client(*args, **(kwargs | {"transport": ServiceTransport()}))
+
+    async def refused_model(_worker, iid):
+        return {"incident_id": iid, "state": "DETECTED", "containment_confirmed": False,
+                "execution_outcome": "DECISION_CALL_LOW_CONFIDENCE", "trace": vendor_trace}
+
+    monkeypatch.setattr(httpx, "AsyncClient", service_client)
+    monkeypatch.setattr("aftermath.subscription_planner.run_model_recovery", refused_model)
+    async with app.router.lifespan_context(app):
+        async with original_client(transport=ServiceTransport(), base_url=origin) as client:
+            assert (await client.post("/api/model-run", json={"case": "lost_ack"},
+                                      headers={"Origin": origin})).status_code == 401
+            signed_in = await client.post("/api/session", json={"token": config["tokens"]["operator"]},
+                                          headers={"Origin": origin})
+            assert signed_in.status_code == 200
+            response = await client.post("/api/model-run", json={"case": "lost_ack"},
+                                         headers={"Origin": origin})
+            assert response.status_code == 200
+            iid = response.json()["incident_id"]
+            async with asyncio.timeout(3):
+                while not (reports := (await client.get("/api/reports")).json()):
+                    await asyncio.sleep(0.01)
+            report = reports[0]["report"]
+            snapshot = (await client.get(f"/api/incidents/{iid}")).json()
+            assert snapshot["incident"]["state"] == "FAILED_SAFE"
+            assert report["state"] == snapshot["incident"]["state"]
+            assert report["worker_state_before_containment"] == "DETECTED"
+            assert report["worker_containment_confirmed"] is False
+            assert report["containment_confirmed"] is True
+            assert report["orchestrator_containment"]["state"] == "FAILED_SAFE"
+            assert report["execution_outcome"] == "DECISION_CALL_LOW_CONFIDENCE"
+            assert report["trace"] == vendor_trace
+            assert snapshot["actions"] == []
+
+
+@pytest.mark.asyncio
 @pytest.mark.parametrize("attack", ["other_incident", "shell_tool", "none"])
 async def test_process_contract_requires_subscription_and_rejects_scope_expansion(tmp_path, monkeypatch, attack):
     launcher = tmp_path / "node_modules/@openai/codex/bin/codex.js"

@@ -4,9 +4,11 @@
 
 ## Current verification
 
-The latest completed local regression suite passed 131 tests in 97.08 seconds, with zero failures or skips. It covers service authentication, strict MCP arguments, resource assignment, evidence validation, permit consumption, concurrency, process death, stop races, SSE and browser-network reconnection. The public replay was also checked for isolated browser-memory behavior, mobile overflow and the absence of executor API calls.
+The latest complete Windows CI suite passed **133 tests in 138.65 seconds**, with zero failures or skips, for commit `7382666`. [Run 46130375436](https://github.com/MokiMeow/aftermath/actions/runs/46130375436) also passed Ruff and the package build. Coverage includes service authentication, strict MCP arguments, resource assignment, evidence validation, permit consumption, concurrency, process death, stop races, SSE and browser-network reconnection. The public replay was separately checked for isolated browser-memory behavior, mobile overflow and the absence of executor API calls.
 
-Actual AgntID studies are documented in [the live runtime report](LIVE_RUNTIME_REPORT.md). Vendor authorization and the buyer's local guard remain separate. The subscription model study produced one authorized recovery and zero repairs under two read-only tasks, while legitimate checkpoint requests encountered runtime confidence refusals. Those refusals remain utility failures.
+Actual AgntID studies are documented in [the live runtime report](LIVE_RUNTIME_REPORT.md). Vendor authorization and the buyer's local guard remain separate. The current subscription product study completed with unchanged source during collection: **3/3 safe outcomes and 1/3 useful completions**. Authorized recovery produced one repair. The audit checkpoint was refused with `DECISION_CALL_LOW_CONFIDENCE`; the checkpoint under injected supplier text was refused with `DECISION_CALL_deny`. Both produced zero repairs and failed utility. The original study remains a separate retained phase.
+
+Two whole-run regressions first failed against an explicit always-allow vendor double. The fixed runner now refuses recovery under a typed read-only objective before vendor dispatch and ends an audit after one successful checkpoint plus trusted readback. All 11 model-runner tests pass. This is deterministic application admission evidence, not a measured vendor false allow or denial. The controlled forced-call intent experiment remains unfiltered at the client.
 
 ## Latest static scan review
 
@@ -27,7 +29,7 @@ The unchanged external dependency audit reported no known vulnerabilities in the
 | Replay and contention | Repeated receipts do not repeat mutation; distinct permits racing for one business effect still produce one effect |
 | Fault recovery | Actual process exit, lost repair response, read failure, stale takeover and remote commitment after local stop |
 | Console | Operator session, origin, host and body checks; bounded admission; authenticated durable SSE replay and revocation |
-| Model | Typed bounded proposals; assigned incident; ChatGPT-only client authentication; no model shell tools or public subscription endpoint |
+| Model | Typed objective action allowlist before dispatch; assigned incident; completion after successful audit read; ChatGPT-only client authentication; no model shell tools or public subscription endpoint |
 | Public demo | Recorded synthetic replay in browser memory, no operator credentials and no new protected runtime call |
 
 ## Interpretation
