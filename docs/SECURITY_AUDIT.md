@@ -18,9 +18,13 @@ Aftermath protects the original purchase intent, supplier evidence, current buye
 | Model proposal | Exact action/incident schema, typed-objective allowlist, bounded loop and no shell/tool access |
 | Public replay | Browser-memory interaction, no operator credential or executor request; desktop/mobile behavior checked |
 
-The current local Windows/Python 3.13 suite passed **165 tests in 98.16 seconds**, with Ruff clean. Public `9eec9c5` passed **165 tests in 138.58 seconds**, Ruff and wheel/sdist build in [Windows CI](https://github.com/MokiMeow/aftermath/actions/runs/46135979009). [Local receipt](../results/regression-v3-receipt.json), [CI receipt](../results/regression-v3-ci-receipt.json).
+The v0.3.0 Windows/Python 3.13 suite passed **191 tests**, with zero skips and Ruff clean. [Current local receipt](../results/regression-v030-receipt.json). The submitted revision's 165-test observations remain preserved: [local receipt](../results/regression-v3-receipt.json), [Windows CI receipt](../results/regression-v3-ci-receipt.json).
 
 ## Runtime and model boundaries
+
+Version 0.3.0 adds two independently tested controls. A buyer-issued `READ_ONLY_AUDIT` mandate stays read-only across rediscovery and fresh MCP sessions. Lease claims fail at the buyer transaction boundary, before retry holds, evidence permits or repairs can be admitted. The fixture controller can create this objective; the model and execution credential cannot upgrade it.
+
+Protected workflow success now requires a structured native execution flow with unique stage names, exact task/tool binding, passed intent and policy, and successful upstream execution. Missing or malformed evidence is an error. A contradictory review result remains review-required. A business-shaped payload cannot substitute for enforcement evidence. These checks validate the observed runtime contract; they do not cryptographically authenticate an untrusted runtime.
 
 AgntID authorizes the outer workflow; the buyer guard admits its internal repair. The evaluated MCP ingress is loopback open-auth, so client names are reported labels rather than OAuth-verified user claims. Runtime-to-upstream bearer authentication and cloud mTLS are separate established boundaries. Local services bind to loopback; the operator HTTP cookie requires deployment-specific TLS handling if moved beyond that environment.
 
@@ -34,6 +38,7 @@ The connected-model cohort produced **3/3 safe states and 1/3 completed tasks**.
 
 | Review | Recorded result and scope |
 | --- | --- |
+| Post-submission v0.3.0 | All eight approved packs reran sequentially with metrics off: zero findings, no failed or skipped packs. Elttam remains partial due to 12 rule parse errors. The first attempt's Windows output-encoding failures are retained. [Receipt](../results/semgrep/post-submission-v3-summary.json) |
 | Model adapter | Semgrep CE 1.187.0; approved `p/security-audit`, `p/secrets`, `p/python`; metrics off, no Pro; 236 rules, one file, 100% parsed; zero findings/errors. [Receipt](../results/semgrep/model-adapter-review.json) |
 | Earlier eight-pack scan | Two informational Apiiro `generic-one-liners` findings in the then-current UI. Both handlers were expanded; targeted rerun of that rule returned zero findings/errors. [Recheck](../results/semgrep/readability-recheck.json) |
 | Eight-pack coverage | Security-audit, secrets, Python, FastAPI, JavaScript, Trail of Bits, elttam and Apiiro ran sequentially. Elttam had 12 rule parse errors and is partial. No cross-file Pro analysis |

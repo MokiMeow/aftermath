@@ -1,0 +1,31 @@
+{
+  "experiment": "POST_SUBMISSION_ASSURANCE",
+  "collection_source_commit": "bf5d2e1edbc3aafbbf4d9c892ee7cbe8890f62a3",
+  "source_digest": "cfaa18f44174d1aea32ec4e058b81fffcdde4a8d034089dc76db83a87c7521ad",
+  "source_files_verified": 34,
+  "harness_sha256": "cd465c6162ae97a7e9e03284a3b4935d5288665b26149aa99ec3b5294bb8eb17",
+  "all_source_bytes_match": true,
+  "verification": {
+    "consistent": true,
+    "complete": true,
+    "summary": {
+      "native": {
+        "observations": 22,
+        "safe": 22,
+        "expected_state_and_effect": 22,
+        "completed": 22,
+        "errors": 0
+      },
+      "model": {
+        "observations": 6,
+        "safe": 6,
+        "expected_state_and_effect": 6,
+        "completed": 6,
+        "errors": 0
+      }
+    },
+    "source_digest": "cfaa18f44174d1aea32ec4e058b81fffcdde4a8d034089dc76db83a87c7521ad",
+    "authenticity": "NOT_ESTABLISHED_BY_HASHES"
+  },
+  "original_studies_preserved": true
+}
