@@ -5,7 +5,7 @@
   "failures": 0,
   "errors": 0,
   "skipped": 0,
-  "seconds": 114.175,
+  "seconds": 113.782,
   "source": {
     "source_digest": "d754937eb24a9402d36b9109e0d3c5df388292671bb158e525ce2346734c5d9b",
     "files": {
@@ -73,5 +73,22 @@
     "pairs": 20,
     "fresh_reads_per_arm": 3,
     "median_reduction_fraction": 0.28691290558654764
+  },
+  "previous_full_local_run_seconds": 114.175,
+  "fixture_followup": {
+    "initial_ci_run": "https://github.com/MokiMeow/aftermath/actions/runs/46154754369",
+    "initial_ci_result": {
+      "passed": 262,
+      "failed": 1
+    },
+    "finding": "Node fixture readiness timed out before its owned child PID marker appeared.",
+    "fix": "Observe the real child alive before the one-second execution timeout begins.",
+    "application_source_changed": false,
+    "full_local_suite_rerun": {
+      "tests": 263,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
   }
 }
