@@ -7,7 +7,8 @@ Application dependencies are declared in pyproject.toml and pinned by uv.lock. V
 - Official Python MCP SDK 1.30.0: native Streamable HTTP transport and MCP client/server contracts. Actual local and AgntID-proxied calls have been exercised. The dependency audit replaced the original 1.26.0 pin; no claim is made that package version alone proves integration correctness.
 - FastAPI, Pydantic, HTTPX, Uvicorn, Cryptography and Playwright: declared and locked dependencies. Ed25519 operations use the maintained Cryptography library rather than project-specific primitives.
 - AgntID customer-hosted runtime: used through the official image and documented native MCP contract. The tested image digest and setup are in PROTECTED_SETUP.md and LIVE_RUNTIME_REPORT.md. AgntID is a separate vendor product; this project does not redistribute its private service implementation.
-- Official Codex CLI: an optional separately installed client for the signed-in ChatGPT subscription path. It is not bundled with the Python distribution. The current launcher is tested with the Windows npm installation layout.
+- Official Codex CLI: an optional external model client, installed separately from the Python distribution. The existing launcher was tested with the Windows npm installation layout. Account details are not part of the public evaluation report.
+- BYOK compatible API adapter: project code using the existing HTTPX dependency. It requires a Chat Completions endpoint supporting strict JSON-schema responses. Its transport tests use owned doubles; no additional provider SDK or local model is bundled, and no external BYOK inference is claimed.
 
 ## Interface assets
 
@@ -27,7 +28,7 @@ Original music and sound-effect files use their provider's media license and sta
 
 The revised film uses Microsoft's Ava online speech voice through the edge-tts 7.3.1 client. Narration and captions are project content. The speech client is separate from the recovery application and does not install a local voice model. The earlier recording used a Windows system voice.
 
-The revised music bed is **Deep Urban** by **Eugenio Mininni**, obtained from [Mixkit](https://mixkit.co/free-stock-music/tech-house/) under the [Mixkit Stock Music Free License](https://mixkit.co/license/#musicFree). The cut retains the original track ending. Source audio and license receipts stay in the local production folder; the public release contains the mixed film. The earlier film used **Swish Swed** by **Arulo** under the same license.
+The V3 film is planned as narration only, with no music bed. Final audio verification remains pending. Earlier cuts used **Deep Urban** by **Eugenio Mininni** and **Swish Swed** by **Arulo**, obtained from [Mixkit](https://mixkit.co/free-stock-music/tech-house/) under the [Mixkit Stock Music Free License](https://mixkit.co/license/#musicFree). Their source audio and license receipts stay in the local production folder. Retaining these historical notices does not state that either track is present in V3.
 
 ## Audit tooling and research references
 

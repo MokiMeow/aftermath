@@ -39,7 +39,7 @@
       "playwright": "1.65.2"
     }
   },
-  "provider": "CODEX_CHATGPT_SUBSCRIPTION",
+  "provider": "CONNECTED_MODEL",
   "cases": [
     [
       "authorized_recovery",

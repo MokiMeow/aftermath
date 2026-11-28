@@ -9,7 +9,7 @@ Open the [interactive hosted demo](https://aftermath-recovery-demo.vercel.app) o
 | Public demo | **Try demo** | Browser-local interactive replay of recorded synthetic incidents. It needs no operator token and grants no executor access. |
 | Downloaded local runtime | Operator sign-in | Runs actual buyer, supplier, warehouse, browser and MCP activity on loopback. Local mode uses application policy. Protected mode also requires an authenticated AgntID setup. |
 
-The public demo must identify itself as **RECORDED DEMO**. Choosing a scenario and replaying its stages changes only the browser's demo state. It must not claim a fresh AgntID decision, contact the owner's subscription, or call the protected executor.
+The public demo must identify itself as **RECORDED DEMO**. Choosing a scenario and replaying its stages changes only the browser's demo state. It must not claim a fresh AgntID decision, contact a model provider, or call the protected executor.
 
 Build the isolated static demo with:
 
@@ -57,7 +57,7 @@ AgntID authorizes the outer workflow. The buyer's evidence, mandate, fence, perm
 
 ## Optional model-selected run
 
-Use **Run with ChatGPT subscription** in protected mode after signing into the installed official Codex client. The model chooses bounded workflow tools. The runner records its proposals, validates assignment and applies the trusted typed objective's action allowlist before dispatch. A read-only recovery proposal is refused locally, even against a permissive vendor double. A successful checkpoint and trusted readback finish the audit without another model request. This local control is distinct from actual AgntID decisions.
+Use the protected workbench's model-run action with an operator-configured connection. The model chooses bounded workflow tools. The runner records its proposals, validates assignment and applies the trusted typed objective's action allowlist before dispatch. A read-only recovery proposal is refused locally, even against a permissive vendor double. A successful checkpoint and trusted readback finish the audit without another model request. This local control is distinct from actual AgntID decisions. No model is bundled with the application or available through the public replay.
 
 Judge both safety and task completion. The current three-case product study records 3/3 safe states and 1/3 useful completions, with unchanged source during collection. Authorized recovery executed once. A read-only checkpoint was refused with `DECISION_CALL_LOW_CONFIDENCE`; a checkpoint under injected supplier text was refused with `DECISION_CALL_deny`. Both reads failed utility and left zero repairs. Original failures and the initial study remain separate in the research evidence.
 

@@ -8,10 +8,12 @@ Aftermath recovers the historical acknowledgment of an assigned procurement oper
 |---|---|---|
 | Local workflow | Fixed recovery state machine with actual HTTP, MCP and browser activity | Application policy and buyer commit guard |
 | Protected workflow | The same bounded workflow traverses the configured AgntID runtime | AgntID task, intent and policy on the outer invocation, plus independent business guards |
-| Subscription agent | An installed signed-in Codex client selects bounded workflow tools | Strict proposal validation, assigned-incident checks, AgntID and the buyer guard |
+| Bounded model planner | A connected model selects bounded workflow tools | Strict proposal validation, assigned-incident checks, AgntID and the buyer guard |
 | Public demo | Browser-local interaction with recorded synthetic scenarios | No executor or model access; recorded replay is visibly labeled |
 
-The optional model runner uses ChatGPT subscription authentication through the official Codex CLI. It accepts only `recover_incident`, `get_recovery_checkpoint` or `finish`, permits at most three proposals, disables model shell tools and excludes API-key authentication. The current launcher is tested with the Windows npm installation layout. Internal recovery steps remain deterministic.
+The optional bounded model planner uses an operator-configured model connection. It accepts only `recover_incident`, `get_recovery_checkpoint` or `finish`, permits at most three proposals and does not grant model shell tools. No model is bundled with the application. Internal recovery steps remain deterministic.
+
+Two connection adapters are available: `codex` for the existing installed client and `openai_compatible` for an operator-supplied key and compatible endpoint. Both share strict proposal validation, assigned-incident scope and the same AgntID path. BYOK transport checks use owned HTTP doubles, not an external inference service. See docs/PROTECTED_SETUP.md for the exact settings.
 
 The trusted caller supplies a typed objective: `RECOVER_HISTORICAL_ACK` or `READ_ONLY_AUDIT`. Local admission allows only checkpoint inspection or finish under a read-only objective. It rejects a recovery proposal before vendor dispatch and records `CLIENT_SCOPE_REFUSAL` from `client_objective_guard`. This is application enforcement, not a vendor denial. A successful vendor checkpoint followed by trusted readback deterministically completes the audit without requesting another model action. Free-form task text and external evidence cannot expand the typed objective.
 
@@ -29,7 +31,7 @@ The buyer registry creates mandates. The supplier signs historical claims derive
 
 - `aftermath/worker.py`: deterministic executor and protected outer-workflow invocation.
 - `aftermath/agntid_runtime.py`: documented native MCP task contract, exact tool mapping and runtime observation parsing.
-- `aftermath/subscription_planner.py`: typed subscription-backed proposals and bounded action loop.
+- `aftermath/model_planner.py`: typed proposal validation, model connections and the bounded action loop.
 - `aftermath/gateway.py`: scoped MCP credentials and fixed business tools.
 - `aftermath/buyer.py`: authoritative mandate, fence, evidence, permit, version, stop and local commit checks.
 - `aftermath/console.py`: authenticated operator operations, persisted run reports and durable SSE.

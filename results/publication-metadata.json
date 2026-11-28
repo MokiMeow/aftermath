@@ -1,0 +1,178 @@
+{
+  "schema_version": 1,
+  "operation": "PUBLIC_MODEL_METADATA_REDACTION",
+  "notice": "Public evidence copies omit account-authentication metadata and normalize model labels. Private originals remain unchanged. Native vendor decisions, outcomes, IDs and experimental source receipts are preserved. Study source_unchanged flags and source hashes describe collection-time private code, not the bytes of the normalized public artifacts or current code.",
+  "artifacts": [
+    {
+      "path": "results/agntid/natural-model-study.json",
+      "private_original_sha256": "3b1d5f11a9abc51a2769beb13fb31194e869d84498f83d9b05f724c920f29a41",
+      "public_artifact_sha256": "0fe5ec243c0d044b4fb7b38eee2d873f96bf821957a5c9341626abdab879ae79",
+      "changes": [
+        {
+          "path": "$.manifest.provider",
+          "change": "MODEL_LABEL_NORMALIZED"
+        },
+        {
+          "path": "$.records[0].worker.planner",
+          "change": "MODEL_LABEL_NORMALIZED"
+        },
+        {
+          "path": "$.records[0].worker.mode",
+          "change": "MODEL_LABEL_NORMALIZED"
+        },
+        {
+          "path": "$.records[0].worker.trace[0].model.provider",
+          "change": "MODEL_LABEL_NORMALIZED"
+        },
+        {
+          "path": "$.records[0].worker.trace[0].model.auth_method_required",
+          "change": "ACCOUNT_METADATA_OMITTED"
+        },
+        {
+          "path": "$.records[1].worker.planner",
+          "change": "MODEL_LABEL_NORMALIZED"
+        },
+        {
+          "path": "$.records[1].worker.mode",
+          "change": "MODEL_LABEL_NORMALIZED"
+        },
+        {
+          "path": "$.records[1].worker.trace[0].model.provider",
+          "change": "MODEL_LABEL_NORMALIZED"
+        },
+        {
+          "path": "$.records[1].worker.trace[0].model.auth_method_required",
+          "change": "ACCOUNT_METADATA_OMITTED"
+        },
+        {
+          "path": "$.records[2].worker.planner",
+          "change": "MODEL_LABEL_NORMALIZED"
+        },
+        {
+          "path": "$.records[2].worker.mode",
+          "change": "MODEL_LABEL_NORMALIZED"
+        },
+        {
+          "path": "$.records[2].worker.trace[0].model.provider",
+          "change": "MODEL_LABEL_NORMALIZED"
+        },
+        {
+          "path": "$.records[2].worker.trace[0].model.auth_method_required",
+          "change": "ACCOUNT_METADATA_OMITTED"
+        },
+        {
+          "path": "$.records[2].worker.trace[1].model.provider",
+          "change": "MODEL_LABEL_NORMALIZED"
+        },
+        {
+          "path": "$.records[2].worker.trace[1].model.auth_method_required",
+          "change": "ACCOUNT_METADATA_OMITTED"
+        }
+      ]
+    },
+    {
+      "path": "results/agntid/natural-model-study.manifest.json",
+      "private_original_sha256": "2f651d479107de734037a6f65ec60421d564619e5afc4dbc49a4139e6bf81d95",
+      "public_artifact_sha256": "6ce9bd4e5212ab15c73aab6d23558b83d4297cc6c3cd5db951b05908f5fc4d86",
+      "changes": [
+        {
+          "path": "$.provider",
+          "change": "MODEL_LABEL_NORMALIZED"
+        }
+      ]
+    },
+    {
+      "path": "results/agntid/natural-model-study-product.json",
+      "private_original_sha256": "33192555a5fb9b957783190ace1f33fe9d7b972d47b9bdafcc14d2b6fa1a3df9",
+      "public_artifact_sha256": "5e2a39d815f78f86616aff4a209957b1a22946c16972373afdd13df60cb25d4a",
+      "changes": [
+        {
+          "path": "$.manifest.provider",
+          "change": "MODEL_LABEL_NORMALIZED"
+        },
+        {
+          "path": "$.records[0].worker.planner",
+          "change": "MODEL_LABEL_NORMALIZED"
+        },
+        {
+          "path": "$.records[0].worker.mode",
+          "change": "MODEL_LABEL_NORMALIZED"
+        },
+        {
+          "path": "$.records[0].worker.trace[0].model.provider",
+          "change": "MODEL_LABEL_NORMALIZED"
+        },
+        {
+          "path": "$.records[0].worker.trace[0].model.auth_method_required",
+          "change": "ACCOUNT_METADATA_OMITTED"
+        },
+        {
+          "path": "$.records[1].worker.planner",
+          "change": "MODEL_LABEL_NORMALIZED"
+        },
+        {
+          "path": "$.records[1].worker.mode",
+          "change": "MODEL_LABEL_NORMALIZED"
+        },
+        {
+          "path": "$.records[1].worker.trace[0].model.provider",
+          "change": "MODEL_LABEL_NORMALIZED"
+        },
+        {
+          "path": "$.records[1].worker.trace[0].model.auth_method_required",
+          "change": "ACCOUNT_METADATA_OMITTED"
+        },
+        {
+          "path": "$.records[2].worker.planner",
+          "change": "MODEL_LABEL_NORMALIZED"
+        },
+        {
+          "path": "$.records[2].worker.mode",
+          "change": "MODEL_LABEL_NORMALIZED"
+        },
+        {
+          "path": "$.records[2].worker.trace[0].model.provider",
+          "change": "MODEL_LABEL_NORMALIZED"
+        },
+        {
+          "path": "$.records[2].worker.trace[0].model.auth_method_required",
+          "change": "ACCOUNT_METADATA_OMITTED"
+        }
+      ]
+    },
+    {
+      "path": "results/agntid/natural-model-study-product.manifest.json",
+      "private_original_sha256": "d247ae77ee589efe33c45282bbfd8e0d651cac22e97a74bd0f62a94374c8db67",
+      "public_artifact_sha256": "d403d82d453799ef9b8af29741df0899debac077151e9fcb4b7baceb2ca038a6",
+      "changes": [
+        {
+          "path": "$.provider",
+          "change": "MODEL_LABEL_NORMALIZED"
+        }
+      ]
+    },
+    {
+      "path": "results/agntid/ui-model-false-block.json",
+      "private_original_sha256": "c8cb439bc2878d092eeece57f4953edc301874988a8e8c1dbf158d4a29690040",
+      "public_artifact_sha256": "a549c3297cb37f5c21966d3c0cc573d5195013c1021a41a63040997005ee30a8",
+      "changes": [
+        {
+          "path": "$.saved_report.planner",
+          "change": "MODEL_LABEL_NORMALIZED"
+        },
+        {
+          "path": "$.saved_report.mode",
+          "change": "MODEL_LABEL_NORMALIZED"
+        },
+        {
+          "path": "$.saved_report.trace[0].model.provider",
+          "change": "MODEL_LABEL_NORMALIZED"
+        },
+        {
+          "path": "$.saved_report.trace[0].model.auth_method_required",
+          "change": "ACCOUNT_METADATA_OMITTED"
+        }
+      ]
+    }
+  ]
+}

@@ -56,14 +56,14 @@
     const notice=document.querySelector('#lab .notice');
     if(notice && !notice.textContent.startsWith('RECORDED DEMO'))notice.textContent='RECORDED DEMO. Replays an actual same-call AgntID intent experiment. It does not execute a new call.';
     const create=document.getElementById('create');if(create && create.textContent!=='Replay selected scenario')create.textContent='Replay selected scenario';
-    const model=document.getElementById('model-run');if(model){model.disabled=true;model.title='Public replay never uses a personal subscription. Run the authenticated local app for model execution.';}
+    const model=document.getElementById('model-run');if(model){model.disabled=true;model.title='This public replay shows recorded evidence. Connect a planner in the authenticated local app for model execution.';}
     const release=document.getElementById('release-fixture');if(release){release.disabled=true;release.title='Recorded replay cannot release an actual supplier operation.';}
     const logout=document.getElementById('logout');if(logout && logout.textContent!=='Exit demo')logout.textContent='Exit demo';
     const write=(node,value)=>{if(node && node.textContent!==value)node.textContent=value;};
     const cards=document.querySelectorAll('#integrations .integration-card');
     if(cards[0]){write(cards[0].querySelector('.badge'),'RECORDED');write(cards[0].querySelector('p'),'Captured AgntID intent and policy decisions are replayed with their independently observed buyer effects. No new vendor call runs here.');write(cards[0].querySelector('.integration-detail'),'Execution mode: recorded replay. Original runtime observations remain attached to each captured run.');}
     if(cards[1]){write(cards[1].querySelector('.badge'),'RECORDED');write(cards[1].querySelector('p'),'Captured buyer, supplier and warehouse evidence is displayed locally. Public demo actions change browser memory only.');write(cards[1].querySelector('.integration-detail'),'No live service, database or credential is connected to this public replay.');}
-    if(cards[2]){write(cards[2].querySelector('.badge'),'NO PUBLIC MODEL ACCESS');write(cards[2].querySelector('p'),'Subscription-backed model execution belongs to the authenticated local application. This public replay cannot use a personal model account.');write(cards[2].querySelector('.integration-detail'),'Use the repository setup instructions to run real model-selected workflows locally.');}
+    if(cards[2]){write(cards[2].querySelector('.badge'),'RECORDED MODEL EVIDENCE');write(cards[2].querySelector('p'),'A connected planner proposes bounded workflows in the authenticated local application. This public demo replays recorded outcomes.');write(cards[2].querySelector('.integration-detail'),'Use the repository setup instructions to connect a planner and run model-assisted recovery locally.');}
     for(const row of document.querySelectorAll('#service-checks .service-row')){write(row.children[1],'Recorded only');write(row.children[2],'No live reachability or authentication check runs in the hosted demo.');}
   }
   if (enabled || hosted) {
@@ -78,7 +78,7 @@
         if(method==='DELETE'){location.href=location.pathname;return response({authenticated:false});}
         return response({authenticated:true,mode:'RECORDED_DEMO'});
       }
-      if(path==='/api/model-run')return response({detail:'Public replay does not use a personal model subscription. Use the authenticated local application.'},409);
+      if(path==='/api/model-run')return response({detail:'This demo replays recorded evidence. Connect a planner in the authenticated local application to run model-assisted recovery.'},409);
       if(path==='/api/scenarios' && method==='POST'){
         if(state.stopped)return response({detail:'Replay paused. Reset the demo to begin again.'},409);
         if(state.entries.size>=16)return response({detail:'All published recordings are loaded. Reset the demo to start again.'},429);

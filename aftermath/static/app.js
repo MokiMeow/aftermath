@@ -235,7 +235,7 @@ refreshQueue = async function() {
   $('metric-control').textContent = rows.filter(x => x.state === 'UNKNOWN_REMOTE_OUTCOME').length;
   $('control-note').textContent = 'Original remote result unresolved';
   $('model-run').disabled = $('create').disabled || executionStatus?.mode !== 'AGNTID_ROUTE_CONFIGURED';
-  $('model-run').title = executionStatus?.mode === 'AGNTID_ROUTE_CONFIGURED' ? 'Uses the installed signed-in Codex client. No local model.' : 'Requires protected AgntID mode';
+  $('model-run').title = executionStatus?.mode === 'AGNTID_ROUTE_CONFIGURED' ? 'The connected planner proposes a bounded workflow. AgntID checks access before execution.' : 'Requires protected AgntID mode and a connected planner';
   paintQueue(); await loadRunFacts();
 };
 function paintStages() {
@@ -311,7 +311,7 @@ $('follow-events').onclick = () => { followEvents = !followEvents; $('follow-eve
 $('copy-evidence').onclick = async () => { try { await navigator.clipboard.writeText(JSON.stringify(inspectorValue,null,2)); toast('Redacted recorded evidence copied.'); } catch { toast('Clipboard unavailable. Use the audit download.'); } };
 $('model-run').onclick = async () => {
   $('model-run').disabled = true; $('create').disabled = true;
-  try { const fixture = await api('/api/model-run',{method:'POST',body:JSON.stringify({case:$('scenario').value})}); await selectIncident(fixture.incident_id); toast('Subscription model run admitted. Inspect the saved model proposal and runtime decision.'); }
+  try { const fixture = await api('/api/model-run',{method:'POST',body:JSON.stringify({case:$('scenario').value})}); await selectIncident(fixture.incident_id); toast('Model-assisted recovery started. Inspect the saved proposal and runtime decision.'); }
   catch(error) { toast(error.message); } finally { await refreshQueue().catch(()=>{}); }
 };
 $('lab').append($('results')); $('results').hidden = false;
@@ -322,8 +322,8 @@ async function checkIntegrations() {
   for (const service of data.services) { const row=element('div',undefined,'service-row'); row.append(element('strong',service.name),element('span',service.reachable?'Reachable':'Unavailable'),element('span',`Health checked ${new Date(service.checked_at*1000).toLocaleTimeString()}. Authentication not proven by health.`)); target.append(row); }
   const modelCard = document.querySelectorAll('.integration-card')[2], runs=savedRuns.filter(x=>x.report.natural_model_run);
   modelCard.querySelector('.badge').textContent = runs.length ? 'MODEL RUN OBSERVED' : 'NOT YET OBSERVED';
-  modelCard.querySelector('p').textContent = 'Optional signed-in Codex client chooses bounded workflow tools. ChatGPT authentication is required; no local model or personal API key is used.';
-  modelCard.querySelector('.integration-detail').textContent = runs.length ? `${runs.length} model run reports in the latest saved records. Internal recovery steps remain deterministic.` : 'Use Run with ChatGPT subscription to collect an actual model-selected run. Availability is established by execution.';
+  modelCard.querySelector('p').textContent = 'A connected model proposes bounded workflow tools. Deterministic business guards check the evidence and effect.';
+  modelCard.querySelector('.integration-detail').textContent = runs.length ? `${runs.length} model run reports in the latest saved records. Internal recovery steps remain deterministic.` : 'Use Run model-assisted recovery to collect an actual model-selected run. Availability is established by execution.';
 }
 for (const button of document.querySelectorAll('[data-view]')) button.addEventListener('click',()=>{
   if (button.dataset.view === 'lab') { $('results').hidden=false; refreshReports().catch(error=>toast(error.message)); showStudies().catch(error=>toast(error.message)); }
@@ -332,7 +332,7 @@ for (const button of document.querySelectorAll('[data-view]')) button.addEventLi
 async function showStudies() {
   const studies=await api('/api/studies'); let panel=$('model-studies');
   if(!panel){panel=element('section',undefined,'panel');panel.id='model-studies';$('lab').insertBefore(panel,$('results'));}
-  panel.replaceChildren(element('h2','Recorded subscription-model study'),element('p','Actual model-selected runs, recorded evidence. Each case used one attempt. This panel is replay, not a new live run.'));
+  panel.replaceChildren(element('h2','Recorded model study'),element('p','Actual model-selected runs, recorded evidence. Each case used one attempt. This panel is replay, not a new live run.'));
   if(!studies.records.length) panel.append(element('p','Not run in this installation.'));
   for(const row of studies.records){const line=element('div',undefined,'service-row');line.append(element('strong',row.case.replaceAll('_',' ')),badge(row.passed?'VERIFIED':'FAILED'),element('span',`${row.actions} buyer repairs. Model chose: ${row.model_actions.join(', ') || 'No action recorded'}. Result: ${row.state}.`));panel.append(line);}
 }

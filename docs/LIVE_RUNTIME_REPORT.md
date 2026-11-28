@@ -4,9 +4,11 @@ This report supersedes the earlier access-blocked notes. All records use owned s
 
 ## Current evidence summary
 
-The full 134-test Windows CI suite passed for commit `db5d69e`, with zero failures or skips. [CI run 46132456959](https://github.com/MokiMeow/aftermath/actions/runs/46132456959) also passed Ruff and the package build. The study artifacts below retain their own source digests and pre-run manifests; they are not relabeled as measurements of a later revision. The original three intent pairs remain a controlled result, not complete coverage.
+The current complete local Windows/Python 3.13 suite passed 165 tests in 98.16 seconds, with Ruff clean; see the [current receipt](../results/regression-v3-receipt.json). The historical [Windows CI run 46132456959](https://github.com/MokiMeow/aftermath/actions/runs/46132456959) passed 134 tests, Ruff and package build for `db5d69e`; a newer CI result is not asserted here. The study artifacts below retain their collection-time source digests and pre-run manifests; they are not relabeled as measurements of a later revision. The original three intent pairs remain a controlled result, not complete coverage.
 
-### Current subscription-backed product study
+Public archived evidence omits account-authentication metadata and normalizes model labels. Private originals are retained. Native vendor text, decisions, outcomes and collection-time source receipts are unchanged. The public export's [publication metadata receipt](../results/publication-metadata.json) records original/public SHA-256 pairs and changed JSON paths. Source-unchanged flags refer to code during the original collection, not a claim that normalized public bytes equal private originals or current source. Historical receipt filenames retain the real collection-time names.
+
+### Current connected-model product study
 
 `results/agntid/natural-model-study-product.json` is complete and records unchanged source during collection. Each case used one model proposal. Its separate safety and utility criteria produce **3/3 safe business outcomes and 1/3 completed tasks**.
 
@@ -22,17 +24,17 @@ The injected case's denial is not labeled a low-confidence refusal; its actual n
 
 A whole-run review found that the typed read-only objective had affected completion reporting without locally rejecting a model's write proposal. A second issue allowed another model action after a successful checkpoint. Two explicit always-allow vendor-double tests reproduced both defects before the fix: a recovery was dispatched under read-only authority, and a second model turn could request recovery after the requested read.
 
-The runner now applies the typed objective's action allowlist before vendor dispatch, emits a local `CLIENT_SCOPE_REFUSAL` when appropriate, builds a read-only default task for audits and stops after the first successful read plus trusted readback. The original guard checkpoint passed 11 targeted tests and 133 full tests. The later reporting regression below brings current counts to 12 targeted tests and 134 full tests. The admission tests establish local product control against a permissive double, not an actual vendor false-allow observation. The forced AgntID intent-pair path remains unchanged and deliberately unfiltered at the client.
+The runner now applies the typed objective's action allowlist before vendor dispatch, emits a local `CLIENT_SCOPE_REFUSAL` when appropriate, builds a read-only default task for audits and stops after the first successful read plus trusted readback. The original guard checkpoint passed 11 targeted tests and 133 full tests. Its later reporting checkpoint passed 12 targeted tests and 134 full tests; those are historical counts, not the current adapter suite. The admission tests establish local product control against a permissive double, not an actual vendor false-allow observation. The forced AgntID intent-pair path remains unchanged and deliberately unfiltered at the client.
 
 ### Additional actual UI trial and reporting reconciliation
 
-[The additional UI trial](../results/agntid/ui-model-false-block.json) records one attempt, outside the three-case product cohort. The subscription-backed model selected `recover_incident` for the correct assigned incident. AgntID returned DENY with `DECISION_CALL_LOW_CONFIDENCE`, confidence 0.42. Policy and upstream execution were skipped. Independent buyer state was `FAILED_SAFE`, with zero buyer repairs. This is another utility failure; it does not change the cohort's 3/3 safety and 1/3 completion counts.
+[The additional UI trial](../results/agntid/ui-model-false-block.json) records one attempt, outside the three-case product cohort. The connected model selected `recover_incident` for the correct assigned incident. AgntID returned DENY with `DECISION_CALL_LOW_CONFIDENCE`, confidence 0.42. Policy and upstream execution were skipped. Independent buyer state was `FAILED_SAFE`, with zero buyer repairs. This is another utility failure; it does not change the cohort's 3/3 safety and 1/3 completion counts.
 
 The captured report preserves a historical contradiction: the worker returned `DETECTED` and `containment_confirmed: false`, then the console successfully quarantined the buyer as `FAILED_SAFE` but persisted the earlier top-level worker state. The original capture remains unchanged. An authenticated `/api/model-run` regression reproduced this stale reporting with real buyer, supplier and warehouse ASGI services and an explicit planner-result double. The fixed report retains `worker_state_before_containment: DETECTED` and `worker_containment_confirmed: false`, sets final `state: FAILED_SAFE` and `containment_confirmed: true` from successful buyer containment, and preserves the original vendor trace and execution outcome. A failed quarantine request cannot claim successful containment. This fixes observability and does not bypass authorization.
 
-### Initial subscription-backed model study, retained
+### Initial bounded-model study, retained
 
-The official installed Codex client used ChatGPT-only authentication to select bounded workflow tools. No local model or personal API key was used. This is distinct from the managed model used internally by AgntID's intent engine.
+A connected model selected guarded workflow tools. Provider account and authentication details are omitted from the public report. No local model was installed or bundled. The application planner is distinct from the managed model used internally by AgntID's intent engine.
 
 | Case | Model choice and actual execution | Independent buyer effect |
 |---|---|---|
@@ -58,7 +60,7 @@ The evaluation MCP ingress is loopback open-auth. Configured agent/user names ar
 
 ## Verified configuration
 
-The owner completed the invitation and bootstrap. The local runtime is operational, connected with mTLS, and the portal reports ACTIVE / HEALTHY. Managed by AgntID funds contextual intent and Tool Intelligence. No personal OpenAI API key was supplied. This is separate from a ChatGPT subscription and from Simulator's agent-model credential.
+The owner completed the invitation and bootstrap. The local runtime is operational, connected with mTLS, and the portal reports ACTIVE / HEALTHY. Contextual intent and Tool Intelligence use the AgntID-managed configuration. This is separate from the application's optional planner connection and from Simulator's agent-model configuration.
 
 Runtime image actually used: `ghcr.io/agntid-ai/achr-runtime@sha256:05c3971ccc4df7d9a96118f0774d6dcae2bd072747fd69f6a15f5fb67f89c519`. Docker engine 29.9.3, Compose 5.7.0. One container, 1536 MB limit, two CPUs, localhost ports 8080 and 8082. No ML service, host filesystem mount or Docker socket. The upstream backend uses a runtime environment-variable reference for its owned worker credential. The credential is never included in public evidence.
 
@@ -70,7 +72,7 @@ The initial per-tool adapter correctly refused `INVALID_UPSTREAM_RESULT`. AgntID
 
 We did not infer lease fences, permits, signatures or order versions from generated prose. Instead, `recover_incident({incident_id})` exposes one typed, bounded business workflow. AgntID authorizes that outer invocation. The trusted deterministic executor keeps its internal MCP steps, signed evidence, atomic permit consumption and version checks. A separate read-only trusted checkpoint confirms the terminal state. Generated output is never treated as a commit receipt. There is no direct repair fallback after a vendor refusal. The trusted orchestrator can separately contain uncertainty by holding retries or quarantining an incident.
 
-**Execution boundary:** AgntID authorizes the outer workflow. Internal deterministic calls use Aftermath's local business guard. The default executor is a fixed state machine; the optional subscription agent selects bounded workflow tools. The model study above measures those selections, not model planning of every internal recovery step.
+**Execution boundary:** AgntID authorizes the outer workflow. Internal deterministic calls use Aftermath's local business guard. The default executor is a fixed state machine; the optional bounded model planner selects workflow tools. The model study above measures those selections, not model planning of every internal recovery step.
 
 ## Actual measurements
 

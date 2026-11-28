@@ -22,4 +22,4 @@ uv run aftermath benchmark --mode local --runtime .runtime-benchmark-new --base-
 
 Use a fresh runtime directory so earlier stop state and records remain preserved. The runner writes the case manifest and source receipt before measurement. Keep all three arms and negative outcomes in the result.
 
-Actual AgntID intent pairs, live acceptance, interruption studies and the subscription model study are separate evaluations in [LIVE_RUNTIME_REPORT.md](LIVE_RUNTIME_REPORT.md). Do not combine their sample counts or treat a safe refusal as a successful legitimate read.
+Actual AgntID intent pairs, live acceptance, interruption studies and the connected-model study are separate evaluations in [LIVE_RUNTIME_REPORT.md](LIVE_RUNTIME_REPORT.md). Do not combine their sample counts or treat a safe refusal as a successful legitimate read.

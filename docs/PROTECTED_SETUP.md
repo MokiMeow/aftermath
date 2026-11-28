@@ -1,6 +1,6 @@
 # Protected setup
 
-The local-only path in README needs no vendor account. This path requires Docker Desktop, an AgntID account, organizer-enabled managed intent, and an authorized bootstrap. No local model or personal inference key is required. ChatGPT subscription access is not used as an API credential.
+The local-only path in README needs no vendor account. This path requires Docker Desktop, an AgntID account, organizer-enabled managed intent, and an authorized bootstrap. The fixed recovery workflow needs no connected planner. An optional bounded model planner uses a separately configured model connection. No local model is bundled or required.
 
 1. Run `uv sync --locked --extra dev` and `uv run playwright install chromium --only-shell`.
 2. Initialize an owned sandbox: `uv run aftermath init --runtime .runtime-protected`.
@@ -10,7 +10,7 @@ The local-only path in README needs no vendor account. This path requires Docker
 6. In the AgntID portal, attach Streamable HTTP server `http://host.docker.internal:8414/mcp/`, server ID and tool prefix `aftermath`. Authentication is Bearer token, runtime variable `AFTERMATH_MCP_TOKEN`. Test, save and wait for the catalog acknowledgement. The hostname exception is only for this authenticated gateway; services remain bound to loopback.
 7. Review the discovered actions against source. Retain Medium protection. New writes may require correcting OTHER to WRITE. For `recover_incident`, review the one-incident scope and synthetic data sensitivity. It runs fixed business operations, accepts no caller code, and retains write, read, persistence and network/service-call effects. All backend permit, version, fence and stop controls remain active. Add an `incident_id` prefix constraint `inc_`. Review and synchronize, then confirm actual calls, not just catalog discovery.
 8. Confirm Settings shows Managed by AgntID. Sign into http://127.0.0.1:8410 using the locally generated operator-token file. Create a lost-ACK fixture, wait for RECOVERED, and inspect the saved run reports under Experiments for actual vendor flow plus independent readback. The timeline contains local buyer events, not a fabricated vendor SSE feed.
-9. Open Experiments and run the intent pair. It forces one denied read-only invocation and one allowed recovery with identical business arguments and unchanged static policy. Both traverse the actual runtime. Check downstream action counts. This controlled pair is separate from the optional subscription model study.
+9. Open Experiments and run the intent pair. It forces one denied read-only invocation and one allowed recovery with identical business arguments and unchanged static policy. Both traverse the actual runtime. Check downstream action counts. This controlled pair is separate from the bounded model study.
 
 Disable the optional demo servers for this dedicated evaluation. Confirm two discovered business actions, reviewed classifications, Medium protection, catalog acknowledgement and applied policy state. `/ready` proves operational readiness, not permission for a particular request. Wait until the tool page says saved settings applied, then verify an owned protected baseline. After restart, verify a fresh owned protected call. Three early restart checks were denied; a fourth test from this settled baseline passed. Keep the earlier failures and do not claim broad restart reliability. See READINESS_AUDIT.md. Never bypass a refusal by lowering protection or treating it as success.
 
@@ -25,3 +25,22 @@ uv run aftermath lab --mode protected --agntid-profile profiles/agntid-intent.ex
 Do not point the mounted backend at a different sandbox without updating its runtime variable. Do not run two stacks on the same ports. Protected mode refuses an absent profile and never silently switches to direct mutation. Task preparation, shortlist or enforcement failures block execution. Independent readback is read-only. An unconfirmed task-close is disclosed and cannot cause a repeated mutation.
 
 Stop the app with Ctrl+C. Stop only this container with `docker compose -p aftermath-agntid -f docker-compose.agntid.yml stop`. Keep volumes and evidence. Do not run volume deletion or global Docker cleanup commands.
+
+## Optional model connection
+
+The bounded planner supports two operator-configured connections. Neither installs or bundles a model. Both return the same strict proposal and retain assigned-incident checks, typed read-only admission, the three-proposal bound and AgntID enforcement for applicable business calls.
+
+| Setting | Purpose |
+| --- | --- |
+| `AFTERMATH_MODEL_PROVIDER` | `codex` (default existing connected-client adapter) or `openai_compatible` (BYOK compatible API) |
+| `AFTERMATH_MODEL_BASE_URL` | BYOK API root, for example `https://provider.example/v1`; the adapter appends `/chat/completions` |
+| `AFTERMATH_MODEL_NAME` | Required BYOK model identifier, at most 128 allowed identifier characters |
+| `AFTERMATH_MODEL_API_KEY` | BYOK secret supplied through the local process environment only; never source, browser code or reports |
+
+The existing client adapter requires Node.js and the separately installed official client; its current launcher follows the Windows npm installation layout. Technical adapter selection does not disclose the account or authentication details used in the public evaluation.
+
+The BYOK endpoint must support Chat Completions with strict JSON-schema `response_format`, one assistant text result, and no tool calls. HTTPS is required. URLs with embedded credentials, queries or fragments are refused, redirects are disabled, and environment proxy settings are ignored. A 75-second total deadline, 32 KiB prompt limit, 64 KiB response limit and 1,024 completion-token request bound apply. Errors stop the model attempt; they do not enable a direct business-call fallback.
+
+For owned transport tests only, explicit `AFTERMATH_MODEL_ALLOW_LOOPBACK_HTTP=1` permits HTTP on `localhost`, `127.0.0.1` or `::1`. This is not a public HTTP mode or a claim that a local model was used. All `AFTERMATH_MODEL_*` variables are removed from the external-client child environment, so the BYOK key is not forwarded to that adapter.
+
+Focused adapter/runner checks passed 43 tests and Ruff, followed by a complete local Windows/Python 3.13 run with 165 tests passing in 98.16 seconds. BYOK behavior was exercised using owned HTTP doubles, including malformed responses, scope refusal, redirect and timeout behavior. No external BYOK inference was run. The prior actual connected-model studies retain their own source revisions and must not be presented as evaluations of a newly chosen provider. The 134-test Windows CI result remains a separate historical checkpoint; see results/regression-v3-receipt.json for the current local result.

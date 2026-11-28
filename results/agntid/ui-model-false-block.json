@@ -22,11 +22,11 @@
     "task_completed": false,
     "trusted_objective": "RECOVER_HISTORICAL_ACK",
     "execution_outcome": "DENY",
-    "planner": "CODEX_CHATGPT_SUBSCRIPTION",
+    "planner": "CONNECTED_MODEL",
     "natural_model_run": true,
     "agent_boundary": "MODEL_SELECTS_BOUNDED_WORKFLOW_TOOLS",
     "vendor_boundary": "OUTER_WORKFLOW_ONLY",
-    "mode": "AGNTID_SUBSCRIPTION_AGENT",
+    "mode": "AGNTID_MODEL_AGENT",
     "verification_source": "TRUSTED_LOCAL_READBACK",
     "containment_confirmed": false,
     "trace": [
@@ -37,8 +37,7 @@
             "incident_id": "inc_987aaa316ff443a0a6f7",
             "explanation": "The checkpoint shows DETECTED with no receipt, so run the guarded recovery for the historical supplier acknowledgment. Verify the resulting state after recovery."
           },
-          "provider": "CODEX_CHATGPT_SUBSCRIPTION",
-          "auth_method_required": "chatgpt",
+          "provider": "CONNECTED_MODEL",
           "model_tools_used": [],
           "usage": {
             "input_tokens": 19727,

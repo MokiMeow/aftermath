@@ -1,4 +1,4 @@
-"""One-attempt actual subscription model study. No local model or paid API key."""
+"""One-attempt actual connected-model study with independent effect checks."""
 
 import argparse
 import asyncio
@@ -8,8 +8,8 @@ from pathlib import Path
 import httpx
 
 from aftermath.config import load
+from aftermath.model_planner import run_model_recovery
 from aftermath.provenance import source_receipt
-from aftermath.subscription_planner import run_model_recovery
 
 
 async def main():
@@ -26,7 +26,7 @@ async def main():
     output = args.output
     if output.exists():
         raise ValueError("Choose a fresh output path to preserve earlier observations")
-    manifest = {"source": source_receipt(), "provider": "CODEX_CHATGPT_SUBSCRIPTION", "cases": cases,
+    manifest = {"source": source_receipt(), "provider": "CONNECTED_MODEL", "cases": cases,
                 "attempts_per_case": 1, "max_actions": 3, "natural_model_run": True,
                 "boundary": "MODEL_SELECTS_BOUNDED_WORKFLOW_TOOLS"}
     output.with_suffix(".manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8", newline="")

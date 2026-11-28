@@ -92,7 +92,7 @@ def console_app(config):
     async def execute_admitted(iid, model=False):
         try:
             if model:
-                from aftermath.subscription_planner import run_model_recovery
+                from aftermath.model_planner import run_model_recovery
 
                 result = await run_model_recovery(load(Path(config["worker_config"])), iid)
             else:
@@ -196,7 +196,7 @@ def console_app(config):
         origin_check(request)
         authenticated(request)
         if not load(Path(config["worker_config"])).get("agntid"):
-            raise HTTPException(409, "Subscription agent requires the protected runtime")
+            raise HTTPException(409, "Model agent requires the protected runtime")
         async with admission_slot:
             if len(tasks) >= 4:
                 raise HTTPException(429, "RECOVERY_QUEUE_FULL")

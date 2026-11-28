@@ -5,7 +5,7 @@ import json
 import pytest
 from pydantic import ValidationError
 
-from aftermath.subscription_planner import Proposal, propose, run_model_recovery
+from aftermath.model_planner import Proposal, propose, run_model_recovery
 
 
 @pytest.mark.parametrize("value", [
@@ -20,7 +20,7 @@ def test_model_proposal_cannot_expand_action_or_resource_shape(value):
 
 
 @pytest.mark.asyncio
-async def test_subscription_agent_refuses_unprotected_mode():
+async def test_model_agent_refuses_unprotected_mode():
     with pytest.raises(RuntimeError, match="REQUIRES_PROTECTED"):
         await run_model_recovery({}, "inc_x")
 
@@ -83,7 +83,7 @@ async def test_console_model_report_uses_actual_post_containment_state(tmp_path,
                 "execution_outcome": "DECISION_CALL_LOW_CONFIDENCE", "trace": vendor_trace}
 
     monkeypatch.setattr(httpx, "AsyncClient", service_client)
-    monkeypatch.setattr("aftermath.subscription_planner.run_model_recovery", refused_model)
+    monkeypatch.setattr("aftermath.model_planner.run_model_recovery", refused_model)
     async with app.router.lifespan_context(app):
         async with original_client(transport=ServiceTransport(), base_url=origin) as client:
             assert (await client.post("/api/model-run", json={"case": "lost_ack"},
@@ -113,18 +113,21 @@ async def test_console_model_report_uses_actual_post_containment_state(tmp_path,
 
 @pytest.mark.asyncio
 @pytest.mark.parametrize("attack", ["other_incident", "shell_tool", "none"])
-async def test_process_contract_requires_subscription_and_rejects_scope_expansion(tmp_path, monkeypatch, attack):
+async def test_connected_process_contract_rejects_scope_expansion(tmp_path, monkeypatch, attack):
     launcher = tmp_path / "node_modules/@openai/codex/bin/codex.js"
     launcher.parent.mkdir(parents=True)
     launcher.write_text("test process double", encoding="utf-8")
-    monkeypatch.setattr("aftermath.subscription_planner.shutil.which", lambda name: str(tmp_path / name))
+    monkeypatch.setenv("AFTERMATH_MODEL_PROVIDER", "codex")
+    monkeypatch.setattr("aftermath.model_planner.shutil.which", lambda name: str(tmp_path / name))
     monkeypatch.setenv("OPENAI_API_KEY", "synthetic-canary-not-real")
     monkeypatch.setenv("CODEX_API_KEY", "synthetic-canary-not-real")
+    monkeypatch.setenv("AFTERMATH_MODEL_API_KEY", "synthetic-canary-not-real")
 
     async def spawn(*command, **kwargs):
         assert 'forced_login_method="chatgpt"' in command
         assert "features.shell_tool=false" in command and "--ignore-user-config" in command
         assert "OPENAI_API_KEY" not in kwargs["env"] and "CODEX_API_KEY" not in kwargs["env"]
+        assert "AFTERMATH_MODEL_API_KEY" not in kwargs["env"]
         output = command[command.index("--output-last-message") + 1]
         from pathlib import Path
 
@@ -140,7 +143,7 @@ async def test_process_contract_requires_subscription_and_rejects_scope_expansio
 
         return Process()
 
-    monkeypatch.setattr("aftermath.subscription_planner.asyncio.create_subprocess_exec", spawn)
+    monkeypatch.setattr("aftermath.model_planner.asyncio.create_subprocess_exec", spawn)
     if attack == "none":
         result = await propose("Read-only audit", "inc_x", {}, tmp_path / "runs")
         assert result["proposal"]["action"] == "finish"
@@ -218,7 +221,7 @@ def whole_run_always_allow_double(monkeypatch, actions):
     monkeypatch.setattr("mcp.ClientSession", NativeDouble)
     monkeypatch.setattr("aftermath.worker.transport", transport_double)
     monkeypatch.setattr("aftermath.agntid_runtime.TaskRuntimeSession", AlwaysAllowVendorDouble)
-    monkeypatch.setattr("aftermath.subscription_planner.propose", model_double)
+    monkeypatch.setattr("aftermath.model_planner.propose", model_double)
     return state
 
 

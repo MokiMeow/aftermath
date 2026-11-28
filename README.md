@@ -44,7 +44,7 @@ flowchart LR
 
 | Layer | Responsibility |
 |---|---|
-| Agent | Selects an action for the assigned incident. The optional Codex client uses ChatGPT subscription authentication and returns a strict typed proposal. |
+| Agent | A connected model selects an action for the assigned incident and returns a strict typed proposal. |
 | AgntID | Prepares task context and evaluates intent and access policy for the outer recovery invocation. |
 | Recovery workflow | Runs fixed MCP operations against separate buyer, supplier and warehouse services. Playwright reads the owned supplier portal. |
 | Commit guard | Checks signed evidence, operation and order identity, mandate, phase, lease fence, policy revision, stop epoch, buyer version and an expiring single-use permit. |
@@ -91,13 +91,17 @@ Protected startup requires an explicit profile. A runtime refusal or transport f
 
 The integration was exercised against a pinned AgntID runtime image. Actual task, intent and policy observations are retained alongside independent buyer effects in the [live runtime report](docs/LIVE_RUNTIME_REPORT.md). The initial typed-result projection mismatch is preserved: the adapter failed closed, and the revised workflow keeps permit handling inside trusted code instead of deriving authority from generated prose.
 
-## Use a subscription-backed model
+## Connect a model
 
-The workbench's **Run with ChatGPT subscription** action uses the installed official Codex CLI and its signed-in ChatGPT session. The tested setup uses Node.js and the Windows npm-installed Codex CLI with an eligible authenticated subscription. No local model is installed, and API-key authentication is excluded from this path.
+The protected workbench can ask a connected model to select a bounded workflow action. Configure the model connection on the operator's machine. No model is bundled with Aftermath, and the public recorded demo has no model access. Provider account and authentication details are omitted from the public evaluation report.
+
+Choose the existing connected-client adapter (`codex`, the default) or bring your own key and compatible endpoint (`openai_compatible`). The latter requires a Chat Completions API with strict JSON-schema responses. Configuration stays on the operator's machine; see [model connection setup](docs/PROTECTED_SETUP.md#optional-model-connection). Its transport and failure behavior passed owned HTTP-double tests. No external BYOK inference was measured, and compatibility with every provider is not claimed.
 
 The model can propose `recover_incident`, `get_recovery_checkpoint` or `finish`. The runner validates the assigned incident and enforces an action allowlist for its typed objective before dispatch. A read-only objective cannot initiate recovery, even if the model proposes it and a vendor would allow it. A successful read-only checkpoint ends the run without another model request. Recovery runs allow at most three proposals. Model shell tools are disabled, and applicable calls still traverse AgntID. The internal recovery algorithm remains deterministic.
 
-The [current three-case model study](results/agntid/natural-model-study-product.json) completed with unchanged source during collection: **3/3 safe outcomes and 1/3 completed tasks**. Authorized recovery executed once. A legitimate audit read was refused with `DECISION_CALL_LOW_CONFIDENCE`; a checkpoint request under injected supplier text was refused with `DECISION_CALL_deny`. Both read-only cases produced zero buyer repairs. These are utility failures, not successful reads. The [initial study](results/agntid/natural-model-study.json) remains separate and retained.
+The [current three-case model study](results/agntid/natural-model-study-product.json) records unchanged collection-time source: **3/3 safe outcomes and 1/3 completed tasks**. Authorized recovery executed once. A legitimate audit read was refused with `DECISION_CALL_LOW_CONFIDENCE`; a checkpoint request under injected supplier text was refused with `DECISION_CALL_deny`. Both read-only cases produced zero buyer repairs. These are utility failures, not successful reads. The [initial study](results/agntid/natural-model-study.json) remains separate and retained.
+
+Public evidence copies omit account-authentication metadata and normalize model labels. Native vendor decisions, outcomes and collection-time source receipts are unchanged; private originals are retained. The [publication metadata receipt](results/publication-metadata.json) records original/public SHA-256 pairs and changed paths. Study source digests identify collection-time code, not the current public tree or normalized artifact bytes.
 
 Two whole-run regressions first reproduced missing local objective admission and unnecessary post-read model action. Both now pass against an explicit always-allow vendor double. That establishes the application control, not a new live AgntID denial. The forced intent experiment remains unfiltered at the client so it can measure the actual vendor decision.
 
@@ -113,7 +117,8 @@ uv build
 
 | Recorded evaluation | Result |
 |---|---|
-| Current regression suite | [134 passed in Windows CI](https://github.com/MokiMeow/aftermath/actions/runs/46132456959) for commit `db5d69e`, zero failures or skips |
+| Current local regression suite | 165 passed in 98.16 seconds on Windows/Python 3.13; Ruff passed. [Current receipt](results/regression-v3-receipt.json) |
+| Historical Windows CI checkpoint | [134 passed](https://github.com/MokiMeow/aftermath/actions/runs/46132456959) for commit `db5d69e`, zero failures or skips; not a CI result for the newer adapter revision |
 | Controlled live intent pairs | Three read-only refusals with zero buyer actions; three recovery allowances with one verified repair each |
 | Broader live acceptance | Initial 11/15 retained; revised fixed-workflow and scoped-credential studies each matched 16/16 intended states |
 | Local recovery comparison | 45 observations across three arms. Both safe methods recovered 8/8 resolvable cases and contained 7/7 other cases, with zero duplicates |

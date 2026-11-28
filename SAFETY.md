@@ -4,7 +4,7 @@ Aftermath separates task authorization, business admission and effect verificati
 
 ## Public demo
 
-The public entry replays recorded synthetic incidents in the browser. It requires no operator token and has no connection to the owner's executor, signing keys, AgntID bootstrap credential or personal Codex session. Scenario choices affect only demo state. Recorded decisions must remain labeled as replay, with no claim that opening the page runs a new vendor decision.
+The public entry replays recorded synthetic incidents in the browser. It requires no operator token and has no connection to the owner's executor, signing keys, AgntID bootstrap credential or model connection. Scenario choices affect only demo state. Recorded decisions must remain labeled as replay, with no claim that opening the page runs a new vendor decision.
 
 Deploy only the exported public demo as a public static site. Do not expose the protected localhost services or remove operator authentication to make a demo accessible.
 
@@ -30,7 +30,7 @@ This protocol repairs historical acknowledgment. It does not establish current s
 
 ## Model and evidence handling
 
-The subscription client uses the official installed Codex CLI with ChatGPT-only authentication, read-only execution settings and disabled shell tools. It returns typed proposals for a single assigned incident. Business credentials are not sent to the model. The public demo never invokes this client.
+The bounded model planner supports an existing installed-client connection and an optional BYOK compatible API. Both return strict typed proposals for one assigned incident, with local objective admission and the same AgntID business route. The installed-client path disables shell and external tools and does not inherit model-key configuration. The BYOK path requires bounded HTTPS without redirects and keeps its key in the local process. Business credentials are not sent to either model connection. BYOK protocol tests use owned HTTP doubles; live external inference is not claimed. No model is bundled, and the public demo never invokes these adapters.
 
 Supplier text, model output and projected tool explanations are untrusted data. They are never rendered as HTML or treated as permit authority. Actual vendor observations, local checks, execution responses and independent verification stay distinct.
 

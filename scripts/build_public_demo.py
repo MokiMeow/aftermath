@@ -1,4 +1,4 @@
-"""Build a static, isolated replay without any runtime or subscription credential."""
+"""Build a static, isolated replay without runtime or model credentials."""
 
 import argparse
 import hashlib

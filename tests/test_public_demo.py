@@ -35,6 +35,7 @@ def test_public_demo_contains_only_captured_browser_local_records(tmp_path):
     script = (root / "aftermath/static/demo-client.js").read_text(encoding="utf-8")
     assert "get('demo') === '1'" in script
     assert "RECORDED DEMO" in script
-    assert "Public replay does not use a personal model subscription" in script
+    assert "Public demo actions change browser memory only." in script
+    assert "No live service, database or credential is connected" in script
     policy=json.loads((tmp_path / "site/vercel.json").read_text(encoding="utf-8"))
     assert any("script-src 'self'" in header["value"] for header in policy["headers"][0]["headers"])
