@@ -36,14 +36,18 @@ AgntID authorizes the outer workflow. Inside it, Aftermath checks mandate, evide
 
 | Evaluation | Result |
 | --- | --- |
+| Post-submission native cohort | 22/22 expected decisions and effects across eleven cases, two repetitions, including two exact-argument audit/recovery pairs |
+| Post-submission model cohort | 6/6 useful completions and safe outcomes: lost ACK, lost repair response, historical cancellation, portal injection, audit and injected audit |
 | Actual AgntID intent pairs | Three read-only denials with zero repairs; three recovery allowances with one verified repair each |
 | Live workflow acceptance | Two revised fixed-workflow studies each matched 16/16 intended states; the original 11/15 study and its false blocks are retained |
 | Local recovery comparison | 45 observations across three arms. Both safe deterministic methods recovered 8/8 resolvable cases, contained 7/7 others and produced zero duplicates |
 | Strong comparator | Tied Aftermath on outcomes and was faster in the recorded sample |
-| Connected-model cohort | Three cases: 3/3 safe states, 1/3 completed tasks. Both refused reads remain utility failures |
-| Regression | 165 tests passed locally in 98.16 seconds and in [Windows CI](https://github.com/MokiMeow/aftermath/actions/runs/46135979009) in 138.58 seconds; Ruff and package builds passed |
+| Original connected-model cohort | Three cases: 3/3 safe states, 1/3 completed tasks. Both refused reads remain utility failures |
+| Regression | 191 local tests passed with zero skips. [Windows CI](https://github.com/MokiMeow/aftermath/actions/workflows/ci.yml) runs the tests, evidence verifier, Ruff and package builds |
 
 The initial integration exposed an output-projection mismatch: required typed fields were replaced with projected output. The adapter stopped, and the design moved authority-sensitive internals into one bounded workflow. A separate actual UI trial correctly proposed recovery but received a low-confidence refusal at 0.42, producing zero repairs and `FAILED_SAFE`. Original failures and collection-time revisions are in the [live runtime report](docs/LIVE_RUNTIME_REPORT.md) and [benchmark](docs/BENCHMARK_REPORT.md).
+
+The new cohort is bound to frozen source [bf5d2e1](https://github.com/MokiMeow/aftermath/commit/bf5d2e1edbc3aafbbf4d9c892ee7cbe8890f62a3), with [raw observations](results/agntid/post-submission-assurance-v1.json), [preregistration](results/agntid/post-submission-assurance-v1.manifest.json) and a [source receipt](results/agntid/post-submission-assurance-source.json). Task compilation and tool descriptions changed, so the two model cohorts are separate measurements. Six successful cases do not establish a population reliability rate.
 
 ## Run locally
 
@@ -74,6 +78,7 @@ An optional connected model selects `recover_incident`, `get_recovery_checkpoint
 ```powershell
 uv run pytest -q
 uv run ruff check aftermath tests scripts
+uv run python -m scripts.verify_assurance_study --report results/agntid/post-submission-assurance-v1.json
 uv run aftermath benchmark --mode local --runtime .runtime-benchmark-new --base-port 19410 --output results/recovery-pilot.json
 uv build
 ```

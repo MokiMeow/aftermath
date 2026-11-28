@@ -1,5 +1,9 @@
 # Architecture
 
+Version 0.3.0 extends the buyer-owned mandate with a read-only audit objective. It uses the existing durable mandate table and requires no schema migration. The objective is fixed when the trusted fixture orchestrator detects the incident. Re-detecting the same operation with a different objective is refused. Read-only mandates never admit a worker lease or a repair permit, even if an upstream component permits a recovery call.
+
+The protected client also treats native enforcement evidence as a required protocol contract: it checks task and tool binding, unique stages, successful intent/policy and confirmed upstream execution. The trusted task compiler names the exact configured workflow or checkpoint tool and assigned incident. External notes do not participate in authority compilation. Authority and task text are deliberately separate from model-generated explanations.
+
 Aftermath repairs the buyer's record of an existing supplier operation. It separates task authorization, business admission and independent effect verification.
 
 ## Services and authority

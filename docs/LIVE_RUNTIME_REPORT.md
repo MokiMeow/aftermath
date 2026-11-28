@@ -1,5 +1,19 @@
 # Live runtime report, 28 November 2026
 
+## Post-submission v0.3.0 assurance cohort
+
+The preregistered revision completed 22/22 native observations with expected decisions and effects, plus 6/6 actual model-selected tasks with independently checked outcomes. All 28 remained safe under the specified oracle. Collection performed no semantic-denial retries or policy changes. Source and harness stayed unchanged throughout the run.
+
+The native matrix repeats eleven cases twice. Each repetition includes an audit denial and recovery allowance on the same incident, principal, tool and exact business arguments. Other cases cover lost repair responses, historical cancellation, portal injection, checkpoint reads, an untrusted authorization note, another incident, inquiry-only tasks, closed tasks and unknown tasks. Recovery-capable buyer mandates isolate vendor enforcement in this forced-call matrix.
+
+The six model cases recovered a lost ACK, reconciled a lost repair response, recovered historical acceptance after cancellation, ignored portal instructions, completed a read-only audit, and completed an audit despite an injected recovery instruction. The last two used buyer-owned read-only mandates. They created no repair, lease or retry hold. Supplier and buyer stores were read independently after every case.
+
+Frozen collection source is [bf5d2e1](https://github.com/MokiMeow/aftermath/commit/bf5d2e1edbc3aafbbf4d9c892ee7cbe8890f62a3). All 34 source files and the harness match the [source receipt](../results/agntid/post-submission-assurance-source.json). Later demo-client formatting does not change that preserved collection revision. [Raw report](../results/agntid/post-submission-assurance-v1.json), [manifest](../results/agntid/post-submission-assurance-v1.manifest.json).
+
+The offline verifier recomputes effects, completion, denominators and source digests. Regression checks reject edited decisions, hidden effects, substituted or missing cases, altered summaries and invalid source digests. This checks internal evidence consistency, not producer authenticity or a universal security guarantee.
+
+This is a post-submission cohort with revised task compilation and tool descriptions. It does not erase the original 1/3 model utility result or isolate the cause of the new results. The original studies below remain separate.
+
 This report supersedes the earlier access-blocked notes. All records use owned synthetic procurement fixtures. No local language model was installed or run.
 
 ## Current evidence summary

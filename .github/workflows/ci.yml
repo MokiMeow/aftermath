@@ -16,4 +16,6 @@ jobs:
       - run: uv run playwright install chromium --only-shell
       - run: uv run ruff check aftermath tests scripts
       - run: uv run pytest -q --tb=short
+      - name: Verify preserved experiment evidence
+        run: uv run python -m scripts.verify_assurance_study --report results/agntid/post-submission-assurance-v1.json
       - run: uv build

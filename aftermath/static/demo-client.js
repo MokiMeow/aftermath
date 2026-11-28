@@ -63,7 +63,13 @@
     const cards=document.querySelectorAll('#integrations .integration-card');
     if(cards[0]){write(cards[0].querySelector('.badge'),'RECORDED');write(cards[0].querySelector('p'),'Captured AgntID intent and policy decisions are replayed with their independently observed buyer effects. No new vendor call runs here.');write(cards[0].querySelector('.integration-detail'),'Execution mode: recorded replay. Original runtime observations remain attached to each captured run.');}
     if(cards[1]){write(cards[1].querySelector('.badge'),'RECORDED');write(cards[1].querySelector('p'),'Captured buyer, supplier and warehouse evidence is displayed locally. Public demo actions change browser memory only.');write(cards[1].querySelector('.integration-detail'),'No live service, database or credential is connected to this public replay.');}
-    if(cards[2]){write(cards[2].querySelector('.badge'),'RECORDED MODEL EVIDENCE');write(cards[2].querySelector('p'),'A connected planner proposes bounded workflows in the authenticated local application. This public demo replays recorded outcomes.');write(cards[2].querySelector('.integration-detail'),'Use the repository setup instructions to connect a planner and run model-assisted recovery locally.');}
+    if (cards[2]) {
+      write(cards[2].querySelector('.badge'), 'RECORDED MODEL EVIDENCE');
+      write(cards[2].querySelector('p'),
+        'A connected planner proposes bounded workflows in the authenticated local application. This public demo replays recorded outcomes.');
+      write(cards[2].querySelector('.integration-detail'),
+        'Use the repository setup instructions to connect a planner and run model-assisted recovery locally.');
+    }
     for(const row of document.querySelectorAll('#service-checks .service-row')){write(row.children[1],'Recorded only');write(row.children[2],'No live reachability or authentication check runs in the hosted demo.');}
   }
   if (enabled || hosted) {
