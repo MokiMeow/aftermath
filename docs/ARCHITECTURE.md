@@ -52,6 +52,14 @@ The optional model selects a bounded action, not the internal investigation step
 
 The original per-tool integration encountered output projection that omitted required typed fields. The revised `recover_incident` workflow keeps permits, signatures and version checks inside trusted code. [Actual observations](LIVE_RUNTIME_REPORT.md).
 
+## Scoped inspection and explicit recovery
+
+Version 0.4.0 adds an optional delegation path. The trusted coordinator opens a read-only parent task and one AgntID delegation with the assigned incident and checkpoint action. The application handle permits one exact checkpoint call, refuses extra arguments and other incidents before transport, and revokes itself locally before requesting native closure. Native preparation must acknowledge matching task and delegation identifiers. The native action name and canonical policy identifier name the same action in separate namespaces.
+
+The inspection task closes before a distinct recovery task opens. Only the coordinator's typed recovery objective can create that second task. A child result never supplies an objective, task ID, delegation ID or repair permission. Buyer-owned mandates remain the final write boundary. A read-only mandate cannot be upgraded even if a coordinator requests recovery.
+
+Both contexts use the same configured workload principal. This is scoped delegation, not independently authenticated specialist identities. Native execution flows bind the root task but omit the delegation identifier. Reports therefore distinguish the acknowledged delegation and sent context from the returned task-bound flow. Protected preparation also requires the workflow tools to be visible before opening a task; HTTP readiness alone is insufficient.
+
 ## Event and report flow
 
 The buyer allocates event sequence and commits its event under the same write transaction. Console snapshots and replay use the persisted sequence; reconnect resumes after the recorded cursor. Streams enforce operator authorization, bounded reads and explicit reset when history is unavailable.
@@ -66,6 +74,8 @@ The public demo is an isolated browser-memory replay of captured synthetic runs.
 | --- | --- |
 | `aftermath/worker.py` | Bounded recovery and protected outer workflow |
 | `aftermath/agntid_runtime.py` | Native MCP task contract and runtime observations |
+| `aftermath/delegation.py` | One-read child scope, closure and separately authorized recovery |
+| `aftermath/history_checks.py` | Independent reference model and real SQLite ordering exploration |
 | `aftermath/model_planner.py` | Connected-client/BYOK proposal adapters and bounded model loop |
 | `aftermath/gateway.py` | Scoped MCP ingress and business-tool dispatch |
 | `aftermath/buyer.py`, `aftermath/store.py` | Authority, evidence, atomic admission and event ledger |

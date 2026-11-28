@@ -52,6 +52,27 @@ uv run aftermath benchmark --mode local --runtime .runtime-benchmark-new --base-
 
 Actual runtime studies additionally require [protected setup](PROTECTED_SETUP.md). `scripts/run_live_acceptance.py`, `scripts/run_runtime_boundary_study.py`, `scripts/run_runtime_fault_check.py` and `scripts/run_natural_model_study.py` retain explicit entry points. Use fresh owned fixtures and preserve the generated per-case records. BYOK adapter tests use protocol doubles rather than a live external inference service.
 
+## Bounded transaction ordering study
+
+The post-submission study enumerates every ordering of six commands: original-worker commit, successor commit, precommit crash, lease takeover, stop and receipt replay. Each ordering runs against real SQLite transactions under recovery with unknown fulfillment, recovery after cancellation and a read-only mandate. An independent small reference model predicts admission, rollback and replay. After every command the checker verifies at most one repair, unchanged business identity and fulfillment, exact order version, permit consumption, receipt binding and contiguous persisted event sequence.
+
+This is 2,160 serial transaction schedules and 12,960 operations. It does not enumerate arbitrary concurrent executions. Existing two-process contention, stop and crash tests cover separate boundaries. Reports save source and harness hashes before collection, retain counterexamples and refuse reused output paths. The offline verifier recomputes complete permutation coverage and outcomes, rejecting omitted histories, duplicate rows, altered effects and false summaries.
+
+```powershell
+uv run python -m scripts.run_history_study --output results/history-new.json
+uv run python -m scripts.verify_history_study --report results/history-new.json --source-root .
+```
+
+## Evaluation of the new direction
+
+| Research gate | Decision |
+| --- | --- |
+| Prior art | Scoped delegation and transaction testing are established. The contribution is their measured interaction with evidence-bound recovery and commit failures, not a new delegation protocol. |
+| Essential AgntID use | Native task preparation, child delegation and call enforcement are required. There is no direct repair fallback. |
+| Uncertain experiment | A combined read/recovery task produced a live repair refusal. Separate exact task scopes are evaluated as a new cohort, preserving that utility failure. |
+| Practical problem | A read-only investigator can inspect uncertain transactions without inheriting repair authority. The buyer still admits only an exact authorized repair. |
+| Clear demo | Read one incident under child scope, close inspection, then execute one explicitly authorized root recovery with independent receipt verification. |
+
 ## Prior art and contribution
 
 | Primary source | Relevant existing work |

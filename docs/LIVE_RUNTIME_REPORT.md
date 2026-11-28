@@ -115,6 +115,16 @@ The Medium protection profile was retained. Newly discovered actions required re
 
 The natural model study remains a three-case bounded-tool experiment with recorded read false blocks. Separate vendor audit export, hostile multi-tenant process isolation and cross-organization exactly-once behavior were not established. The public interactive demo is isolated recorded replay, separate from the authenticated execution runtime. Runtime execution flows are client observations with actual correlation identifiers, not fabricated vendor audit records.
 
+## Scoped delegation, post-submission v0.4.0
+
+The [four-case preregistered cohort](../results/agntid/scoped-delegation-v1.json) completed all four jobs with unchanged source and harness: read-only audit, recovery, lost local repair response and historical cancellation. Audit produced zero buyer repairs; each recovery produced exactly one. Independent supplier readback retained one original purchase operation in every case. These are scripted product workflows, not new natural-model observations. [Manifest](../results/agntid/scoped-delegation-v1.manifest.json).
+
+Two earlier [native boundary probes](../results/agntid/delegation-boundaries-v1.json), one under an audit parent and one under a recovery parent, each allowed the delegated checkpoint, refused a forced repair before execution and denied a checkpoint after delegation closure. Both left zero buyer repairs. The forced repair returned an unstructured delegation-scope error, classified as ERROR rather than a structured native intent DENY. The closed delegation returned TASK_CONTEXT_INVALID. These diagnostic probes preceded the frozen product cohort and have no preregistered source claim.
+
+The first [combined-task diagnostic](../results/agntid/delegation-combined-task-diagnostic.json) completed its delegated audit but refused root recovery after the read. This remains a utility failure. The revised coordinator closes the read task and creates a separate exact recovery task from the trusted typed job. It does not retry a refused task, alter policy or let child output authorize recovery. An initial local catalog preflight also incorrectly required disabled legacy per-tool mappings; a regression test now limits the requirement to configured workflow actions.
+
+Native delegation preparation acknowledges task and delegation IDs; successful execution flows expose the root task only. Both contexts share the configured workload principal, with no OAuth identity verification claim. The same Medium protection profile and the same two business actions were retained. Healthy HTTP readiness did not establish tool readiness after rediscovery; reviewed classifications and applied-policy synchronization were checked separately.
+
 ## Rejected context-omission hypothesis
 
 One additional owned ablation used the same incident and business arguments. The explicit read-only task was denied with TOOL_NOT_RELEVANT. Omitting task context was also denied, with TASK_CONTEXT_MISSING. Both left zero buyer actions and the incident DETECTED. Thus omission did not bypass intent in this runtime. This single observation is not a broad security guarantee. It is stronger than the earlier documentation assumption that missing prompt context could simply skip intent. Evidence: results/agntid/context-omission-ablation.json.
