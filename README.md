@@ -10,6 +10,10 @@ A supplier accepts an order, but its acknowledgment never reaches the buyer. Aft
 
 The workbench connects the incident, trusted objective, proposed action, authorization decision, effect receipt and independent verification. Search by incident, order or operation; inspect evidence; compare intent; and follow persisted events. The hosted UI replays actual captured synthetic runs. The downloaded runtime executes new work against owned services.
 
+## Current development
+
+Version 0.3.0 adds immutable buyer-owned read-only mandates, stricter native enforcement receipts, and a preregistered native/model evaluation runner. A protected workflow requires matching task and tool identifiers, successful intent and policy stages, and confirmed upstream execution. A read-only buyer mandate cannot be upgraded by rediscovery or fresh MCP sessions. The submitted [v0.2.1 release](https://github.com/MokiMeow/aftermath/releases/tag/v0.2.1), film and original observations remain preserved. These additions are post-submission development.
+
 ## Same action, different authority
 
 Three actual AgntID experiments held the principal, recovery tool, incident arguments and static policy fixed. A read-only audit objective was denied with zero buyer actions. A recovery objective was allowed with one independently verified repair per incident.

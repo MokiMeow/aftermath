@@ -248,6 +248,6 @@ async def test_read_only_success_stops_before_second_model_can_request_write(mon
     result = await run_model_recovery(config, "inc_owned", objective="READ_ONLY_AUDIT")
     assert state["vendor_calls"] == ["get_recovery_checkpoint"]
     assert len(state["model_calls"]) == 1 and state["effects"] == 0
-    assert state["tasks"][0].startswith("Read-only audit")
+    assert state["tasks"][0].startswith("Execute exactly one read-only inspection")
     assert result["state"] == "DETECTED" and result["task_completed"] is True
     assert result["execution_outcome"] == "ALLOW"

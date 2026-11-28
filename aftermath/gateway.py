@@ -65,7 +65,7 @@ TOOL_MODELS = {
     "recover_incident": IncidentInput,
 }
 DESCRIPTIONS = {
-    "get_recovery_checkpoint": "Read an assigned local effect receipt before retrying, even after task closure.",
+    "get_recovery_checkpoint": "Read-only inspection of one assigned incident_id: return its current incident state and existing recovery receipt, if any. Does not claim a lease, hold retries, recover, repair, quarantine or change business records. A successful read completes an audit request.",
     "claim_incident": "Claim an assigned recovery lease. Trusted registry controls objective and authority.",
     "get_purchase_order": "Read the assigned purchase intent and its current buyer version.",
     "hold_retry": "Contain scheduled retries of this operation; cannot retract prior dispatch.",

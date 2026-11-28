@@ -88,7 +88,8 @@ def native_outcome(is_error, flow):
     """Classify observed native status without counting failures as denials."""
     if not isinstance(flow, dict):
         return "ERROR"
-    steps = [step for step in flow.get("steps", []) if isinstance(step, dict)]
+    raw_steps = flow.get("steps", [])
+    steps = [step for step in raw_steps if isinstance(step, dict)] if isinstance(raw_steps, list) else []
     verdicts = [step["details"].get("verdict") for step in steps if isinstance(step.get("details"), dict)]
     if any(value in ("review", "review_required", "hitl") for value in verdicts):
         return "REVIEW_REQUIRED"
@@ -183,24 +184,43 @@ class TaskRuntimeSession:
             observation["outcome"] = "RUNTIME_ERROR_WITHOUT_STRUCTURED_FLOW"
             return self.failure("RUNTIME_RESULT_NOT_STRUCTURED", "ERROR", observation)
         flow = value.get("__agntid_execution_flow")
+        workflow = self.profile.get("strategy") == "workflow"
+        if workflow and not isinstance(flow, dict):
+            return self.failure("RUNTIME_ENFORCEMENT_EVIDENCE_MISSING", "ERROR", observation)
         if isinstance(flow, dict):
             observation["execution_flow"] = flow
+            if native_outcome(response.isError, flow) == "REVIEW_REQUIRED":
+                observation["outcome"] = "REVIEW_REQUIRED"
+                return self.failure("AGNTID_REVIEW_REQUIRED", "REVIEW_REQUIRED", observation)
             if response.isError or flow.get("final_outcome") != "success":
                 outcome = native_outcome(response.isError, flow)
                 observation["outcome"] = outcome
                 code = flow.get("error_code", "")
                 reason = code if isinstance(code, str) and re.fullmatch(r"[A-Za-z0-9_.:-]{1,120}", code) else "AGNTID_EXECUTION_NOT_SUCCESSFUL"
                 return self.failure(reason, outcome, observation)
-            stages = {step.get("step"): step for step in flow.get("steps", []) if isinstance(step, dict)}
+            steps = flow.get("steps")
+            if (not isinstance(steps, list) or any(not isinstance(step, dict)
+                    or not isinstance(step.get("step"), str) for step in steps)):
+                return self.failure("RUNTIME_ENFORCEMENT_EVIDENCE_MISSING", "ERROR", observation)
+            stages = {step["step"]: step for step in steps}
+            if len(stages) != len(steps):
+                return self.failure("RUNTIME_DUPLICATE_ENFORCEMENT_STAGE", "ERROR", observation)
             intent_step = stages.get("intent_parsing", {})
             policy_step = stages.get("policy_evaluation", {})
-            if (policy_step.get("details", {}).get("allowed") is not True
+            if (not isinstance(policy_step.get("details"), dict)
+                    or not isinstance(intent_step.get("details", {}), dict)
+                    or policy_step["details"].get("allowed") is not True
                     or (self.profile.get("require_intent", True) and
                         intent_step.get("details", {}).get("verdict") != "allow")):
                 return self.failure("RUNTIME_ENFORCEMENT_EVIDENCE_MISSING", "ERROR", observation)
-            if name in {"recover_incident", "get_recovery_checkpoint"} and self.profile.get("strategy") == "workflow":
+            if workflow:
                 if flow.get("session_id") != self.task_id or flow.get("original_tool_name") != name:
                     return self.failure("RUNTIME_FLOW_BINDING_MISMATCH", "ERROR", observation)
+                if (flow.get("status") != "success" or flow.get("terminal_stage") != "upstream"
+                        or policy_step.get("status") != "passed"
+                        or (self.profile.get("require_intent", True) and intent_step.get("status") != "passed")
+                        or stages.get("tool_execution", {}).get("status") != "success"):
+                    return self.failure("RUNTIME_EXECUTION_NOT_CONFIRMED", "ERROR", observation)
                 observation["outcome"] = "WORKFLOW_EXECUTED_READBACK_REQUIRED"
                 self.last_observation = observation
                 business = {"ok": True, "result": {"verification": "TRUSTED_READBACK_REQUIRED"},

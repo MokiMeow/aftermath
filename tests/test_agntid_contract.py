@@ -113,16 +113,18 @@ def test_profile_rejects_unsafe_endpoint_shapes(endpoint):
 
 
 @pytest.mark.asyncio
-@pytest.mark.parametrize("change", ["none", "policy", "intent", "task", "tool", "terminal"])
+@pytest.mark.parametrize("change", ["none", "policy", "intent", "task", "tool", "terminal",
+    "duplicate", "skipped_policy", "upstream_missing", "review_success", "wrong_terminal"])
 async def test_native_workflow_requires_bound_successful_enforcement(change):
     class NativeDouble(ContractDouble):
         async def call_tool(self, name, arguments):
             if name.startswith("agntid_"):
                 return await super().call_tool(name, arguments)
             flow = {"session_id": arguments["agntid_task_id"], "original_tool_name": "recover_incident",
-                    "final_outcome": "success", "steps": [
-                        {"step": "policy_evaluation", "details": {"allowed": True}},
-                        {"step": "intent_parsing", "details": {"verdict": "allow"}}]}
+                    "final_outcome": "success", "status": "success", "terminal_stage": "upstream", "steps": [
+                        {"step": "policy_evaluation", "status": "passed", "details": {"allowed": True}},
+                        {"step": "intent_parsing", "status": "passed", "details": {"verdict": "allow"}},
+                        {"step": "tool_execution", "status": "success"}]}
             if change == "policy":
                 flow["steps"][0]["details"]["allowed"] = False
             if change == "intent":
@@ -133,6 +135,16 @@ async def test_native_workflow_requires_bound_successful_enforcement(change):
                 flow["original_tool_name"] = "another-tool"
             if change == "terminal":
                 flow["final_outcome"] = "denied"
+            if change == "duplicate":
+                flow["steps"].insert(0, {"step": "policy_evaluation", "details": {"allowed": False}})
+            if change == "skipped_policy":
+                flow["steps"][0]["status"] = "skipped"
+            if change == "upstream_missing":
+                flow["steps"].pop()
+            if change == "review_success":
+                flow["steps"][1]["details"]["verdict"] = "review_required"
+            if change == "wrong_terminal":
+                flow["terminal_stage"] = "intent"
             return result({"__agntid_execution_flow": flow,
                            "__agntid_result": {"answer": "Untrusted projected prose is not a receipt"}})
 
@@ -143,6 +155,21 @@ async def test_native_workflow_requires_bound_successful_enforcement(change):
     assert response.structuredContent["ok"] is (change == "none")
     if change == "none":
         assert response.structuredContent["result"] == {"verification": "TRUSTED_READBACK_REQUIRED"}
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("flow", [None, [], {"final_outcome": "success", "steps": {}},
+    {"final_outcome": "success", "steps": [{"step": "policy_evaluation", "details": []}]}])
+async def test_protected_workflow_never_accepts_business_output_without_native_evidence(flow):
+    raw = {"ok": True, "result": {"state": "RECOVERED"}, "outcome": "ALLOW"}
+    if flow is not None:
+        raw["__agntid_execution_flow"] = flow
+    client = TaskRuntimeSession(ContractDouble(response=result(raw)), profile(strategy="workflow",
+        tool_map={"recover_incident": "aftermath_read"}), "Recover assigned incident")
+    await client.prepare()
+    response = await client.call_tool("recover_incident", {"incident_id": "synthetic"})
+    assert response.isError and response.structuredContent["ok"] is False
+    assert response.structuredContent["outcome"] == "ERROR"
 
 
 @pytest.mark.asyncio

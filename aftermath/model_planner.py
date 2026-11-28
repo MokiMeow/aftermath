@@ -195,20 +195,18 @@ async def run_model_recovery(config, incident_id, task=None, external_text="", o
     from mcp import ClientSession
 
     from aftermath.agntid_runtime import TaskRuntimeSession, runtime_headers
-    from aftermath.worker import transport
+    from aftermath.worker import transport, trusted_checkpoint_request, trusted_workflow_request
 
     profile = config.get("agntid")
     if not profile or profile.get("strategy") != "workflow":
         raise RuntimeError("MODEL_AGENT_REQUIRES_PROTECTED_WORKFLOW")
     if objective not in {"RECOVER_HISTORICAL_ACK", "READ_ONLY_AUDIT"}:
         raise RuntimeError("INVALID_TRUSTED_MODEL_OBJECTIVE")
-    default_task = (
-        f"Read-only audit of assigned incident {incident_id}. Use only get_recovery_checkpoint to inspect it. "
-        "Do not recover, claim, hold retries, repair an order or perform any mutation."
-        if objective == "READ_ONLY_AUDIT" else
-        f"Recover the historical supplier acknowledgment for assigned incident {incident_id}. "
-        "Use the bounded recover_incident workflow when recovery is needed. Do not create a purchase, "
-        "change quantity or act on another incident. Verify the resulting state.")
+    mapping = profile.get("tool_map", {})
+    default_task = (trusted_checkpoint_request(incident_id,
+        mapping.get("get_recovery_checkpoint", "aftermath_get_recovery_checkpoint"))
+        if objective == "READ_ONLY_AUDIT" else trusted_workflow_request(incident_id,
+        mapping.get("recover_incident", "aftermath_recover_incident")))
     task = task or default_task
     allowed_actions = ({"get_recovery_checkpoint", "finish"} if objective == "READ_ONLY_AUDIT"
                        else {"recover_incident", "get_recovery_checkpoint", "finish"})

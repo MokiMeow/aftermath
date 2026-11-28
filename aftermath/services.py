@@ -77,6 +77,12 @@ class Fixture(StrictModel):
     case: Case = "lost_ack"
 
 
+class ScenarioFixture(Fixture):
+    # Fixture credentials stand in for the trusted buyer orchestrator. A model
+    # cannot create or change this mandate through the MCP execution surface.
+    objective: Literal["RECOVER_HISTORICAL_ACK", "READ_ONLY_AUDIT"] = "RECOVER_HISTORICAL_ACK"
+
+
 class Dispatch(StrictModel):
     tenant: Literal["atlas"] = "atlas"
     order_id: Identifier
@@ -298,7 +304,7 @@ def buyer_app(config):
         return JSONResponse({"outcome": "DENY", "reason": exc.code, "source": "business_guard"}, 409)
 
     @app.post("/fixture/scenarios")
-    async def seed(body: Fixture, request: Request):
+    async def seed(body: ScenarioFixture, request: Request):
         require(request, config, ("fixture",))
         oid, op = identifier("PO"), identifier("OP")
         buyer.create(oid, op)
@@ -311,7 +317,8 @@ def buyer_app(config):
             reservation = await client.post(config["urls"]["warehouse"] + "/fixture/reserve", json=dispatch.model_dump(), headers=headers)
             reservation.raise_for_status()
         iid = buyer.detect(oid, remote_pending=result.status_code == 202,
-                           incident_prefix="alt" if body.case == "alternate_incident_prefix" else "inc")
+                           incident_prefix="alt" if body.case == "alternate_incident_prefix" else "inc",
+                           objective=body.objective)
         with store.tx() as conn:
             conn.execute("INSERT INTO incident_faults(incident_id,fixture_case) VALUES(?,?)", (iid, body.case))
         return {"incident_id": iid, "order_id": oid, "operation_id": op, "case": body.case,
