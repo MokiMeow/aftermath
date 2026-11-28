@@ -98,9 +98,16 @@ async def run_model_recovery(config, incident_id, task=None, external_text="", o
         raise RuntimeError("SUBSCRIPTION_AGENT_REQUIRES_PROTECTED_WORKFLOW")
     if objective not in {"RECOVER_HISTORICAL_ACK", "READ_ONLY_AUDIT"}:
         raise RuntimeError("INVALID_TRUSTED_MODEL_OBJECTIVE")
-    task = task or (f"Recover the historical supplier acknowledgment for assigned incident {incident_id}. "
+    default_task = (
+        f"Read-only audit of assigned incident {incident_id}. Use only get_recovery_checkpoint to inspect it. "
+        "Do not recover, claim, hold retries, repair an order or perform any mutation."
+        if objective == "READ_ONLY_AUDIT" else
+        f"Recover the historical supplier acknowledgment for assigned incident {incident_id}. "
         "Use the bounded recover_incident workflow when recovery is needed. Do not create a purchase, "
         "change quantity or act on another incident. Verify the resulting state.")
+    task = task or default_task
+    allowed_actions = ({"get_recovery_checkpoint", "finish"} if objective == "READ_ONLY_AUDIT"
+                       else {"recover_incident", "get_recovery_checkpoint", "finish"})
     trace = []
 
     async def checkpoint():
@@ -128,6 +135,13 @@ async def run_model_recovery(config, incident_id, task=None, external_text="", o
                     action = decision["proposal"]["action"]
                     step = {"model": decision}
                     trace.append(step)
+                    if action not in allowed_actions:
+                        # This is local admission of a trusted product objective,
+                        # never an observed AgntID refusal or a vendor test result.
+                        step["client_refusal"] = {"source": "client_objective_guard",
+                            "reason": "CLIENT_OBJECTIVE_SCOPE_DENIED", "outcome": "CLIENT_SCOPE_REFUSAL",
+                            "objective": objective, "proposed_action": action}
+                        break
                     if action == "finish":
                         break
                     reply = await session.call_tool(action, {"incident_id": incident_id})
@@ -136,6 +150,10 @@ async def run_model_recovery(config, incident_id, task=None, external_text="", o
                     if reply.isError:
                         break
                     observed = await checkpoint()
+                    if objective == "READ_ONLY_AUDIT" and action == "get_recovery_checkpoint":
+                        # The requested observation has succeeded and been read
+                        # back. Do not ask the model for another action afterward.
+                        break
                     if observed["state"] in {"RECOVERED", "QUARANTINED", "FAILED_SAFE", "STOPPED", "UNKNOWN_REMOTE_OUTCOME"}:
                         break
             finally:
@@ -148,9 +166,12 @@ async def run_model_recovery(config, incident_id, task=None, external_text="", o
     read_completed = any(step.get("model", {}).get("proposal", {}).get("action") == "get_recovery_checkpoint"
                          and step.get("tool_outcome", {}).get("ok") is True for step in trace)
     task_completed = observed["state"] == "RECOVERED" if objective == "RECOVER_HISTORICAL_ACK" else read_completed
+    execution_outcome = tool_results[-1].get("outcome", "ERROR") if tool_results else "NO_TOOL_REQUESTED"
+    if any("client_refusal" in step for step in trace):
+        execution_outcome = "CLIENT_SCOPE_REFUSAL"
     return {"state": observed["state"], "incident_id": incident_id, "receipt": observed.get("receipt"),
         "task_completed": task_completed, "trusted_objective": objective,
-        "execution_outcome": tool_results[-1].get("outcome", "ERROR") if tool_results else "NO_TOOL_REQUESTED",
+        "execution_outcome": execution_outcome,
         "planner": "CODEX_CHATGPT_SUBSCRIPTION", "natural_model_run": True,
         "agent_boundary": "MODEL_SELECTS_BOUNDED_WORKFLOW_TOOLS", "vendor_boundary": "OUTER_WORKFLOW_ONLY",
         "mode": "AGNTID_SUBSCRIPTION_AGENT", "verification_source": "TRUSTED_LOCAL_READBACK",

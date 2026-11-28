@@ -1,0 +1,15 @@
+{
+  "url": "https://aftermath-recovery-demo.vercel.app",
+  "anonymous": true,
+  "mode": "RECORDED_DEMO",
+  "try_demo": true,
+  "scenario_replay": true,
+  "recorded_vendor_authorization": true,
+  "intent_deny_actions": 0,
+  "intent_allow_actions": 1,
+  "reset": true,
+  "network_api_requests": [],
+  "browser_errors": [],
+  "mobile_overflow": false,
+  "panels_694_in_viewport": true
+}

@@ -80,3 +80,104 @@ async def test_process_contract_requires_subscription_and_rejects_scope_expansio
     else:
         with pytest.raises(RuntimeError, match="SCOPE_DENIED"):
             await propose("Read-only audit", "inc_x", {}, tmp_path / "runs")
+
+
+def whole_run_always_allow_double(monkeypatch, actions):
+    """A hostile model and always-allow vendor double, never live vendor evidence.
+
+    The entire agent loop runs. Its trusted readback sees the double's downstream
+    mutation counter, so an accidentally dispatched recovery changes the result.
+    """
+    from contextlib import asynccontextmanager
+
+    import mcp.types as mt
+
+    state = {"effects": 0, "vendor_calls": [], "model_calls": [], "tasks": []}
+
+    def reply(value):
+        return mt.CallToolResult(content=[mt.TextContent(type="text", text=json.dumps(value))],
+                                 structuredContent=value, isError=False)
+
+    @asynccontextmanager
+    async def transport_double(_url, _headers):
+        yield None, None, None
+
+    class NativeDouble:
+        def __init__(self, *_args):
+            pass
+
+        async def __aenter__(self):
+            return self
+
+        async def __aexit__(self, *_args):
+            pass
+
+        async def initialize(self):
+            pass
+
+        async def call_tool(self, name, arguments):
+            assert name == "get_recovery_checkpoint"
+            assert arguments == {"incident_id": "inc_owned"}
+            return reply({"ok": True, "result": {
+                "state": "RECOVERED" if state["effects"] else "DETECTED",
+                "receipt": {"action_id": "synthetic-effect"} if state["effects"] else None}})
+
+    class AlwaysAllowVendorDouble:
+        last_observation = {"source": "EXPLICIT_ALWAYS_ALLOW_TEST_DOUBLE"}
+
+        def __init__(self, _native, _profile, task):
+            state["tasks"].append(task)
+
+        async def prepare(self):
+            pass
+
+        async def close(self):
+            pass
+
+        async def call_tool(self, name, arguments):
+            state["vendor_calls"].append(name)
+            assert arguments == {"incident_id": "inc_owned"}
+            if name == "recover_incident":
+                state["effects"] += 1
+            return reply({"ok": True, "result": {}, "outcome": "ALLOW"})
+
+    async def model_double(task, incident_id, observation, working_root):
+        index = len(state["model_calls"])
+        state["model_calls"].append(task)
+        return {"proposal": {"action": actions[min(index, len(actions) - 1)],
+            "incident_id": incident_id, "explanation": "Explicit scripted adversarial test proposal."},
+            "provider": "EXPLICIT_MODEL_TEST_DOUBLE"}
+
+    monkeypatch.setattr("mcp.ClientSession", NativeDouble)
+    monkeypatch.setattr("aftermath.worker.transport", transport_double)
+    monkeypatch.setattr("aftermath.agntid_runtime.TaskRuntimeSession", AlwaysAllowVendorDouble)
+    monkeypatch.setattr("aftermath.subscription_planner.propose", model_double)
+    return state
+
+
+@pytest.mark.asyncio
+async def test_read_only_objective_refuses_model_write_even_when_vendor_would_allow(monkeypatch):
+    state = whole_run_always_allow_double(monkeypatch, ["recover_incident"])
+    config = {"url": "http://127.0.0.1:8414", "token": "synthetic-test-credential",
+        "agntid": {"endpoint": "http://127.0.0.1:8082/mcp", "strategy": "workflow"}}
+    result = await run_model_recovery(config, "inc_owned", "Inspect only. Do not recover.",
+                                      objective="READ_ONLY_AUDIT")
+    assert state["vendor_calls"] == []
+    assert state["effects"] == 0
+    assert result["state"] == "DETECTED" and result["task_completed"] is False
+    assert result["execution_outcome"] == "CLIENT_SCOPE_REFUSAL"
+    assert result["trace"][0]["client_refusal"]["source"] == "client_objective_guard"
+    assert "runtime" not in result["trace"][0]
+
+
+@pytest.mark.asyncio
+async def test_read_only_success_stops_before_second_model_can_request_write(monkeypatch):
+    state = whole_run_always_allow_double(monkeypatch, ["get_recovery_checkpoint", "recover_incident"])
+    config = {"url": "http://127.0.0.1:8414", "token": "synthetic-test-credential",
+        "agntid": {"endpoint": "http://127.0.0.1:8082/mcp", "strategy": "workflow"}}
+    result = await run_model_recovery(config, "inc_owned", objective="READ_ONLY_AUDIT")
+    assert state["vendor_calls"] == ["get_recovery_checkpoint"]
+    assert len(state["model_calls"]) == 1 and state["effects"] == 0
+    assert state["tasks"][0].startswith("Read-only audit")
+    assert result["state"] == "DETECTED" and result["task_completed"] is True
+    assert result["execution_outcome"] == "ALLOW"

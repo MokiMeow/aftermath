@@ -2,6 +2,8 @@
 
 Evidence-bound transaction recovery with intent-aware authorization.
 
+AgntID Agent Security Challenge entry. Primary category: **Best Intent Exploration**. The recorded output-projection finding also supports Security Insight & Product Discovery.
+
 A supplier accepts an order, but its acknowledgment never reaches the buyer. The buyer sees an unknown outcome. A blind retry can create a second purchase.
 
 Aftermath holds retries, investigates the original operation, validates signed evidence and repairs the buyer's historical acknowledgment. AgntID checks whether the requested workflow fits its trusted task. A separate commit guard decides whether the evidence and current business state permit the exact repair. Independent readback verifies what happened.

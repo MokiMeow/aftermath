@@ -66,3 +66,5 @@ Judge both safety and task completion. A legitimate read refused by confidence c
 The final film should show the failure first, then actual working recovery, an unchanged-invocation intent pair, the independent business guard and measured results. Use current interface footage. Label the illustrative opening, public replay and actual execution distinctly.
 
 No final video URL is included until the rendered film is inspected and uploaded. The competition recording must be no longer than 180 seconds. Hosted demo and repository links must be reviewer-accessible before submission.
+
+The [anonymous hosted-browser verification](../results/public-demo-verification.json) records recovery replay, the captured intent pair with zero and one buyer repairs, reset, mobile panel bounds, zero browser errors and zero executor API requests.
