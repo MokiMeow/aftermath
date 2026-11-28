@@ -32,15 +32,21 @@ class Buyer:
                 (order_id, tenant, operation_id, sku, quantity),
             )
 
-    def detect(self, order_id: str, dispatched=True, remote_pending=False, incident_prefix="inc"):
+    def detect(self, order_id: str, dispatched=True, remote_pending=False, incident_prefix="inc",
+               objective="RECOVER_HISTORICAL_ACK"):
         if incident_prefix not in {"inc", "alt"}:
             raise Denied("INVALID_INCIDENT_PREFIX")
+        if objective not in {"RECOVER_HISTORICAL_ACK", "READ_ONLY_AUDIT"}:
+            raise Denied("INVALID_MANDATE_OBJECTIVE")
         with self.store.tx() as conn:
             order = conn.execute("SELECT * FROM orders WHERE id=?", (order_id,)).fetchone()
             if order is None:
                 raise Denied("UNKNOWN_ORDER")
-            prior = conn.execute("SELECT id FROM incidents WHERE operation_id=?", (order["operation_id"],)).fetchone()
+            prior = conn.execute("SELECT i.id,m.objective FROM incidents i JOIN mandates m ON m.id=i.mandate_id "
+                                 "WHERE i.operation_id=?", (order["operation_id"],)).fetchone()
             if prior:
+                if prior["objective"] != objective:
+                    raise Denied("IMMUTABLE_MANDATE_OBJECTIVE")
                 return prior["id"]
             epoch = conn.execute("SELECT epoch FROM controls WHERE tenant=?", (order["tenant"],)).fetchone()[0]
             iid, mid = identifier(incident_prefix), identifier("mandate")
@@ -50,16 +56,17 @@ class Buyer:
                 "VALUES(?,?,?,?,'DETECTED',?,?)",
                 (iid, order["tenant"], order_id, order["operation_id"], now, mid),
             )
+            phase = "AUDIT" if objective == "READ_ONLY_AUDIT" else "CONTAIN"
             conn.execute(
                 "INSERT INTO mandates VALUES(?,?,?,?,?,?,?,?,?,0)",
-                (mid, iid, order["tenant"], "recovery-worker", "RECOVER_HISTORICAL_ACK", "CONTAIN",
+                (mid, iid, order["tenant"], "recovery-worker", objective, phase,
                  epoch, 1, now + 120),
             )
             self.store.emit(conn, iid, "erp", "incident.created", {
                 "operation_id": order["operation_id"], "original_dispatch": dispatched,
                 "remote_outcome": "UNKNOWN", "mode": "LOCAL_POLICY_NOT_AGNTID"})
             self.store.emit(conn, iid, "orchestrator", "mandate.issued", {
-                "objective": "RECOVER_HISTORICAL_ACK", "phase": "CONTAIN", "epoch": epoch})
+                "objective": objective, "phase": phase, "epoch": epoch})
             conn.execute("INSERT INTO retry_jobs(operation_id,incident_id) VALUES(?,?)", (order["operation_id"], iid))
             conn.execute("INSERT INTO remote_dispatches VALUES(?,?,?,?,?,?,NULL)", (
                 order["operation_id"], iid, order["tenant"], "UNKNOWN_REMOTE_OUTCOME", int(remote_pending), now))
