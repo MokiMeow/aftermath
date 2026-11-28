@@ -13,6 +13,21 @@ def build(output: Path):
     study=json.loads(recordings.read_text(encoding="utf-8"))
     pair_path=root / "results/agntid/intent-pair-inc_d6132fecaeff43099da3.json"
     pair=json.loads(pair_path.read_text(encoding="utf-8"))
+    for outcome in pair["outcomes"]:
+        observed=outcome["client_observed"]
+        original=observed.get("runtime_payload",{})
+        for line in original.get("runtime_text",[]):
+            if line.startswith("Error executing tool "):
+                decoded=json.loads(line.partition(": ")[2])
+                if isinstance(decoded.get("__agntid_execution_flow"),dict):
+                    observed["runtime_payload"]={**decoded,"recorded_original_runtime_text":original["runtime_text"]}
+                    observed["presentation_normalization"]="PARSED_CAPTURED_NATIVE_ERROR_JSON"
+                    break
+        flow=observed.get("runtime_payload",{}).get("__agntid_execution_flow",{})
+        if flow.get("final_outcome")=="denied":
+            observed["outcome"]="DENY"
+        elif flow.get("final_outcome")=="success" and observed.get("ok") is True:
+            observed["outcome"]="ALLOW"
     payload={"mode":"RECORDED_DEMO", "source":"ACTUAL_CAPTURED_AGNTID_RUNS", "new_external_effects":0,
         "source_digest":study["manifest"]["source"]["source_digest"],
         "recorded_at":study["manifest"]["started_epoch"],
