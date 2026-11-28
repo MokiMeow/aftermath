@@ -25,7 +25,9 @@ The film source uses Remotion. Its license applies separately from this project'
 
 Original music and sound-effect files use their provider's media license and stay outside Git. Private license receipts identify the selected assets. A finished film may contain licensed mixed audio, but the repository must not distribute the original track as a reusable asset.
 
-Voiceover tooling uses an installed Windows system voice. Narration and captions are project content. Do not describe the narration as a human voice performance.
+The revised film uses Microsoft's Ava online speech voice through the edge-tts 7.3.1 client. Narration and captions are project content. The speech client is separate from the recovery application and does not install a local voice model. The earlier recording used a Windows system voice.
+
+The revised music bed is **Deep Urban** by **Eugenio Mininni**, obtained from [Mixkit](https://mixkit.co/free-stock-music/tech-house/) under the [Mixkit Stock Music Free License](https://mixkit.co/license/#musicFree). The cut retains the original track ending. Source audio and license receipts stay in the local production folder; the public release contains the mixed film. The earlier film used **Swish Swed** by **Arulo** under the same license.
 
 ## Audit tooling and research references
 

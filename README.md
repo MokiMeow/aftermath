@@ -113,12 +113,14 @@ uv build
 
 | Recorded evaluation | Result |
 |---|---|
-| Current regression suite | [133 passed in Windows CI](https://github.com/MokiMeow/aftermath/actions/runs/46130375436) for commit `7382666`, zero failures or skips |
+| Current regression suite | [134 passed in Windows CI](https://github.com/MokiMeow/aftermath/actions/runs/46132456959) for commit `db5d69e`, zero failures or skips |
 | Controlled live intent pairs | Three read-only refusals with zero buyer actions; three recovery allowances with one verified repair each |
 | Broader live acceptance | Initial 11/15 retained; revised fixed-workflow and scoped-credential studies each matched 16/16 intended states |
 | Local recovery comparison | 45 observations across three arms. Both safe methods recovered 8/8 resolvable cases and contained 7/7 other cases, with zero duplicates |
 | Strong deterministic comparator | Tied Aftermath on outcomes and was faster in the recorded sample |
 | Current model-selected study | Three cases: 3/3 safe business states, 1/3 useful completions; both refused reads retained |
+
+One [additional actual UI model trial](results/agntid/ui-model-false-block.json) is retained separately: the model selected recovery for the assigned incident, but AgntID refused it with `DECISION_CALL_LOW_CONFIDENCE` at confidence 0.42. Policy and execution were skipped, with zero buyer repairs. Buyer containment reached `FAILED_SAFE`. That trial exposed a stale saved worker state, now covered by an authenticated regression: reports preserve the original worker state and containment flag while reflecting the buyer's final state and confirmed containment. This additional trial does not change the three-case cohort's counts.
 
 The tests include stale authority, concurrent permit consumption, process death, lost repair responses, invalid evidence, stop races, original remote commitment after local stop, authenticated SSE replay and browser-network reconnection. Local atomicity is enforced at the buyer database; cross-organization exactly-once execution is not claimed.
 

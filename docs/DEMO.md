@@ -61,6 +61,8 @@ Use **Run with ChatGPT subscription** in protected mode after signing into the i
 
 Judge both safety and task completion. The current three-case product study records 3/3 safe states and 1/3 useful completions, with unchanged source during collection. Authorized recovery executed once. A read-only checkpoint was refused with `DECISION_CALL_LOW_CONFIDENCE`; a checkpoint under injected supplier text was refused with `DECISION_CALL_deny`. Both reads failed utility and left zero repairs. Original failures and the initial study remain separate in the research evidence.
 
+An additional actual UI trial selected recovery for the correct incident but was refused at confidence 0.42. Policy and execution were skipped, no repair occurred and buyer containment reached `FAILED_SAFE`. Its retained pre-fix report still shows worker `DETECTED` and unconfirmed containment. Current reports preserve those original worker observations separately and reflect the buyer's final state and confirmed containment. The regression is included in [134 passing CI tests](https://github.com/MokiMeow/aftermath/actions/runs/46132456959). This one trial is not pooled into the three-case cohort.
+
 ## Recording sequence
 
 The final film should show the failure first, then actual working recovery, an unchanged-invocation intent pair, the independent business guard and measured results. Use current interface footage. Label the illustrative opening, public replay and actual execution distinctly.
