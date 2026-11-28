@@ -5,6 +5,7 @@ import json
 import httpx
 import pytest
 from mcp import ClientSession
+from test_live import seed
 
 from aftermath.cli import stack
 from aftermath.config import initialize, load, restrict_runtime_worker
@@ -19,11 +20,9 @@ async def test_workflow_retains_guard_and_replay_does_not_duplicate(tmp_path, ca
     config = load(tmp_path / "console.json")
     worker = load(tmp_path / "worker.json")
     with stack(tmp_path):
+        seeded = await seed(tmp_path, case)
+        iid = seeded["incident_id"]
         async with httpx.AsyncClient(trust_env=False) as client:
-            seeded = await client.post(config["urls"]["buyer"] + "/fixture/scenarios", json={"case": case},
-                headers={"Authorization": "Bearer " + config["tokens"]["fixture"]})
-            seeded.raise_for_status()
-            iid = seeded.json()["incident_id"]
             async with transport(worker["url"] + "/mcp/", {"Authorization": "Bearer " + worker["token"]}) as (read, write, _):
                 async with ClientSession(read, write) as session:
                     await session.initialize()
@@ -49,11 +48,9 @@ async def test_scoped_runtime_credential_cannot_invoke_internal_primitives(tmp_p
     worker = load(tmp_path / "worker.json")
     config = load(tmp_path / "console.json")
     with stack(tmp_path):
+        seeded = await seed(tmp_path)
+        iid = seeded["incident_id"]
         async with httpx.AsyncClient(trust_env=False) as client:
-            response = await client.post(config["urls"]["buyer"] + "/fixture/scenarios", json={"case": "lost_ack"},
-                headers={"Authorization": "Bearer " + config["tokens"]["fixture"]})
-            response.raise_for_status()
-            iid = response.json()["incident_id"]
             async with transport(worker["url"] + "/mcp/", {"Authorization": "Bearer " + worker["token"]}) as (read, write, _):
                 async with ClientSession(read, write) as session:
                     await session.initialize()

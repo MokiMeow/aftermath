@@ -24,8 +24,11 @@ def live(tmp_path_factory):
 async def seed(root, case="lost_ack"):
     config = load(root / "console.json")
     async with httpx.AsyncClient(trust_env=False) as client:
+        # Setup awaits two sequential dependency calls, each bounded at ten
+        # seconds. Its read budget must cover that work, without retrying a POST.
         result = await client.post(config["urls"]["buyer"] + "/fixture/scenarios", json={"case": case},
-            headers={"Authorization": "Bearer " + config["tokens"]["fixture"]})
+            headers={"Authorization": "Bearer " + config["tokens"]["fixture"]},
+            timeout=httpx.Timeout(30, connect=5))
         result.raise_for_status()
         return result.json()
 
