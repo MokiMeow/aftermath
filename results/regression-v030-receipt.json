@@ -46,8 +46,8 @@
       "playwright": "1.65.2"
     }
   },
-  "tests": 191,
-  "seconds": 112.221,
+  "tests": 192,
+  "seconds": 110.405,
   "failures": 0,
   "errors": 0,
   "skipped": 0,

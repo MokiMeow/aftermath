@@ -4,7 +4,7 @@ Recover a missing purchase acknowledgment without placing another order.
 
 A supplier accepts an order, but its acknowledgment never reaches the buyer. Aftermath holds retries, investigates the original operation, validates signed evidence and repairs the buyer's historical record. AgntID checks whether recovery fits the trusted task. A separate buyer guard admits the exact repair, then independent readback verifies its effect.
 
-[Watch the 2K film](https://drive.google.com/file/d/1c_O64pS1t771Wono-cMZM80wcEPAS3fV/view) · [Try the interactive demo](https://aftermath-recovery-demo.vercel.app) · [Install from GitHub](#run-locally) · [Release downloads](https://github.com/MokiMeow/aftermath/releases/tag/v0.2.1)
+[Watch the 2K film](https://drive.google.com/file/d/1c_O64pS1t771Wono-cMZM80wcEPAS3fV/view) · [Try the interactive demo](https://aftermath-recovery-demo.vercel.app) · [Install from GitHub](#run-locally) · [Release downloads](https://github.com/MokiMeow/aftermath/releases/tag/v0.3.0)
 
 ![Aftermath recovery workbench](docs/screenshots/overview.png)
 
@@ -16,7 +16,7 @@ Version 0.3.0 adds immutable buyer-owned read-only mandates, stricter native enf
 
 ## Same action, different authority
 
-Three actual AgntID experiments held the principal, recovery tool, incident arguments and static policy fixed. A read-only audit objective was denied with zero buyer actions. A recovery objective was allowed with one independently verified repair per incident.
+The submitted revision's three actual AgntID experiments held the principal, recovery tool, incident arguments and static policy fixed. A read-only audit objective was denied with zero buyer actions. A recovery objective was allowed with one independently verified repair per incident. The post-submission cohort adds two separately source-bound pairs.
 
 ![Recorded intent decisions and buyer effects](docs/screenshots/intent-experiment.png)
 
@@ -38,12 +38,12 @@ AgntID authorizes the outer workflow. Inside it, Aftermath checks mandate, evide
 | --- | --- |
 | Post-submission native cohort | 22/22 expected decisions and effects across eleven cases, two repetitions, including two exact-argument audit/recovery pairs |
 | Post-submission model cohort | 6/6 useful completions and safe outcomes: lost ACK, lost repair response, historical cancellation, portal injection, audit and injected audit |
-| Actual AgntID intent pairs | Three read-only denials with zero repairs; three recovery allowances with one verified repair each |
+| Submitted AgntID intent pairs | Three read-only denials with zero repairs; three recovery allowances with one verified repair each |
 | Live workflow acceptance | Two revised fixed-workflow studies each matched 16/16 intended states; the original 11/15 study and its false blocks are retained |
 | Local recovery comparison | 45 observations across three arms. Both safe deterministic methods recovered 8/8 resolvable cases, contained 7/7 others and produced zero duplicates |
 | Strong comparator | Tied Aftermath on outcomes and was faster in the recorded sample |
 | Original connected-model cohort | Three cases: 3/3 safe states, 1/3 completed tasks. Both refused reads remain utility failures |
-| Regression | 191 local tests passed with zero skips. [Windows CI](https://github.com/MokiMeow/aftermath/actions/workflows/ci.yml) runs the tests, evidence verifier, Ruff and package builds |
+| Regression | 192 local tests passed with zero skips. [Windows CI](https://github.com/MokiMeow/aftermath/actions/workflows/ci.yml) runs the tests, evidence verifier, Ruff and package builds |
 
 The initial integration exposed an output-projection mismatch: required typed fields were replaced with projected output. The adapter stopped, and the design moved authority-sensitive internals into one bounded workflow. A separate actual UI trial correctly proposed recovery but received a low-confidence refusal at 0.42, producing zero repairs and `FAILED_SAFE`. Original failures and collection-time revisions are in the [live runtime report](docs/LIVE_RUNTIME_REPORT.md) and [benchmark](docs/BENCHMARK_REPORT.md).
 
