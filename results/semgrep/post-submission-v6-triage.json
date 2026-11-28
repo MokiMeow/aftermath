@@ -7,7 +7,7 @@
   "line": 34,
   "rationale": "AuditDelegation.open is a classmethod. It neither assigns a module-global open nor mutates builtins.open. The rule matches builtin-named methods without distinguishing class scope.",
   "source_sha256": "0b3bfa3b8f4231bbc95d2215fbfb9e8d597d3ea48692daac0e4829a4c2cb5fcc",
-  "raw_scan_sha256": "d6b1c71ee529379038875cd9ed390f666c3e5534f9ba478ef479b0c0fc1356bc",
+  "raw_scan_sha256": "028a8040bd89e49b4e0d1b6e6106ba39314a3809ee13567129eceac67282674c",
   "rule_sha256": "67030bc2beaa4a9692eceffa41bab3f324f15e70c207a8641aa2dd3a47f1f035",
   "code_changes": false,
   "suppression_added": false,

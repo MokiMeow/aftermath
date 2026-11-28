@@ -4,6 +4,10 @@ Aftermath protects the original purchase intent, supplier evidence, current buye
 
 ## Enforcement and coverage
 
+Version 0.6.0 adds a read-only evidence explorer. It uses text nodes for recorded prompts, preserves identifiers exactly and has no tool-dispatch path. Browser tests exercise malicious HTML text, outcome filtering, native reason codes and mobile overflow. Pre-collection review strengthened audit lease/fence/evidence immutability, receipt/order timestamp consistency and preservation of failed observations. The [review receipt](../results/evidence-review-v060.json) records those checks.
+
+The final source passed all eight approved Semgrep CE jobs with zero failed or skipped jobs, one reviewed classmethod-name false positive and zero actionable findings. The elttam pack remains partial with 12 rule parse errors; Pro analysis is unavailable. [Scan summary](../results/semgrep/post-submission-v6-summary.json), [triage](../results/semgrep/post-submission-v6-triage.json), [dependency audit](../results/dependency-audit-v060.json).
+
 | Boundary or threat | Implemented control and exercised behavior |
 | --- | --- |
 | Task/objective substitution | Trusted typed objective and incident assignment; supplier text cannot expand authority; read-only recovery proposals refused before dispatch |

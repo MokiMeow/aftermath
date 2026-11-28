@@ -11,7 +11,7 @@
   const label = value => String(value ?? 'Not observed').replaceAll('_', ' ');
   function fact(parent, name, value) {
     const row = make('div', undefined, 'research-fact');
-    row.append(make('span', name), make('strong', label(value)));
+    row.append(make('span', name), make('strong', String(value ?? 'Not observed')));
     parent.append(row);
   }
   function paintDetail(record) {
@@ -39,7 +39,7 @@
       fact(detail, 'Experimental classification', record.classification);
       for (const [key, value] of Object.entries(record.native)) fact(detail, label(key), value);
     } else if (selectedStep === 'Effect') {
-      detail.append(make('p', `${record.effects ?? 'Unconfirmed'} buyer repairs · ${record.supplier_operations ?? 'Unconfirmed'} original supplier operation${record.supplier_operations === 1 ? '' : 's'}`, 'research-effect'));
+      detail.append(make('p', `${record.effects ?? 'Unconfirmed'} buyer repair${record.effects === 1 ? '' : 's'} · ${record.supplier_operations ?? 'Unconfirmed'} original supplier operation${record.supplier_operations === 1 ? '' : 's'}`, 'research-effect'));
       const comparison = make('div', undefined, 'research-comparison');
       for (const [name, values] of [['Before', record.before], ['After independent readback', record.after]]) {
         const column = make('div'); column.append(make('h4', name));

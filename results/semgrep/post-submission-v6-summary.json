@@ -4,7 +4,7 @@
   "scope": "aftermath application source only",
   "pro": false,
   "source": {
-    "source_digest": "425324159bfd849afb55d107a008ea90e9301416fb378599c587316258b4ee70",
+    "source_digest": "731620aedec54047bebc221edcffb7484c0b9772925549f97b29c330f4315515",
     "files": {
       "aftermath/__init__.py": "06d3497d83c63db66460ce3126604351ffb823092b73d9327542b97c35514301",
       "aftermath/__main__.py": "ade0cc0f5477905ba86ec7fe7c206bfe63e424f40fe35bfa4d8476e6134ab24e",
@@ -37,7 +37,7 @@
       "aftermath/static/icons/squares-four.svg": "f70d6b20e08e028ab5b1714077681910a2431092cf7a23b82366ddaec554ab87",
       "aftermath/static/index.html": "e20e150efd6fe123b7b5d8d93d6962012c14ebe353a044505e541df34b3bec3c",
       "aftermath/static/research.css": "282b8195fba8891f53dcc1b0fe350afd83de36d8d0965a21eb12ce8a1dfaf753",
-      "aftermath/static/research.js": "7bd33b420da2ad49d8b968768c1e88c9c1e89d8af9e7d46ef812573d1fb1a5b0",
+      "aftermath/static/research.js": "2ca4e7d4b950b558ccde05e40a2122cb984ad727d075453c5f6532a7619283f7",
       "aftermath/static/style.css": "233868d38439a7c27092221c2260e3d4ff221934cebddaf6ebe90ffa53840a26",
       "aftermath/static/ui-shell.js": "0cb9b44d6bb41d4250fb43e54a2041fb256d806d03761116e86e527d8afaf050",
       "aftermath/store.py": "b87ac61424f2d0296694d4aeff236635fa790a75edd364517dd02ae3b6118ff2",
@@ -62,7 +62,7 @@
       "partial": false,
       "exit_code": 0,
       "files_scanned": 39,
-      "raw_sha256": "0f7ef904f1e1c747cc4e1eb0135d7053c8c8c05cd7e7d97331dacebc5835e301"
+      "raw_sha256": "75f537e7fe1f58551117ebc70af356e53dfa9f0061e05c98b0cee1bab70c829a"
     },
     {
       "ruleset": "p/security-audit",
@@ -71,7 +71,7 @@
       "partial": false,
       "exit_code": 0,
       "files_scanned": 39,
-      "raw_sha256": "e881c124de0f9060931ab53ec96d3e4cd02af575acacdf0fe9beae8f619fd8fd"
+      "raw_sha256": "4fb0002e85d0bff2fa46aceca58ce73177ed857479a5c4470cf3b58bcfdd85e5"
     },
     {
       "ruleset": "https://github.com/trailofbits/semgrep-rules",
@@ -80,7 +80,7 @@
       "partial": false,
       "exit_code": 0,
       "files_scanned": 39,
-      "raw_sha256": "e8ac2d9e485f6665a7ea73fee8fdd1f831301f826fadb3c273bba2155899879c"
+      "raw_sha256": "f0bfbb3e804aeb93126f0b50536c8825fd85a9665c18bc72bed9629ee2825a39"
     },
     {
       "ruleset": "https://github.com/elttam/semgrep-rules",
@@ -89,7 +89,7 @@
       "partial": true,
       "exit_code": 2,
       "files_scanned": 39,
-      "raw_sha256": "df7df755780431dd71fc9519d418159464a7cc4f82315b2f6fbd50e8a7a03895"
+      "raw_sha256": "e80dfba6daf80bbad2ffbf4bb3cb77b7353f2eb7449422dd98fb431c499cc88b"
     },
     {
       "ruleset": "https://github.com/apiiro/malicious-code-ruleset",
@@ -98,7 +98,7 @@
       "partial": false,
       "exit_code": 0,
       "files_scanned": 23,
-      "raw_sha256": "d6b1c71ee529379038875cd9ed390f666c3e5534f9ba478ef479b0c0fc1356bc"
+      "raw_sha256": "028a8040bd89e49b4e0d1b6e6106ba39314a3809ee13567129eceac67282674c"
     },
     {
       "ruleset": "p/javascript",
@@ -107,7 +107,7 @@
       "partial": false,
       "exit_code": 0,
       "files_scanned": 4,
-      "raw_sha256": "f501635e44e3f238d94b486239bdd148262868536d1f427fbc10429aec2bf52c"
+      "raw_sha256": "cb1f7f92abb88153890cbec6680a04f581e3b5bae2d2eb765bdfd9c14a2b117c"
     },
     {
       "ruleset": "p/fastapi",
@@ -116,7 +116,7 @@
       "partial": false,
       "exit_code": 0,
       "files_scanned": 19,
-      "raw_sha256": "3d6bb4674b8202327b6b0d566d10f7adcd87a659d36ce45241416885b274d0cc"
+      "raw_sha256": "13fc6745bbadd5da0f613c1ae7a381e0bbad821a8e050f8f31dd1fdb29e61d22"
     },
     {
       "ruleset": "p/python",
@@ -125,7 +125,7 @@
       "partial": false,
       "exit_code": 0,
       "files_scanned": 19,
-      "raw_sha256": "154852d1894661d8fb8c847bb739df96dcd18f5e2bd53960223e3a0e21b9b335"
+      "raw_sha256": "337b18199117834577b3e5b94c474217e7a29208071369c14e5c2660e82b257d"
     }
   ],
   "findings": 1,
