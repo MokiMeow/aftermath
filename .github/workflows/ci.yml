@@ -18,4 +18,8 @@ jobs:
       - run: uv run pytest -q --tb=short
       - name: Verify preserved experiment evidence
         run: uv run python -m scripts.verify_assurance_study --report results/agntid/post-submission-assurance-v1.json
+      - name: Verify bounded transaction history evidence
+        run: uv run python -m scripts.verify_history_study --report results/transaction-histories-v1.json
+      - name: Verify scoped delegation evidence
+        run: uv run python -m scripts.verify_delegation_study --report results/agntid/scoped-delegation-v1.json
       - run: uv build

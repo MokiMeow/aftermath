@@ -65,6 +65,25 @@ async def test_missing_or_misbound_intent_prevents_business_call(options):
 
 
 @pytest.mark.asyncio
+async def test_missing_business_catalog_stops_before_opening_a_protected_task():
+    double = ContractDouble()
+    client = TaskRuntimeSession(double, profile(strategy="workflow", tool_map={
+        "recover_incident": "missing_recovery", "get_recovery_checkpoint": "missing_checkpoint"}), "Recover owned incident")
+    with pytest.raises(RuntimeUnavailable, match="CATALOG_UNAVAILABLE"):
+        await client.prepare()
+    assert double.calls == []
+
+
+@pytest.mark.asyncio
+async def test_workflow_catalog_does_not_require_legacy_per_tool_mappings():
+    double = ContractDouble()
+    client = TaskRuntimeSession(double, profile(strategy="workflow", tool_map={
+        "recover_incident": "aftermath_read", "claim_incident": "legacy_disabled_tool"}), "Recover owned incident")
+    await client.prepare()
+    assert client.opened
+
+
+@pytest.mark.asyncio
 async def test_excluded_tool_never_reaches_transport_and_is_not_vendor_denial():
     double = ContractDouble(names=[])
     client = TaskRuntimeSession(double, profile(), "Read only")

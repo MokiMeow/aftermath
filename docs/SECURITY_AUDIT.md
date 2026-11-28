@@ -38,6 +38,7 @@ The connected-model cohort produced **3/3 safe states and 1/3 completed tasks**.
 
 | Review | Recorded result and scope |
 | --- | --- |
+| Post-submission v0.4.0 | Eight approved packs ran sequentially with metrics off. One Apiiro builtin-name match was reviewed as a classmethod-scope false positive; no suppression or code change. No failed or skipped jobs. Elttam is partial due to 12 rule parse errors. [Scan receipt](../results/semgrep/post-submission-v4-summary.json), [review](../results/semgrep/post-submission-v4-triage.json) |
 | Post-submission v0.3.0 | All eight approved packs reran sequentially with metrics off: zero findings, no failed or skipped packs. Elttam remains partial due to 12 rule parse errors. The first attempt's Windows output-encoding failures are retained. [Receipt](../results/semgrep/post-submission-v3-summary.json) |
 | Model adapter | Semgrep CE 1.187.0; approved `p/security-audit`, `p/secrets`, `p/python`; metrics off, no Pro; 236 rules, one file, 100% parsed; zero findings/errors. [Receipt](../results/semgrep/model-adapter-review.json) |
 | Earlier eight-pack scan | Two informational Apiiro `generic-one-liners` findings in the then-current UI. Both handlers were expanded; targeted rerun of that rule returned zero findings/errors. [Recheck](../results/semgrep/readability-recheck.json) |

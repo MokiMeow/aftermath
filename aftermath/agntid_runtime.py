@@ -117,6 +117,12 @@ class TaskRuntimeSession:
         listing = await self.session.list_tools()
         self.visible = {tool.name for tool in listing.tools}
         self.schemas = {tool.name: tool.inputSchema for tool in listing.tools}
+        if self.profile.get("strategy") == "workflow":
+            mapping = self.profile.get("tool_map", {})
+            required = {mapping[name] for name in ("recover_incident", "get_recovery_checkpoint") if name in mapping} or {
+                "recover_incident", "get_recovery_checkpoint"}
+            if not required <= self.visible:
+                raise RuntimeUnavailable("AGNTID_WORKFLOW_CATALOG_UNAVAILABLE: review classifications and applied scope")
         result = await self.session.call_tool("agntid_task_open", {
             "task_id": self.task_id, "agent_id": self.profile["agent_id"],
             "user_id": self.profile["user_id"], "prompt": self.prompt,
@@ -177,7 +183,13 @@ class TaskRuntimeSession:
             observation["source"] = "client_input_validation"
             observation["outcome"] = "INVALID_PROPOSAL"
             return self.failure("UNEXPECTED_TOOL_ARGUMENT_OR_CONTEXT", "ERROR", observation)
-        response = await self.session.call_tool(actual, dict(arguments) | {"agntid_task_id": self.task_id})
+        context = {"agntid_task_id": self.task_id}
+        delegation_id = getattr(self, "_delegation_id", None)
+        if delegation_id is not None:
+            context["agntid_delegation_id"] = delegation_id
+            observation["delegation_id"] = delegation_id
+            observation["delegation_binding"] = "OPEN_ACK_AND_SENT_CONTEXT;FLOW_BINDS_ROOT_TASK"
+        response = await self.session.call_tool(actual, dict(arguments) | context)
         try:
             value = payload_of(response)
         except RuntimeUnavailable:

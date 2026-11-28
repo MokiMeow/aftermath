@@ -2,6 +2,17 @@
 
 The local-only path in README needs no vendor account. This path requires Docker Desktop, an AgntID account, organizer-enabled managed intent, and an authorized bootstrap. The fixed recovery workflow needs no connected planner. An optional bounded model planner uses a separately configured model connection. No local model is bundled or required.
 
+For scoped inspection, prepare the same two workflow actions, including delegation control tools. With the stack and reviewed runtime running, use a trusted incident identifier and a fresh output path:
+
+```powershell
+uv run python -m scripts.run_delegated_recovery --runtime .runtime-protected --incident inc_example --objective READ_ONLY_AUDIT --output traces/delegated-audit.json
+uv run python -m scripts.run_delegated_recovery --runtime .runtime-protected --incident inc_example --objective RECOVER_HISTORICAL_ACK --output traces/delegated-recovery.json
+```
+
+Choose the objective from the buyer's existing mandate. A read-only mandate cannot be upgraded by the second command. The child can read one assigned checkpoint; recovery uses a separate root task after inspection closes. Each run has a 180-second overall deadline. This path is deterministic orchestration and requires no inference provider. Reproduce the four-case synthetic cohort with `uv run python -m scripts.run_delegation_study --runtime .runtime-protected --output results/delegation-new.json`.
+
+After runtime restart or tool rediscovery, verify applied policies and both business actions in the native catalog. The owned evaluation encountered a healthy HTTP endpoint with only control tools exposed. Re-reviewing the same two source-checked actions and synchronizing the unchanged Medium profile restored the business catalog. Do not weaken policy or interpret catalog absence as a native intent decision.
+
 1. Run `uv sync --locked --extra dev` and `uv run playwright install chromium --only-shell`.
 2. Initialize an owned sandbox: `uv run aftermath init --runtime .runtime-protected`.
 3. Start Docker Desktop. Run `uv run python scripts/prepare_agntid.py --runtime .runtime-protected` before starting the app services. This narrows the installed backend credential to `recover_incident` and `get_recovery_checkpoint`, then starts only the dedicated `aftermath-agntid` project. Internal primitive access is refused even if tool listing is bypassed. It passes the scoped credential internally without displaying it. The image is pinned in `docker-compose.agntid.yml`.

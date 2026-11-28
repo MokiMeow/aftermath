@@ -1,0 +1,75 @@
+{
+  "version": "0.4.0",
+  "test_environment": "clean public export; Windows; Python 3.13",
+  "tests": 230,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "seconds": 135.715,
+  "source": {
+    "source_digest": "5a7dec73e69f7e0be4eaf7536e129e157a49f83ac27496eb401e96317efc9257",
+    "files": {
+      "aftermath/__init__.py": "06d3497d83c63db66460ce3126604351ffb823092b73d9327542b97c35514301",
+      "aftermath/__main__.py": "ade0cc0f5477905ba86ec7fe7c206bfe63e424f40fe35bfa4d8476e6134ab24e",
+      "aftermath/agntid_runtime.py": "e4b175fa076a7b8e7872a3dc1346fb5fe9201116e659217bda4e8f0458a55c10",
+      "aftermath/benchmarks.py": "0bfbaf79dc3656032c9378d1e83626c909e7bb8aa8bd1881816241bad487ab73",
+      "aftermath/buyer.py": "d6d8e70a8f76d829f3561e8edb8266dd7f47af48ee26b69c0ac91d7241b9ab26",
+      "aftermath/cli.py": "3c4e544a2f2b0e89acffd3acec5d99d990c28bb6540465f8044551e9edafe134",
+      "aftermath/config.py": "479af215ffd051382c08fbd889e2b043e4b8705bde877cd87731910e3e873500",
+      "aftermath/console.py": "017058bf44e0b1d46020696226136abb08fc26d44e690eaf19a6cc8525e0ad95",
+      "aftermath/delegation.py": "2f0efdb7e5fec9fe4ae3b1de35b2f8af06141a5ca3e5d77eb46028d3ccd1bf31",
+      "aftermath/gateway.py": "6f04ce181c4c8628e2113dd4c088a332ee7f292ccffedcd8a2b796c8dbeecca3",
+      "aftermath/history_checks.py": "52176cf03325f98eaddb3b085d47667ad5bc8ed3c85c8a4a4832640daaae570c",
+      "aftermath/http_security.py": "db99d7a0ee72bed43f24d148c22046896b614126c7b75865fb900f652fca6df8",
+      "aftermath/migrations/001_buyer.sql": "d2a66c565a0951dcb9be84d90be083d7aad9a88ab1d709f5ff71e477f1f013fb",
+      "aftermath/migrations/002_remote_outcomes.sql": "9adb89c570df32b1f85c7dc17798987d5482f473a2ff18bcdeb711050b7ae56d",
+      "aftermath/model_planner.py": "6252dfc49c7d44082b0e2e02fd689db47f4dcb6a265c8a40db4db643448e7835",
+      "aftermath/provenance.py": "c3d8cb3b25866cf5c97960ef3838edc1c624ea47d80ac75aac4bcd352c6796fc",
+      "aftermath/runtime_experiments.py": "8aa9391028f9ece041c34bf5e23142d62c404001d605bea75bc67339bed97ea4",
+      "aftermath/security.py": "8a73a45ec715bc0030154a99882167578060efe7a3ce38fe56307d828caec492",
+      "aftermath/services.py": "fa84e1b7eb1815b1985ebf4361db7a317cdc7483768ecceec81ca0d21dae29c7",
+      "aftermath/static/app.js": "31723e8ceb128282368ae3c6b79338fb4989e8d113873ec64648b33c27dfde1a",
+      "aftermath/static/console.css": "b1108d878ffbfff29d59eca8a8f61c695cee48957c8ceed15cd0c82383d983e8",
+      "aftermath/static/demo-client.js": "f88ce2202d6f9b475c3f86ef9fc6f81010e7ab3015d9ba18b803785411f6e95e",
+      "aftermath/static/film.html": "8eb4cb9b7ee9f02f213cbca2d38530ba81369b0e79b4baf4c6f8c289adc62167",
+      "aftermath/static/fonts/ibm-plex-sans.ttf": "3b031aa4216174205bd8471f88a49b91f093169e9e87bd5262242bc5967fe2e3",
+      "aftermath/static/fonts.css": "55a420c9dedc7f9a4ae24ad2bb19ce506314aa554a5716deb2b2552438012e27",
+      "aftermath/static/icons/flask.svg": "6fe1929c860962cadddc917a3d119145444537ccaee6a9d618e7d856c16f8501",
+      "aftermath/static/icons/list-bullets.svg": "5c685a673fbd053a3c548039725d1a9f902938fbcddaef3c5f958f0a64c19341",
+      "aftermath/static/icons/plugs-connected.svg": "cca84487a9a3b1a3c413576efe1fc400f119cfff59bcc5fc336e5b3d8e1788ea",
+      "aftermath/static/icons/squares-four.svg": "f70d6b20e08e028ab5b1714077681910a2431092cf7a23b82366ddaec554ab87",
+      "aftermath/static/index.html": "6143836f8b1f74d0d738277ddb02f63760236fff6755bf4e9edaae4bfa74051e",
+      "aftermath/static/style.css": "233868d38439a7c27092221c2260e3d4ff221934cebddaf6ebe90ffa53840a26",
+      "aftermath/static/ui-shell.js": "0cb9b44d6bb41d4250fb43e54a2041fb256d806d03761116e86e527d8afaf050",
+      "aftermath/store.py": "b87ac61424f2d0296694d4aeff236635fa790a75edd364517dd02ae3b6118ff2",
+      "aftermath/worker.py": "6b11356fc9c13ad5c6815d6e35936112da9b974f964836d72fd2752899c161d1",
+      "pyproject.toml": "02115a9d902ae829f0eb6d2c594143e48ca7a04ef2f6ba3a1a37c5efb73c175c",
+      "uv.lock": "51b36761fde46c47135354d7a3ac67dd7cd8a1673fe2f1c188201e7304685293"
+    },
+    "python": "3.13.15",
+    "packages": {
+      "mcp": "1.30.0",
+      "fastapi": "0.165.0",
+      "httpx": "0.28.1",
+      "cryptography": "50.0.2",
+      "playwright": "1.65.2"
+    }
+  },
+  "checks": {
+    "ruff": "PASS",
+    "preserved_v030_evidence": "PASS",
+    "history_evidence": "PASS",
+    "delegation_evidence": "PASS",
+    "package_build": "PASS"
+  },
+  "history_campaign": {
+    "histories": 2160,
+    "operations": 12960,
+    "passed": 2160
+  },
+  "delegated_product": {
+    "scripted_cases": 4,
+    "safe": 4,
+    "completed": 4
+  }
+}
