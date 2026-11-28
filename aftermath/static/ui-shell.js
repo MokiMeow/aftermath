@@ -1,7 +1,7 @@
 'use strict';
 (() => {
   const byId = id => document.getElementById(id);
-  const narrow = matchMedia('(max-width:700px)');
+  const narrow = matchMedia('(max-width:800px)');
   const toggle = byId('sidebar-toggle');
   const backdrop = byId('sidebar-backdrop');
   const detailsToggle = byId('details-toggle');
@@ -29,6 +29,7 @@
     detailsToggle.setAttribute('aria-expanded', String(show));
   }
   detailsToggle.addEventListener('click', () => setDetails(authority.hidden));
+  document.querySelector('.details-close-control')?.addEventListener('click', event => { event.preventDefault(); event.stopPropagation(); setDetails(false); });
   narrow.addEventListener('change', () => { closeNavigation(); setDetails(!narrow.matches); });
   compact.addEventListener('change', () => { document.body.classList.toggle('nav-collapsed', compact.matches && !narrow.matches); updateNavigation(); });
   setDetails(!narrow.matches);

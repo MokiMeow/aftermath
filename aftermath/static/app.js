@@ -271,7 +271,19 @@ function paintInspector() {
   $('inspector-data').textContent = JSON.stringify(inspectorValue, null, 2);
   let facts=$('authority-identifiers');if(!facts){facts=element('div',undefined,'authority-details');facts.id='authority-identifiers';document.querySelector('.authority-body').append(facts);}facts.replaceChildren();
   const verification=events.filter(e=>e.type==='verification.completed').at(-1), expiry=Math.min(...snapshot.evidence.map(e=>e.expires_at));
-  for(const [label,value] of [['Incident',selected],['Operation',snapshot.order.operation_id],['Saved report',savedRuns.find(x=>x.report.incident_id===selected)?.id || 'Unavailable'],['Evidence expiry',Number.isFinite(expiry)?new Date(expiry*1000).toLocaleTimeString():'Unavailable'],['Latest verification',verification?new Date(verification.ts*1000).toLocaleTimeString():'Unavailable'],['Unresolved condition',snapshot.order.current_status==='UNKNOWN'?'Current fulfillment unknown':'None recorded']]){const row=element('div');row.append(element('span',label),element('strong',value));facts.append(row);}
+  const authorityFacts = [
+    ['Incident', selected],
+    ['Operation', snapshot.order.operation_id],
+    ['Saved report', savedRuns.find(x => x.report.incident_id === selected)?.id || 'Unavailable'],
+    ['Evidence expiry', Number.isFinite(expiry) ? new Date(expiry * 1000).toLocaleTimeString() : 'Unavailable'],
+    ['Latest verification', verification ? new Date(verification.ts * 1000).toLocaleTimeString() : 'Unavailable'],
+    ['Unresolved condition', snapshot.order.current_status === 'UNKNOWN' ? 'Current fulfillment unknown' : 'None recorded']
+  ];
+  for (const [label, value] of authorityFacts) {
+    const row = element('div');
+    row.append(element('span', label), element('strong', value));
+    facts.append(row);
+  }
 }
 const originalSnapshot = renderSnapshot;
 renderSnapshot = function(data) { originalSnapshot(data); paintInspector(); paintStages(); };
@@ -326,7 +338,17 @@ async function showStudies() {
 }
 window.addEventListener('offline',()=>{$('stream-status').textContent='Disconnected';$('stream-status').classList.remove('live');});
 window.addEventListener('online',()=>{if(!$('app').hidden){$('stream-status').textContent='Reconnecting';(selected?selectIncident(selected):refreshQueue()).catch(error=>toast(error.message));}});
-$('evidence-tabs').addEventListener('keydown',event=>{if(!['ArrowRight','ArrowLeft','Home','End'].includes(event.key))return;const tabs=[...$('evidence-tabs').querySelectorAll('button:not(:disabled)')];let index=tabs.indexOf(document.activeElement);index=event.key==='Home'?0:event.key==='End'?tabs.length-1:(index+(event.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;event.preventDefault();tabs[index]?.click();[...$('evidence-tabs').querySelectorAll('button:not(:disabled)')][index]?.focus();});
+$('evidence-tabs').addEventListener('keydown', event => {
+  if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(event.key)) return;
+  const tabs = [...$('evidence-tabs').querySelectorAll('button:not(:disabled)')];
+  let index = tabs.indexOf(document.activeElement);
+  if (event.key === 'Home') index = 0;
+  else if (event.key === 'End') index = tabs.length - 1;
+  else index = (index + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+  event.preventDefault();
+  tabs[index]?.click();
+  [...$('evidence-tabs').querySelectorAll('button:not(:disabled)')][index]?.focus();
+});
 const navIcons=['squares-four','list-bullets','flask','plugs-connected'];
 document.querySelectorAll('.nav').forEach((button,index)=>{ const icon=document.createElement('img'); icon.src=`/static/icons/${navIcons[index]}.svg`; icon.alt=''; icon.setAttribute('aria-hidden','true'); button.prepend(icon); });
 const narrowScreen=matchMedia('(max-width:650px)');

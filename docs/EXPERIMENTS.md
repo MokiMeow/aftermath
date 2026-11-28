@@ -1,6 +1,6 @@
-# Experiment preregistration draft
+# Experiment design
 
-Written before implementation and before collecting results. Results: NONE. This is not a benchmark report. Freeze a versioned manifest before the first measured run once coding is permitted.
+The original study plan below was written before implementation and collection. It describes proposed controls and arms, not a claim that every planned study was completed. Actual measurements and retained failures are in [the live runtime report](LIVE_RUNTIME_REPORT.md) and [the local recovery comparison](BENCHMARK_REPORT.md). Each collected study retains its own pre-run manifest and source revision.
 
 ## Common controls
 

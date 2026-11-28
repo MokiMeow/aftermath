@@ -2,6 +2,8 @@
 
 Aftermath has two separate ways to inspect the product.
 
+Open the [interactive hosted demo](https://aftermath-recovery-demo.vercel.app) or [download the source](https://github.com/MokiMeow/aftermath).
+
 | Mode | Entry | What happens |
 |---|---|---|
 | Public demo | **Try demo** | Browser-local interactive replay of recorded synthetic incidents. It needs no operator token and grants no executor access. |

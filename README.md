@@ -6,7 +6,9 @@ A supplier accepts an order, but its acknowledgment never reaches the buyer. The
 
 Aftermath holds retries, investigates the original operation, validates signed evidence and repairs the buyer's historical acknowledgment. AgntID checks whether the requested workflow fits its trusted task. A separate commit guard decides whether the evidence and current business state permit the exact repair. Independent readback verifies what happened.
 
-[Run locally](#run-locally) · [AgntID setup](docs/PROTECTED_SETUP.md) · [Demo walkthrough](docs/DEMO.md) · [Experiments](docs/EXPERIMENTS.md) · [Measured results](docs/BENCHMARK_REPORT.md)
+[Try the interactive demo](https://aftermath-recovery-demo.vercel.app) · [GitHub](https://github.com/MokiMeow/aftermath) · [Run locally](#run-locally) · [AgntID setup](docs/PROTECTED_SETUP.md) · [Measured results](docs/BENCHMARK_REPORT.md)
+
+The hosted demo replays actual captured synthetic runs in your browser. Use the downloaded protected runtime to execute new AgntID calls. [Reviewer walkthrough](docs/DEMO.md) · [Experiment design](docs/EXPERIMENTS.md).
 
 ![Aftermath recovery workbench](docs/screenshots/overview.png)
 

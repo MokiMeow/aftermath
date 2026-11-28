@@ -1,0 +1,14 @@
+{
+  "engine": "Semgrep Community Edition",
+  "version": "1.187.0",
+  "rule": "generic-one-liners",
+  "target": "aftermath/static/app.js",
+  "target_sha256": "016a88139766a0503e12cb692526ca45a0dca58610a9c980427c43ce570086fe",
+  "rules_run": 1,
+  "files_scanned": 1,
+  "findings": 0,
+  "errors": 0,
+  "prior_full_scan_findings": 2,
+  "resolution": "Expanded the authority fact loop and evidence-tab keyboard handler into readable multiline code.",
+  "scope": "This targeted recheck does not represent a repeat of all eight rulesets."
+}
