@@ -2,6 +2,8 @@
 
 Aftermath recovers the historical acknowledgment of an assigned purchase operation. Start with [README](README.md), then use [protected setup](docs/PROTECTED_SETUP.md) for actual AgntID calls.
 
+Version 0.5.0 retains a 24-job actual-model cohort with three attempts per case on fresh records and no semantic-denial retries. All 15 recoveries and nine audits completed with the expected independent business effects. Task handles now revoke locally before closure, coordinate preparation/closure races and invalidate children when their parent closes. Model processes inherit only explicit OS/authentication-location environment names. Verification reuses one connection and performs fresh reads. Run `uv run python -m scripts.verify_recovery_studies --report results/agntid/adversarial-model-v2.json` and the same verifier on `results/readback-transport-v2.json`.
+
 ## Choose an execution path
 
 | Path | Behavior |

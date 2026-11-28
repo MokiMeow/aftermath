@@ -1,0 +1,15 @@
+{
+  "findings": 1,
+  "actionable_findings": 0,
+  "disposition": "FALSE_POSITIVE",
+  "rule": "python-obfuscation-override",
+  "file": "aftermath/delegation.py",
+  "line": 34,
+  "rationale": "AuditDelegation.open is a classmethod. It neither assigns a module-global open nor mutates builtins.open. The rule matches builtin-named methods without distinguishing class scope.",
+  "source_sha256": "0b3bfa3b8f4231bbc95d2215fbfb9e8d597d3ea48692daac0e4829a4c2cb5fcc",
+  "raw_scan_sha256": "63cb9557290518bc870380a7286218b82dac80019774fd0741e4ec1431760055",
+  "rule_sha256": "67030bc2beaa4a9692eceffa41bab3f324f15e70c207a8641aa2dd3a47f1f035",
+  "code_changes": false,
+  "suppression_added": false,
+  "limits": "One reviewed finding; elttam retains 12 separate parse errors."
+}

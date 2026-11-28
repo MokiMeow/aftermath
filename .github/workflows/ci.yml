@@ -22,4 +22,8 @@ jobs:
         run: uv run python -m scripts.verify_history_study --report results/transaction-histories-v1.json
       - name: Verify scoped delegation evidence
         run: uv run python -m scripts.verify_delegation_study --report results/agntid/scoped-delegation-v1.json
+      - name: Verify repeated model recovery evidence
+        run: uv run python -m scripts.verify_recovery_studies --report results/agntid/adversarial-model-v2.json
+      - name: Verify paired readback transport evidence
+        run: uv run python -m scripts.verify_recovery_studies --report results/readback-transport-v2.json
       - run: uv build

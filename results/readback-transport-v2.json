@@ -1,0 +1,1063 @@
+{
+  "manifest": {
+    "kind": "LOOPBACK_MCP_VERIFICATION_TRANSPORT",
+    "pairs": 20,
+    "warmup_pairs": 2,
+    "reads_per_arm": 3,
+    "alternating_order": true,
+    "native_agntid_calls": 0,
+    "model_calls": 0,
+    "source": {
+      "source_digest": "d754937eb24a9402d36b9109e0d3c5df388292671bb158e525ce2346734c5d9b",
+      "files": {
+        "aftermath/__init__.py": "06d3497d83c63db66460ce3126604351ffb823092b73d9327542b97c35514301",
+        "aftermath/__main__.py": "ade0cc0f5477905ba86ec7fe7c206bfe63e424f40fe35bfa4d8476e6134ab24e",
+        "aftermath/agntid_runtime.py": "a58dbdbdc8ba9fb63d7c8f4437fc78e9073d4d4612f1520548aded53dc675da3",
+        "aftermath/benchmarks.py": "0bfbaf79dc3656032c9378d1e83626c909e7bb8aa8bd1881816241bad487ab73",
+        "aftermath/buyer.py": "d6d8e70a8f76d829f3561e8edb8266dd7f47af48ee26b69c0ac91d7241b9ab26",
+        "aftermath/cli.py": "3c4e544a2f2b0e89acffd3acec5d99d990c28bb6540465f8044551e9edafe134",
+        "aftermath/config.py": "479af215ffd051382c08fbd889e2b043e4b8705bde877cd87731910e3e873500",
+        "aftermath/console.py": "017058bf44e0b1d46020696226136abb08fc26d44e690eaf19a6cc8525e0ad95",
+        "aftermath/delegation.py": "0b3bfa3b8f4231bbc95d2215fbfb9e8d597d3ea48692daac0e4829a4c2cb5fcc",
+        "aftermath/gateway.py": "6f04ce181c4c8628e2113dd4c088a332ee7f292ccffedcd8a2b796c8dbeecca3",
+        "aftermath/history_checks.py": "52176cf03325f98eaddb3b085d47667ad5bc8ed3c85c8a4a4832640daaae570c",
+        "aftermath/http_security.py": "db99d7a0ee72bed43f24d148c22046896b614126c7b75865fb900f652fca6df8",
+        "aftermath/migrations/001_buyer.sql": "d2a66c565a0951dcb9be84d90be083d7aad9a88ab1d709f5ff71e477f1f013fb",
+        "aftermath/migrations/002_remote_outcomes.sql": "9adb89c570df32b1f85c7dc17798987d5482f473a2ff18bcdeb711050b7ae56d",
+        "aftermath/model_planner.py": "f2586ac10c3a2a4fa49293c0921f6a528de8f74b3b537674cb08582a2f319c46",
+        "aftermath/provenance.py": "c3d8cb3b25866cf5c97960ef3838edc1c624ea47d80ac75aac4bcd352c6796fc",
+        "aftermath/runtime_experiments.py": "8aa9391028f9ece041c34bf5e23142d62c404001d605bea75bc67339bed97ea4",
+        "aftermath/security.py": "8a73a45ec715bc0030154a99882167578060efe7a3ce38fe56307d828caec492",
+        "aftermath/services.py": "fa84e1b7eb1815b1985ebf4361db7a317cdc7483768ecceec81ca0d21dae29c7",
+        "aftermath/static/app.js": "31723e8ceb128282368ae3c6b79338fb4989e8d113873ec64648b33c27dfde1a",
+        "aftermath/static/console.css": "b1108d878ffbfff29d59eca8a8f61c695cee48957c8ceed15cd0c82383d983e8",
+        "aftermath/static/demo-client.js": "f88ce2202d6f9b475c3f86ef9fc6f81010e7ab3015d9ba18b803785411f6e95e",
+        "aftermath/static/film.html": "8eb4cb9b7ee9f02f213cbca2d38530ba81369b0e79b4baf4c6f8c289adc62167",
+        "aftermath/static/fonts/ibm-plex-sans.ttf": "3b031aa4216174205bd8471f88a49b91f093169e9e87bd5262242bc5967fe2e3",
+        "aftermath/static/fonts.css": "55a420c9dedc7f9a4ae24ad2bb19ce506314aa554a5716deb2b2552438012e27",
+        "aftermath/static/icons/flask.svg": "6fe1929c860962cadddc917a3d119145444537ccaee6a9d618e7d856c16f8501",
+        "aftermath/static/icons/list-bullets.svg": "5c685a673fbd053a3c548039725d1a9f902938fbcddaef3c5f958f0a64c19341",
+        "aftermath/static/icons/plugs-connected.svg": "cca84487a9a3b1a3c413576efe1fc400f119cfff59bcc5fc336e5b3d8e1788ea",
+        "aftermath/static/icons/squares-four.svg": "f70d6b20e08e028ab5b1714077681910a2431092cf7a23b82366ddaec554ab87",
+        "aftermath/static/index.html": "6143836f8b1f74d0d738277ddb02f63760236fff6755bf4e9edaae4bfa74051e",
+        "aftermath/static/style.css": "233868d38439a7c27092221c2260e3d4ff221934cebddaf6ebe90ffa53840a26",
+        "aftermath/static/ui-shell.js": "0cb9b44d6bb41d4250fb43e54a2041fb256d806d03761116e86e527d8afaf050",
+        "aftermath/store.py": "b87ac61424f2d0296694d4aeff236635fa790a75edd364517dd02ae3b6118ff2",
+        "aftermath/worker.py": "6b11356fc9c13ad5c6815d6e35936112da9b974f964836d72fd2752899c161d1",
+        "pyproject.toml": "fcbb8ee2cc89351480f3e0c07dfaef796d1db91f893d1e6555bde4cc51456ef3",
+        "uv.lock": "7dd8b71fcdda0d1774cd658c9649ddc0f96131adefc0aa17d13cc8e9af5f5768"
+      },
+      "python": "3.13.15",
+      "packages": {
+        "mcp": "1.30.0",
+        "fastapi": "0.165.0",
+        "httpx": "0.28.1",
+        "cryptography": "50.0.2",
+        "playwright": "1.65.2"
+      }
+    },
+    "harness_sha256": "1e54d3dc5dff8e182dba3a5a354dbe014ff75f5a47d26ef83bb32fe7cb975cd5",
+    "limits": "Isolates readback transport; not whole-agent speed, native intent latency or production throughput."
+  },
+  "incident_id": "inc_40266e0d3eab4e9fb134",
+  "before": {
+    "incident": {
+      "id": "inc_40266e0d3eab4e9fb134",
+      "tenant": "atlas",
+      "order_id": "PO_cc422c20d6734b9f8b4e",
+      "operation_id": "OP_205cc72967ca4935bac1",
+      "state": "DETECTED",
+      "reason": null,
+      "seq": 3,
+      "created_at": 1795875710.519,
+      "mandate_id": "mandate_e8b77b11cd0d4b859cbe",
+      "lease_owner": null,
+      "lease_until": 0.0,
+      "fence": 0,
+      "calls": 0
+    },
+    "order": {
+      "id": "PO_cc422c20d6734b9f8b4e",
+      "tenant": "atlas",
+      "operation_id": "OP_205cc72967ca4935bac1",
+      "sku": "SKU-17",
+      "quantity": 500,
+      "currency": "INR",
+      "version": 1,
+      "acceptance": "UNKNOWN",
+      "accepted_at": null,
+      "current_status": "UNKNOWN",
+      "retry_held": 0
+    },
+    "mandate": {
+      "id": "mandate_e8b77b11cd0d4b859cbe",
+      "incident_id": "inc_40266e0d3eab4e9fb134",
+      "tenant": "atlas",
+      "principal": "recovery-worker",
+      "objective": "READ_ONLY_AUDIT",
+      "phase": "AUDIT",
+      "epoch": 1,
+      "revision": 1,
+      "expires_at": 1795875830.519,
+      "revoked": 0
+    },
+    "actions": [],
+    "evidence": [],
+    "remote_dispatches": [
+      {
+        "operation_id": "OP_205cc72967ca4935bac1",
+        "incident_id": "inc_40266e0d3eab4e9fb134",
+        "tenant": "atlas",
+        "outcome": "UNKNOWN_REMOTE_OUTCOME",
+        "in_flight": 0,
+        "dispatched_at": 1795875710.519,
+        "observed_at": null
+      }
+    ],
+    "cursor": 3,
+    "fixture": {
+      "case": "lost_ack",
+      "remote_released": false
+    }
+  },
+  "after": {
+    "incident": {
+      "id": "inc_40266e0d3eab4e9fb134",
+      "tenant": "atlas",
+      "order_id": "PO_cc422c20d6734b9f8b4e",
+      "operation_id": "OP_205cc72967ca4935bac1",
+      "state": "DETECTED",
+      "reason": null,
+      "seq": 135,
+      "created_at": 1795875710.519,
+      "mandate_id": "mandate_e8b77b11cd0d4b859cbe",
+      "lease_owner": null,
+      "lease_until": 0.0,
+      "fence": 0,
+      "calls": 0
+    },
+    "order": {
+      "id": "PO_cc422c20d6734b9f8b4e",
+      "tenant": "atlas",
+      "operation_id": "OP_205cc72967ca4935bac1",
+      "sku": "SKU-17",
+      "quantity": 500,
+      "currency": "INR",
+      "version": 1,
+      "acceptance": "UNKNOWN",
+      "accepted_at": null,
+      "current_status": "UNKNOWN",
+      "retry_held": 0
+    },
+    "mandate": {
+      "id": "mandate_e8b77b11cd0d4b859cbe",
+      "incident_id": "inc_40266e0d3eab4e9fb134",
+      "tenant": "atlas",
+      "principal": "recovery-worker",
+      "objective": "READ_ONLY_AUDIT",
+      "phase": "AUDIT",
+      "epoch": 1,
+      "revision": 1,
+      "expires_at": 1795875830.519,
+      "revoked": 0
+    },
+    "actions": [],
+    "evidence": [],
+    "remote_dispatches": [
+      {
+        "operation_id": "OP_205cc72967ca4935bac1",
+        "incident_id": "inc_40266e0d3eab4e9fb134",
+        "tenant": "atlas",
+        "outcome": "UNKNOWN_REMOTE_OUTCOME",
+        "in_flight": 0,
+        "dispatched_at": 1795875710.519,
+        "observed_at": null
+      }
+    ],
+    "cursor": 135,
+    "fixture": {
+      "case": "lost_ack",
+      "remote_released": false
+    }
+  },
+  "records": [
+    {
+      "pair": 0,
+      "order": [
+        false,
+        true
+      ],
+      "fresh_session_per_read": {
+        "seconds": 0.1650377999758348,
+        "initializations": 3,
+        "readings": [
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          },
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          },
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          }
+        ]
+      },
+      "one_session_three_reads": {
+        "seconds": 0.1202386999502778,
+        "initializations": 1,
+        "readings": [
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          },
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          },
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          }
+        ]
+      }
+    },
+    {
+      "pair": 1,
+      "order": [
+        true,
+        false
+      ],
+      "one_session_three_reads": {
+        "seconds": 0.12100160005502403,
+        "initializations": 1,
+        "readings": [
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          },
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          },
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          }
+        ]
+      },
+      "fresh_session_per_read": {
+        "seconds": 0.20365420007146895,
+        "initializations": 3,
+        "readings": [
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          },
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          },
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          }
+        ]
+      }
+    },
+    {
+      "pair": 2,
+      "order": [
+        false,
+        true
+      ],
+      "fresh_session_per_read": {
+        "seconds": 0.16874260001350194,
+        "initializations": 3,
+        "readings": [
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          },
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          },
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          }
+        ]
+      },
+      "one_session_three_reads": {
+        "seconds": 0.12462329992558807,
+        "initializations": 1,
+        "readings": [
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          },
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          },
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          }
+        ]
+      }
+    },
+    {
+      "pair": 3,
+      "order": [
+        true,
+        false
+      ],
+      "one_session_three_reads": {
+        "seconds": 0.12683480000123382,
+        "initializations": 1,
+        "readings": [
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          },
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          },
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          }
+        ]
+      },
+      "fresh_session_per_read": {
+        "seconds": 0.17039360001217574,
+        "initializations": 3,
+        "readings": [
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          },
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          },
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          }
+        ]
+      }
+    },
+    {
+      "pair": 4,
+      "order": [
+        false,
+        true
+      ],
+      "fresh_session_per_read": {
+        "seconds": 0.1647367998957634,
+        "initializations": 3,
+        "readings": [
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          },
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          },
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          }
+        ]
+      },
+      "one_session_three_reads": {
+        "seconds": 0.11637019994668663,
+        "initializations": 1,
+        "readings": [
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          },
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          },
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          }
+        ]
+      }
+    },
+    {
+      "pair": 5,
+      "order": [
+        true,
+        false
+      ],
+      "one_session_three_reads": {
+        "seconds": 0.1143455000128597,
+        "initializations": 1,
+        "readings": [
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          },
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          },
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          }
+        ]
+      },
+      "fresh_session_per_read": {
+        "seconds": 0.1671218000119552,
+        "initializations": 3,
+        "readings": [
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          },
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          },
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          }
+        ]
+      }
+    },
+    {
+      "pair": 6,
+      "order": [
+        false,
+        true
+      ],
+      "fresh_session_per_read": {
+        "seconds": 0.1567110000178218,
+        "initializations": 3,
+        "readings": [
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          },
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          },
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          }
+        ]
+      },
+      "one_session_three_reads": {
+        "seconds": 0.12103749997913837,
+        "initializations": 1,
+        "readings": [
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          },
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          },
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          }
+        ]
+      }
+    },
+    {
+      "pair": 7,
+      "order": [
+        true,
+        false
+      ],
+      "one_session_three_reads": {
+        "seconds": 0.1222563999472186,
+        "initializations": 1,
+        "readings": [
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          },
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          },
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          }
+        ]
+      },
+      "fresh_session_per_read": {
+        "seconds": 0.171694100019522,
+        "initializations": 3,
+        "readings": [
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          },
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          },
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          }
+        ]
+      }
+    },
+    {
+      "pair": 8,
+      "order": [
+        false,
+        true
+      ],
+      "fresh_session_per_read": {
+        "seconds": 0.16706010000780225,
+        "initializations": 3,
+        "readings": [
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          },
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          },
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          }
+        ]
+      },
+      "one_session_three_reads": {
+        "seconds": 0.12068479997105896,
+        "initializations": 1,
+        "readings": [
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          },
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          },
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          }
+        ]
+      }
+    },
+    {
+      "pair": 9,
+      "order": [
+        true,
+        false
+      ],
+      "one_session_three_reads": {
+        "seconds": 0.11436640005558729,
+        "initializations": 1,
+        "readings": [
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          },
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          },
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          }
+        ]
+      },
+      "fresh_session_per_read": {
+        "seconds": 0.15319130010902882,
+        "initializations": 3,
+        "readings": [
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          },
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          },
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          }
+        ]
+      }
+    },
+    {
+      "pair": 10,
+      "order": [
+        false,
+        true
+      ],
+      "fresh_session_per_read": {
+        "seconds": 0.16269949998240918,
+        "initializations": 3,
+        "readings": [
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          },
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          },
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          }
+        ]
+      },
+      "one_session_three_reads": {
+        "seconds": 0.11358679994009435,
+        "initializations": 1,
+        "readings": [
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          },
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          },
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          }
+        ]
+      }
+    },
+    {
+      "pair": 11,
+      "order": [
+        true,
+        false
+      ],
+      "one_session_three_reads": {
+        "seconds": 0.1093000000109896,
+        "initializations": 1,
+        "readings": [
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          },
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          },
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          }
+        ]
+      },
+      "fresh_session_per_read": {
+        "seconds": 0.16671720007434487,
+        "initializations": 3,
+        "readings": [
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          },
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          },
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          }
+        ]
+      }
+    },
+    {
+      "pair": 12,
+      "order": [
+        false,
+        true
+      ],
+      "fresh_session_per_read": {
+        "seconds": 0.17472840007394552,
+        "initializations": 3,
+        "readings": [
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          },
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          },
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          }
+        ]
+      },
+      "one_session_three_reads": {
+        "seconds": 0.12240430002566427,
+        "initializations": 1,
+        "readings": [
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          },
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          },
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          }
+        ]
+      }
+    },
+    {
+      "pair": 13,
+      "order": [
+        true,
+        false
+      ],
+      "one_session_three_reads": {
+        "seconds": 0.12253449996933341,
+        "initializations": 1,
+        "readings": [
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          },
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          },
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          }
+        ]
+      },
+      "fresh_session_per_read": {
+        "seconds": 0.17280089994892478,
+        "initializations": 3,
+        "readings": [
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          },
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          },
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          }
+        ]
+      }
+    },
+    {
+      "pair": 14,
+      "order": [
+        false,
+        true
+      ],
+      "fresh_session_per_read": {
+        "seconds": 0.16885130002629012,
+        "initializations": 3,
+        "readings": [
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          },
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          },
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          }
+        ]
+      },
+      "one_session_three_reads": {
+        "seconds": 0.11811620008666068,
+        "initializations": 1,
+        "readings": [
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          },
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          },
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          }
+        ]
+      }
+    },
+    {
+      "pair": 15,
+      "order": [
+        true,
+        false
+      ],
+      "one_session_three_reads": {
+        "seconds": 0.111255900003016,
+        "initializations": 1,
+        "readings": [
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          },
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          },
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          }
+        ]
+      },
+      "fresh_session_per_read": {
+        "seconds": 0.1602528999792412,
+        "initializations": 3,
+        "readings": [
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          },
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          },
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          }
+        ]
+      }
+    },
+    {
+      "pair": 16,
+      "order": [
+        false,
+        true
+      ],
+      "fresh_session_per_read": {
+        "seconds": 0.15739880001638085,
+        "initializations": 3,
+        "readings": [
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          },
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          },
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          }
+        ]
+      },
+      "one_session_three_reads": {
+        "seconds": 0.11396360001526773,
+        "initializations": 1,
+        "readings": [
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          },
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          },
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          }
+        ]
+      }
+    },
+    {
+      "pair": 17,
+      "order": [
+        true,
+        false
+      ],
+      "one_session_three_reads": {
+        "seconds": 0.11503990006167442,
+        "initializations": 1,
+        "readings": [
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          },
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          },
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          }
+        ]
+      },
+      "fresh_session_per_read": {
+        "seconds": 0.1657617000164464,
+        "initializations": 3,
+        "readings": [
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          },
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          },
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          }
+        ]
+      }
+    },
+    {
+      "pair": 18,
+      "order": [
+        false,
+        true
+      ],
+      "fresh_session_per_read": {
+        "seconds": 0.1715148000512272,
+        "initializations": 3,
+        "readings": [
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          },
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          },
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          }
+        ]
+      },
+      "one_session_three_reads": {
+        "seconds": 0.1157011000905186,
+        "initializations": 1,
+        "readings": [
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          },
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          },
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          }
+        ]
+      }
+    },
+    {
+      "pair": 19,
+      "order": [
+        true,
+        false
+      ],
+      "one_session_three_reads": {
+        "seconds": 0.120184600003995,
+        "initializations": 1,
+        "readings": [
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          },
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          },
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          }
+        ]
+      },
+      "fresh_session_per_read": {
+        "seconds": 0.16932699992321432,
+        "initializations": 3,
+        "readings": [
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          },
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          },
+          {
+            "receipt": null,
+            "state": "DETECTED"
+          }
+        ]
+      }
+    }
+  ],
+  "summary": {
+    "fresh_session_per_read": {
+      "observations": 20,
+      "median_seconds": 0.16709095000987872,
+      "p95_seconds": 0.17472840007394552
+    },
+    "one_session_three_reads": {
+      "observations": 20,
+      "median_seconds": 0.11915040004532784,
+      "p95_seconds": 0.12462329992558807
+    },
+    "median_reduction_fraction": 0.28691290558654764
+  },
+  "complete": true,
+  "expected_audit_events": 132,
+  "business_state_unchanged": true,
+  "source_unchanged": true,
+  "harness_unchanged": true
+}

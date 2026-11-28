@@ -34,6 +34,8 @@ class NativeDouble:
             if self.close_error:
                 raise RuntimeError("synthetic close failure")
             return result({"ok": True})
+        if name == "agntid_task_close":
+            return result({"ok": True})
         flow = {"session_id": arguments["agntid_task_id"], "original_tool_name": "get_recovery_checkpoint",
                 "final_outcome": "success", "status": "success", "terminal_stage": "upstream", "steps": [
                     {"step": "intent_parsing", "status": "passed", "details": {"verdict": "allow"}},
@@ -72,6 +74,18 @@ async def test_unprepared_or_unshortlisted_parent_cannot_delegate():
     with pytest.raises(RuntimeUnavailable, match="PARENT_DOES_NOT"):
         await AuditDelegation.open(root, "inc_owned")
     assert double.calls == []
+
+
+@pytest.mark.asyncio
+async def test_parent_closure_revokes_an_unused_child_before_transport():
+    double = NativeDouble()
+    root = parent(double)
+    child = await AuditDelegation.open(root, "inc_owned")
+    await root.close()
+    count = len(double.calls)
+    reply = await child.call_tool("get_recovery_checkpoint", {"incident_id": "inc_owned"})
+    assert reply.isError
+    assert len(double.calls) == count
 
 
 @pytest.mark.asyncio

@@ -84,7 +84,7 @@ class AuditDelegation:
         return self._client.last_observation
 
     async def call_tool(self, name, arguments):
-        reason = ("DELEGATION_CLOSED" if self.closed else "DELEGATION_BUDGET_EXHAUSTED" if self.used else
+        reason = ("DELEGATION_CLOSED" if self.closed or self.parent.closed else "DELEGATION_BUDGET_EXHAUSTED" if self.used else
             "DELEGATION_SCOPE_DENIED" if name != "get_recovery_checkpoint"
             or arguments != {"incident_id": self.incident_id} else None)
         if reason:

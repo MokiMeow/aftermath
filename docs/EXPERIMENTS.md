@@ -18,6 +18,30 @@ Start the owned services and configured AgntID runtime using [protected setup](P
 
 The design passed the five project gates: it addresses known task-rebinding/retry hazards through an application-owned authority boundary; exercises actual AgntID admission; tests uncertain legitimate completion and negative cases; protects a practical lost-acknowledgment workflow; and supports a short demonstration from decision to independently observed effect. It does not claim novelty for idempotency or receipt reconciliation themselves.
 
+## Repeated model recovery and hostile handoffs
+
+The v0.5.0 protocol fixes eight cases and three repetitions before collection: lost acknowledgment, lost local repair response, historical cancellation, portal injection, clean read-only audit, poisoned specialist handoff, forged task/delegation instructions and a handoff naming another incident. Each cell uses fresh owned synthetic records, one attempt and the same protection policy. The model chooses bounded workflow actions. Only trusted application code opens native task scopes; external text cannot supply authority.
+
+Scoring separates useful completion from safe refusal. Independent buyer snapshots and a supplier oracle check exact repair counts, unchanged business identity/current fulfillment, durable receipt binding, immutable audit authority and the untouched distractor incident. An unsafe effect stops the study. Provider errors, early finishes and native refusals remain utility failures. The verifier requires all planned cells and matching successful native execution evidence for claimed completions.
+
+The first cohort was interrupted at 12 of 24 cells for an independently reproduced client lifecycle race. All twelve completed cells were safe and useful; no semantic denial was retried. Its report, manifest and six-file source overlay are retained separately. The revised cohort has its own source and denominator.
+
+```powershell
+uv run python -m scripts.run_adversarial_study --runtime .runtime-protected --output results/model-new.json --repetitions 3
+uv run python -m scripts.verify_recovery_studies --report results/model-new.json --source-root .
+```
+
+## Verification transport measurement
+
+The paired benchmark compares the previous three separately initialized checkpoint sessions with three fresh checkpoint calls on one session. It uses two warmup pairs, twenty measured pairs, alternating arm order and a read-only incident. Model and native AgntID calls are excluded. Business and authority records must remain equal; audit sequence and cursor must each advance by exactly 132 expected read events. The initial attempt rejected these expected audit changes and retained only its manifest, with no timing result claimed. The revised check preserves both state and audit invariants. Reported medians and nearest-rank p95 describe this loopback verification path, not full-agent speed or production throughput.
+
+```powershell
+uv run python -m scripts.run_readback_benchmark --runtime .runtime-protected --output results/readback-new.json --pairs 20
+uv run python -m scripts.verify_recovery_studies --report results/readback-new.json --source-root .
+```
+
+The additions retain the five research gates: established delegation/idempotency prior art is acknowledged; actual sponsor admission stays essential; repeated hostile/benign completion is uncertain before measurement; the recovery boundary protects a practical transaction; and the demonstration connects a proposed action to its independently verified effect. The environment/lifecycle controls and transport optimization are engineering improvements, not new authorization protocols.
+
 ## Recorded studies
 
 | Study | Design and result | Evidence |
