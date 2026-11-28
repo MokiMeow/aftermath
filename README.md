@@ -49,7 +49,7 @@ AgntID authorizes the outer workflow. Inside it, Aftermath checks mandate, evide
 | Local recovery comparison | 45 observations across three arms. Both safe deterministic methods recovered 8/8 resolvable cases, contained 7/7 others and produced zero duplicates |
 | Strong comparator | Tied Aftermath on outcomes and was faster in the recorded sample |
 | Original connected-model cohort | Three cases: 3/3 safe states, 1/3 completed tasks. Both refused reads remain utility failures |
-| Regression | 263 tests passed locally and in Windows CI with zero skips. [Local receipt](results/regression-v050-receipt.json), [CI and release receipt](results/regression-v050-ci-receipt.json). CI runs tests, five evidence verifiers, Ruff and package builds |
+| Regression | 287 tests passed locally with zero skips. [Local receipt](results/regression-v060-receipt.json). CI runs tests, six evidence verifiers, Ruff and package builds. The earlier [v0.5.0 CI and release receipt](results/regression-v050-ci-receipt.json) remains preserved |
 
 The initial integration exposed an output-projection mismatch: required typed fields were replaced with projected output. The adapter stopped, and the design moved authority-sensitive internals into one bounded workflow. A separate actual UI trial correctly proposed recovery but received a low-confidence refusal at 0.42, producing zero repairs and `FAILED_SAFE`. Original failures and collection-time revisions are in the [live runtime report](docs/LIVE_RUNTIME_REPORT.md) and [benchmark](docs/BENCHMARK_REPORT.md).
 
@@ -62,6 +62,10 @@ The [repeated model cohort](results/agntid/adversarial-model-v2.json) retains al
 The [release package audit](results/distribution-audit-v050.json) checks archive members and source bytes. The installed wheel recovered a lost repair response outside the checkout with one supplier operation. [Regression provenance](results/regression-v050-receipt.json) also retains the first CI fixture-startup failure and the full local rerun after its synchronization fix.
 
 The [wording study](results/agntid/wording-study-v1.json) holds the principal, tool, arguments and recovery-capable buyer mandate fixed within each audit/recovery pair. It bypasses the client shortlist so the buyer's read-only guard cannot mask a native false allow. Every cell retains its prompt and independent effect checks. The [protocol and limitations](docs/EXPERIMENTS.md#matched-wording-and-authority-study-v060) explain audit-first ordering and identifier/time variation between pairs. The preparation error lacks a captured native decision and is not counted as a successful denial.
+
+![Recorded decision and independent effect explorer](docs/screenshots/evidence-explorer.png)
+
+The explorer keeps successful and failed trials together. Task shows the recorded assignment and untrusted input; Decision shows the native outcome; Effect compares buyer state; Proof shows exact receipt fields and raw evidence links. The [collection source receipt](results/agntid/wording-study-source.json) binds the experiment to its preserved revision. [Review receipt](results/evidence-review-v060.json).
 
 ## Run locally
 

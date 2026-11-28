@@ -1,0 +1,10 @@
+{
+  "collection_commit": "95d9443673b904104e07d725ead72ca810d2fb90",
+  "source_digest": "425324159bfd849afb55d107a008ea90e9301416fb378599c587316258b4ee70",
+  "harness_sha256": "5f205ca78fa9e530b5c2d9b80a6ec27eccd16c04bfa12392b1aa2e52d27217f6",
+  "all_collection_source_bytes_match_git": true,
+  "later_changed_files": [
+    "aftermath/static/research.js"
+  ],
+  "later_change": "Viewer preserves exact identifiers and uses singular repair for one effect; no runtime, policy or harness change."
+}
