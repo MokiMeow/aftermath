@@ -17,6 +17,7 @@ Checked 25 November 2026. No novelty or performance claim is established. Docume
 | [Aembit](https://aembit.io/) | Agent/workload identity, access policy and credentials | Credential brokering is not a new Aftermath contribution. |
 | [Hookdeck](https://hookdeck.com/docs) | Delivery retries, deduplication, inspection and event recovery | A durable event feed is supporting infrastructure. |
 | [Cloudflare Agents](https://github.com/cloudflare/agents) | Persistent agent storage/lifecycle, MCP and real-time communication | Persistence and live UI are existing patterns. |
+| [Gatebench](https://github.com/beingamanforever/AgntID-challenge) | A contemporaneous challenge entry reports banking attacks, effect-based replay and separate live AgntID over-refusal measurements | Independent effect scoring and false-block reporting are established comparison points. Its cohorts were not replicated here and must not be pooled with Aftermath's procurement experiments. |
 
 ## Stronger direction: recovery under changing authority
 
@@ -30,13 +31,15 @@ The LLM is justified only where selecting evidence paths or interpreting heterog
 
 | Gate | Current assessment | Decision |
 |---|---|---|
-| Novelty checked | Substantial overlap verified; the combined empirical claim is still unproven | Narrow the claim to evaluated recovery boundaries. |
-| Essential sponsor | Real runtime access is blocked | Overall sponsor gate remains BLOCKED. Local results cannot satisfy it. |
-| Uncertain measurable experiment | Intent utility/overblocking, authority races, and recovery cost are falsifiable | Preregister outcomes and collect null results too. |
+| Novelty checked | Procurement exceptions, durable recovery, mandates and intent gating have substantial prior art. Actual Aftermath studies now evaluate their specific boundary composition | Claim the measured combination of intent admission, evidence-bound commit and independent effect verification. Do not claim these primitives were invented here. |
+| Essential sponsor | Actual AgntID runtime access was established. Three matched pairs denied recovery under read-only intent and allowed one verified repair under recovery intent with unchanged business invocation and static policy | Sponsor integration is demonstrated. It does not establish that AgntID improves duplicate prevention over the already-safe deterministic baseline. |
+| Uncertain measurable experiment | The 45-observation local comparison tied the two safe methods on outcomes, with the strong baseline faster. The model cohort preserved 3/3 safe states but completed only 1/3 tasks. Actual false blocks and output projection differences are retained | Preserve the null result and utility failures. Separate gateway observation, business admission and target effect in every claim. |
 | Practical problem | Ambiguous acknowledgments and exception workflows are supported by prior art | Use synthetic systems; actual customer demand remains unvalidated. |
-| Clear 15-second demo | Lost acknowledgment, prevented duplicate, exact repair, source-labeled decision | Feasible design, not an existing demonstration. |
+| Clear 15-second demo | Native application evidence and the revised narrated opening show a lost acknowledgment, duplicate-order risk and investigation of the original operation | Keep actual execution records, recorded replay and explanatory graphics visibly distinct. The encoded film passed format, voice-reference and native-frame review, separately from the engineering experiments. |
 
-Adopt the direction provisionally. It improves experimental clarity and correctness without adding infrastructure. Reassess after minimal live integration; there is no blanket PASS or winning probability.
+The live integration resolves the earlier access blocker. The resulting direction is recovery under changing authority, with independently measured effects. Current runtime and model findings are documented in [the live report](LIVE_RUNTIME_REPORT.md); exact local denominators and the comparator tie are in [the benchmark report](BENCHMARK_REPORT.md). There is no blanket security certification or winning probability.
+
+Gatebench's effect-scoring and legitimate-task controls support retaining those same evaluation disciplines. Expanding Aftermath into a general banking attack environment would change the practical problem and add evaluation cost without improving the demonstrated procurement commit boundary. No peer code or data was copied. A signed historical receipt and buyer-owned mandate authorize the narrow existing-operation repair; new purchasing authority is outside this workflow.
 
 ## Reuse and licensing
 

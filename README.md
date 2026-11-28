@@ -133,7 +133,11 @@ The [benchmark report](docs/BENCHMARK_REPORT.md), [security review](docs/SECURIT
 
 ## Published recording
 
-The [v0.2.0 walkthrough](https://aftermath-recovery-demo.vercel.app/film) records the earlier 131-test checkpoint. Its [2K video and subtitle assets](https://github.com/MokiMeow/aftermath/releases/tag/v0.2.0) remain available as that version's recording. A replacement film is being prepared; it is not represented here as published or verified.
+[![Watch the Aftermath product film](docs/screenshots/film.png)](https://aftermath-recovery-demo.vercel.app/film)
+
+Watch the [2K product film](https://aftermath-recovery-demo.vercel.app/film), 2 minutes 51 seconds with narration and timed subtitles. Follow the missing acknowledgment, inspect the guarded repair and compare actual AgntID intent outcomes. The film identifies recorded application states and the separate controlled pair.
+
+[Download the video, subtitles and installable packages](https://github.com/MokiMeow/aftermath/releases/tag/v0.2.1). The [encoded-media verification](results/film-v3-verification.json) records the exact file hash, format, timing and voice-only audio comparison.
 
 ## Repository map
 

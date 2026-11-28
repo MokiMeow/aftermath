@@ -28,7 +28,7 @@ Original music and sound-effect files use their provider's media license and sta
 
 The revised film uses Microsoft's Ava online speech voice through the edge-tts 7.3.1 client. Narration and captions are project content. The speech client is separate from the recovery application and does not install a local voice model. The earlier recording used a Windows system voice.
 
-The V3 film is planned as narration only, with no music bed. Final audio verification remains pending. Earlier cuts used **Deep Urban** by **Eugenio Mininni** and **Swish Swed** by **Arulo**, obtained from [Mixkit](https://mixkit.co/free-stock-music/tech-house/) under the [Mixkit Stock Music Free License](https://mixkit.co/license/#musicFree). Their source audio and license receipts stay in the local production folder. Retaining these historical notices does not state that either track is present in V3.
+The V3 film contains narration only, with no music or sound effects. Its encoded audio was compared with the source narration at 48 kHz. Earlier cuts used **Deep Urban** by **Eugenio Mininni** and **Swish Swed** by **Arulo**, obtained from [Mixkit](https://mixkit.co/free-stock-music/tech-house/) under the [Mixkit Stock Music Free License](https://mixkit.co/license/#musicFree). Their source audio and license receipts stay in the local production folder. Retaining these historical notices does not state that either track is present in V3.
 
 ## Audit tooling and research references
 

@@ -1,0 +1,21 @@
+{
+  "checked_at": "2026-11-28T11:10:26.421895+00:00",
+  "anonymous": true,
+  "watch_url": "https://aftermath-recovery-demo.vercel.app/film",
+  "video_url": "https://aftermath-recovery-demo.vercel.app/aftermath-demo-2k.mp4",
+  "html_status": 200,
+  "head_status": 200,
+  "content_type": "video/mp4",
+  "size_bytes": 11817855,
+  "sha256": "98f31d3901649d82bdfcfacdc62bf84223fa5b284d28944918625f62c0e6969a",
+  "range_status": 206,
+  "links_valid": true,
+  "film_page_matches_source": true,
+  "acknowledgment_scope_copy": true,
+  "private_routes_absent": {
+    "/api/model-run": 404,
+    "/api/scenarios": 404,
+    "/api/session": 404,
+    "/.runtime-live/worker.json": 404
+  }
+}
