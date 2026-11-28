@@ -1,0 +1,45 @@
+"""Build a static, isolated replay without any runtime or subscription credential."""
+
+import argparse
+import hashlib
+import json
+import shutil
+from pathlib import Path
+
+
+def build(output: Path):
+    root=Path(__file__).resolve().parents[1]
+    recordings=root / "results/agntid/live-acceptance-scoped.json"
+    study=json.loads(recordings.read_text(encoding="utf-8"))
+    pair_path=root / "results/agntid/intent-pair-inc_d6132fecaeff43099da3.json"
+    pair=json.loads(pair_path.read_text(encoding="utf-8"))
+    payload={"mode":"RECORDED_DEMO", "source":"ACTUAL_CAPTURED_AGNTID_RUNS", "new_external_effects":0,
+        "source_digest":study["manifest"]["source"]["source_digest"],
+        "recorded_at":study["manifest"]["started_epoch"],
+        "cases":{row["case"]:{key:row[key] for key in ("snapshot","events","worker")} for row in study["records"]},
+        "intent_pair":pair,
+        "receipts":{"scenario_sha256":hashlib.sha256(recordings.read_bytes()).hexdigest(),
+                    "intent_pair_sha256":hashlib.sha256(pair_path.read_bytes()).hexdigest()}}
+    static=root / "aftermath/static"
+    (static / "demo-recordings.json").write_text(json.dumps(payload,separators=(",",":")),encoding="utf-8",newline="")
+    output=output.resolve()
+    output.mkdir(parents=True,exist_ok=True)
+    shutil.copytree(static,output / "static",dirs_exist_ok=True)
+    index=(static / "index.html").read_text(encoding="utf-8")
+    index=index.replace('<head>','<head><script src="/demo-config.js"></script>',1)
+    if '/static/demo-client.js' not in index:
+        index=index.replace('<script src="/static/app.js"', '<script src="/static/demo-client.js" defer></script><script src="/static/app.js"')
+    (output / "index.html").write_text(index,encoding="utf-8",newline="")
+    (output / "demo-config.js").write_text("window.AFTERMATH_PUBLIC_DEMO=true;\n",encoding="utf-8",newline="")
+    (output / "vercel.json").write_text(json.dumps({"cleanUrls":True,"headers":[{"source":"/(.*)","headers":[
+        {"key":"X-Content-Type-Options","value":"nosniff"},{"key":"Referrer-Policy","value":"no-referrer"},
+        {"key":"Permissions-Policy","value":"camera=(), microphone=(), geolocation=()"},
+        {"key":"Content-Security-Policy","value":"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'"}]}]},indent=2),encoding="utf-8",newline="")
+    print(json.dumps({"output":str(output),"cases":len(payload["cases"]),"mode":"RECORDED_DEMO","backend_credentials":"NONE"}))
+    return payload
+
+
+if __name__=="__main__":
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--output",type=Path,default=Path(".runtime-public-demo"))
+    build(parser.parse_args().output)

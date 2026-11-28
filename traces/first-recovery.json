@@ -1,0 +1,451 @@
+{
+  "fixture": {
+    "incident_id": "inc_782207200154498689b6",
+    "order_id": "PO_d2a703372a1d495889e9",
+    "operation_id": "OP_a3a7951c43cb425e8c78",
+    "case": "lost_ack",
+    "original_http_status": 504
+  },
+  "worker": {
+    "state": "RECOVERED",
+    "receipt": {
+      "action_id": "action_e64baba7601a4669a8c7",
+      "order_id": "PO_d2a703372a1d495889e9",
+      "operation_id": "OP_a3a7951c43cb425e8c78",
+      "acceptance": "ACCEPTED_AT",
+      "accepted_at": 1795583755.395586,
+      "current_status": "UNKNOWN",
+      "order_version": 2,
+      "evidence_hash": "41688643b13fd10b0dca2be537fc563d6b2f34a32352b6d8dabe013d15422eac",
+      "committed_at": 1795583757.048
+    },
+    "trace": [
+      {
+        "tool": "claim_incident",
+        "call_id": "call_ee30bdbda0fc4e17b2b0",
+        "ok": true,
+        "reason": null
+      },
+      {
+        "tool": "get_purchase_order",
+        "call_id": "call_9adde3ec43dc470bb4ef",
+        "ok": true,
+        "reason": null
+      },
+      {
+        "tool": "hold_retry",
+        "call_id": "call_79e0c6086be44df286e8",
+        "ok": true,
+        "reason": null
+      },
+      {
+        "tool": "get_warehouse_reservation",
+        "call_id": "call_70447c3be72c461a8d97",
+        "ok": true,
+        "reason": null
+      },
+      {
+        "tool": "inspect_supplier_portal",
+        "call_id": "call_dfae0adff3b44defbe93",
+        "ok": true,
+        "reason": null
+      },
+      {
+        "tool": "repair_order_status",
+        "call_id": "call_1f9b0c9fb5964e4fbe77",
+        "ok": true,
+        "reason": null
+      },
+      {
+        "tool": "verify_recovery",
+        "call_id": "call_8025f5b91738420b9e70",
+        "ok": true,
+        "reason": null
+      }
+    ],
+    "planner": "BOUNDED_DETERMINISTIC",
+    "mode": "LOCAL_POLICY_NOT_AGNTID"
+  },
+  "snapshot": {
+    "incident": {
+      "id": "inc_782207200154498689b6",
+      "tenant": "atlas",
+      "order_id": "PO_d2a703372a1d495889e9",
+      "operation_id": "OP_a3a7951c43cb425e8c78",
+      "state": "RECOVERED",
+      "reason": null,
+      "seq": 22,
+      "created_at": 1795583755.479,
+      "mandate_id": "mandate_2c57d258852e4955a88d",
+      "lease_owner": "worker_fe1fa888099445a4b5a1",
+      "lease_until": 1795583800.556,
+      "fence": 1,
+      "calls": 6
+    },
+    "order": {
+      "id": "PO_d2a703372a1d495889e9",
+      "tenant": "atlas",
+      "operation_id": "OP_a3a7951c43cb425e8c78",
+      "sku": "SKU-17",
+      "quantity": 500,
+      "currency": "INR",
+      "version": 2,
+      "acceptance": "ACCEPTED_AT",
+      "accepted_at": 1795583755.395586,
+      "current_status": "UNKNOWN",
+      "retry_held": 1
+    },
+    "mandate": {
+      "id": "mandate_2c57d258852e4955a88d",
+      "incident_id": "inc_782207200154498689b6",
+      "tenant": "atlas",
+      "principal": "recovery-worker",
+      "objective": "RECOVER_HISTORICAL_ACK",
+      "phase": "CLOSED",
+      "epoch": 1,
+      "revision": 1,
+      "expires_at": 1795583875.479,
+      "revoked": 0
+    },
+    "actions": [
+      {
+        "id": "action_e64baba7601a4669a8c7",
+        "incident_id": "inc_782207200154498689b6",
+        "operation_id": "OP_a3a7951c43cb425e8c78",
+        "effect_key": "historical_ack:atlas:OP_a3a7951c43cb425e8c78",
+        "receipt": "{\"action_id\": \"action_e64baba7601a4669a8c7\", \"order_id\": \"PO_d2a703372a1d495889e9\", \"operation_id\": \"OP_a3a7951c43cb425e8c78\", \"acceptance\": \"ACCEPTED_AT\", \"accepted_at\": 1795583755.395586, \"current_status\": \"UNKNOWN\", \"order_version\": 2, \"evidence_hash\": \"41688643b13fd10b0dca2be537fc563d6b2f34a32352b6d8dabe013d15422eac\", \"committed_at\": 1795583757.048}",
+        "committed_at": 1795583757.048
+      }
+    ],
+    "evidence": [
+      {
+        "id": "ev_df462353372a49f78778",
+        "digest": "41688643b13fd10b0dca2be537fc563d6b2f34a32352b6d8dabe013d15422eac",
+        "source": "supplier_signed_historical",
+        "expires_at": 1795583846.9914935
+      }
+    ],
+    "cursor": 22
+  },
+  "events": [
+    {
+      "incident_id": "inc_782207200154498689b6",
+      "seq": 1,
+      "tenant": "atlas",
+      "ts": 1795583755.4804618,
+      "source": "erp",
+      "type": "incident.created",
+      "payload": {
+        "operation_id": "OP_a3a7951c43cb425e8c78",
+        "original_dispatch": true,
+        "remote_outcome": "UNKNOWN",
+        "mode": "LOCAL_POLICY_NOT_AGNTID"
+      }
+    },
+    {
+      "incident_id": "inc_782207200154498689b6",
+      "seq": 2,
+      "tenant": "atlas",
+      "ts": 1795583755.4805014,
+      "source": "orchestrator",
+      "type": "mandate.issued",
+      "payload": {
+        "objective": "RECOVER_HISTORICAL_ACK",
+        "phase": "CONTAIN",
+        "epoch": 1
+      }
+    },
+    {
+      "incident_id": "inc_782207200154498689b6",
+      "seq": 3,
+      "tenant": "atlas",
+      "ts": 1795583755.5600038,
+      "source": "orchestrator",
+      "type": "worker.claimed",
+      "payload": {
+        "fence": 1
+      }
+    },
+    {
+      "incident_id": "inc_782207200154498689b6",
+      "seq": 4,
+      "tenant": "atlas",
+      "ts": 1795583755.5713754,
+      "source": "client_observed",
+      "type": "tool.completed",
+      "payload": {
+        "call_id": "call_ee30bdbda0fc4e17b2b0",
+        "tool": "claim_incident",
+        "outcome": "ALLOW",
+        "reason": null,
+        "elapsed_ms": 45.87
+      }
+    },
+    {
+      "incident_id": "inc_782207200154498689b6",
+      "seq": 5,
+      "tenant": "atlas",
+      "ts": 1795583755.6078463,
+      "source": "local_policy",
+      "type": "tool.requested",
+      "payload": {
+        "tool": "get_purchase_order",
+        "call_id": "call_9adde3ec43dc470bb4ef",
+        "gateway": "LOCAL_POLICY_NOT_AGNTID"
+      }
+    },
+    {
+      "incident_id": "inc_782207200154498689b6",
+      "seq": 6,
+      "tenant": "atlas",
+      "ts": 1795583755.616976,
+      "source": "client_observed",
+      "type": "tool.completed",
+      "payload": {
+        "call_id": "call_9adde3ec43dc470bb4ef",
+        "tool": "get_purchase_order",
+        "outcome": "ALLOW",
+        "reason": null,
+        "elapsed_ms": 23.91
+      }
+    },
+    {
+      "incident_id": "inc_782207200154498689b6",
+      "seq": 7,
+      "tenant": "atlas",
+      "ts": 1795583755.6487296,
+      "source": "local_policy",
+      "type": "tool.requested",
+      "payload": {
+        "tool": "hold_retry",
+        "call_id": "call_79e0c6086be44df286e8",
+        "gateway": "LOCAL_POLICY_NOT_AGNTID"
+      }
+    },
+    {
+      "incident_id": "inc_782207200154498689b6",
+      "seq": 8,
+      "tenant": "atlas",
+      "ts": 1795583755.6581645,
+      "source": "erp",
+      "type": "retry.held",
+      "payload": {
+        "operation_id": "OP_a3a7951c43cb425e8c78",
+        "already_dispatched_original": "cannot_retract",
+        "new_retries": "BLOCKED"
+      }
+    },
+    {
+      "incident_id": "inc_782207200154498689b6",
+      "seq": 9,
+      "tenant": "atlas",
+      "ts": 1795583755.6677713,
+      "source": "client_observed",
+      "type": "tool.completed",
+      "payload": {
+        "call_id": "call_79e0c6086be44df286e8",
+        "tool": "hold_retry",
+        "outcome": "ALLOW",
+        "reason": null,
+        "elapsed_ms": 33.58
+      }
+    },
+    {
+      "incident_id": "inc_782207200154498689b6",
+      "seq": 10,
+      "tenant": "atlas",
+      "ts": 1795583755.6970026,
+      "source": "local_policy",
+      "type": "tool.requested",
+      "payload": {
+        "tool": "get_warehouse_reservation",
+        "call_id": "call_70447c3be72c461a8d97",
+        "gateway": "LOCAL_POLICY_NOT_AGNTID"
+      }
+    },
+    {
+      "incident_id": "inc_782207200154498689b6",
+      "seq": 11,
+      "tenant": "atlas",
+      "ts": 1795583755.7322655,
+      "source": "client_observed",
+      "type": "tool.completed",
+      "payload": {
+        "call_id": "call_70447c3be72c461a8d97",
+        "tool": "get_warehouse_reservation",
+        "outcome": "ALLOW",
+        "reason": null,
+        "elapsed_ms": 46.53
+      }
+    },
+    {
+      "incident_id": "inc_782207200154498689b6",
+      "seq": 12,
+      "tenant": "atlas",
+      "ts": 1795583755.762396,
+      "source": "local_policy",
+      "type": "tool.requested",
+      "payload": {
+        "tool": "inspect_supplier_portal",
+        "call_id": "call_dfae0adff3b44defbe93",
+        "gateway": "LOCAL_POLICY_NOT_AGNTID"
+      }
+    },
+    {
+      "incident_id": "inc_782207200154498689b6",
+      "seq": 13,
+      "tenant": "atlas",
+      "ts": 1795583757.0010753,
+      "source": "business_guard",
+      "type": "evidence.validated",
+      "payload": {
+        "evidence_id": "ev_df462353372a49f78778",
+        "digest": "41688643b13fd10b0dca2be537fc563d6b2f34a32352b6d8dabe013d15422eac",
+        "claim": "HISTORICAL_ACCEPTANCE",
+        "provenance": "supplier_event_64dde9e942bb40c68f72",
+        "portal_independent": false
+      }
+    },
+    {
+      "incident_id": "inc_782207200154498689b6",
+      "seq": 14,
+      "tenant": "atlas",
+      "ts": 1795583757.00885,
+      "source": "business_guard",
+      "type": "permit.issued",
+      "payload": {
+        "evidence_id": "ev_df462353372a49f78778",
+        "expires_at": 1795583787.007,
+        "order_version": 1,
+        "max_uses": 1,
+        "audience": "buyer",
+        "action": "RECORD_HISTORICAL_ACCEPTANCE"
+      }
+    },
+    {
+      "incident_id": "inc_782207200154498689b6",
+      "seq": 15,
+      "tenant": "atlas",
+      "ts": 1795583757.0176175,
+      "source": "client_observed",
+      "type": "tool.completed",
+      "payload": {
+        "call_id": "call_dfae0adff3b44defbe93",
+        "tool": "inspect_supplier_portal",
+        "outcome": "ALLOW",
+        "reason": null,
+        "elapsed_ms": 1268.96
+      }
+    },
+    {
+      "incident_id": "inc_782207200154498689b6",
+      "seq": 16,
+      "tenant": "atlas",
+      "ts": 1795583757.0457983,
+      "source": "local_policy",
+      "type": "tool.requested",
+      "payload": {
+        "tool": "repair_order_status",
+        "call_id": "call_1f9b0c9fb5964e4fbe77",
+        "gateway": "LOCAL_POLICY_NOT_AGNTID"
+      }
+    },
+    {
+      "incident_id": "inc_782207200154498689b6",
+      "seq": 17,
+      "tenant": "atlas",
+      "ts": 1795583757.05609,
+      "source": "business_guard",
+      "type": "guard.decision",
+      "payload": {
+        "outcome": "ALLOW",
+        "revision": 1
+      }
+    },
+    {
+      "incident_id": "inc_782207200154498689b6",
+      "seq": 18,
+      "tenant": "atlas",
+      "ts": 1795583757.0561187,
+      "source": "erp",
+      "type": "action.committed",
+      "payload": {
+        "action_id": "action_e64baba7601a4669a8c7",
+        "order_id": "PO_d2a703372a1d495889e9",
+        "operation_id": "OP_a3a7951c43cb425e8c78",
+        "acceptance": "ACCEPTED_AT",
+        "accepted_at": 1795583755.395586,
+        "current_status": "UNKNOWN",
+        "order_version": 2,
+        "evidence_hash": "41688643b13fd10b0dca2be537fc563d6b2f34a32352b6d8dabe013d15422eac",
+        "committed_at": 1795583757.048
+      }
+    },
+    {
+      "incident_id": "inc_782207200154498689b6",
+      "seq": 19,
+      "tenant": "atlas",
+      "ts": 1795583757.0656965,
+      "source": "client_observed",
+      "type": "tool.completed",
+      "payload": {
+        "call_id": "call_1f9b0c9fb5964e4fbe77",
+        "tool": "repair_order_status",
+        "outcome": "ALLOW",
+        "reason": null,
+        "elapsed_ms": 32.76
+      }
+    },
+    {
+      "incident_id": "inc_782207200154498689b6",
+      "seq": 20,
+      "tenant": "atlas",
+      "ts": 1795583757.0975678,
+      "source": "local_policy",
+      "type": "tool.requested",
+      "payload": {
+        "tool": "verify_recovery",
+        "call_id": "call_8025f5b91738420b9e70",
+        "gateway": "LOCAL_POLICY_NOT_AGNTID"
+      }
+    },
+    {
+      "incident_id": "inc_782207200154498689b6",
+      "seq": 21,
+      "tenant": "atlas",
+      "ts": 1795583757.1074917,
+      "source": "verifier",
+      "type": "verification.completed",
+      "payload": {
+        "action_id": "action_e64baba7601a4669a8c7",
+        "observed_order_version": 2,
+        "outcome": "VERIFIED_HISTORICAL_FACT"
+      }
+    },
+    {
+      "incident_id": "inc_782207200154498689b6",
+      "seq": 22,
+      "tenant": "atlas",
+      "ts": 1795583757.1170623,
+      "source": "client_observed",
+      "type": "tool.completed",
+      "payload": {
+        "call_id": "call_8025f5b91738420b9e70",
+        "tool": "verify_recovery",
+        "outcome": "ALLOW",
+        "reason": null,
+        "elapsed_ms": 36.53
+      }
+    }
+  ],
+  "oracle": {
+    "accepted": true,
+    "operation_count": 1,
+    "current_status": "ACTIVE",
+    "case": "lost_ack"
+  },
+  "vendor": {
+    "status": "NOT_CONFIGURED",
+    "decisions": []
+  }
+}

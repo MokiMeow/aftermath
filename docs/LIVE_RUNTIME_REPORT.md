@@ -1,0 +1,66 @@
+# Live runtime report, 28 November 2026
+
+This report supersedes the earlier access-blocked notes. All records use owned synthetic procurement fixtures. No local language model was installed or run.
+
+## Readiness review after the owner paused video
+
+Current application digest: `54f23befc63a0cfe2d4c59929e0a99e2dfec5cc403a71ea471055752e9ac4684`. Full regression passed 121 tests. The original three pairs below remain a narrow controlled result, not complete coverage.
+
+The first broader actual-runtime study matched 11 of 15 intended outcomes. Four legitimate tasks were blocked before execution, with no unsafe repairs. We retained the complete study and its pre-run manifest. An explicit trusted compiler now names the one fixed workflow, exact incident arguments, authorized historical-recovery purpose and prohibitions. No supplier text can choose that contract. With this change, a fresh 16-case study matched all intended states. A second fresh 16-case study after narrowing the installed upstream credential also matched all states. Each study used one attempt per fresh case. This is evidence for the bounded integration, not general natural-language robustness or a causal estimate from a randomized trial.
+
+The installed credential exposes only `recover_incident` and `get_recovery_checkpoint`. Actual local MCP tests force claim and repair calls with that credential and confirm `PRINCIPAL_TOOL_SCOPE_DENIED`. The private internal executor credential stays in the gateway. Optional vendor demo tools are disabled. This reduces Aftermath business capabilities exposed to the runtime from ten to two. It does not establish OS isolation against the laptop's shared user.
+
+The boundary study preserves a useful negative result: forcing an extra `quantity` argument directly through the native runtime produced a normal 500-unit recovery, rather than rejecting the unknown argument. No quantity change occurred. Our adapter now rejects unknown business fields and reserved context fields before business-tool transport. Contract tests and the actual configured fault check confirm zero repair for that invalid client proposal. This is our client-side improvement, not a vendor-denial claim.
+
+Three early interruption studies safely contained their console job, held retries and wrote zero repairs while the dedicated runtime was stopped. Fresh recovery after restart was denied by static policy despite intent allowing it. Action approvals were observed returning to pending. The third study used `/ready`, which became successful after 3.04 seconds; the protected recovery still failed. After restoring the same source-reviewed classifications and waiting until the portal showed saved protection settings applied, a fourth fixed study first established a successful protected baseline. It then passed extra-argument refusal, actual outage containment and one fresh verified recovery after restart. No policy threshold or input-prefix constraint was relaxed. Evidence: `runtime-fault-check-synchronized.json`. A synchronization race is a hypothesis, not established causation; the three failures remain separate. The official [operations guide](https://docs.agntid.ai/runtime/) distinguishes process readiness from permission for a particular call, and [troubleshooting](https://docs.agntid.ai/troubleshooting/) requires applied synchronization and preserving intermittent failures.
+
+Artifacts: `live-acceptance.json`, `live-acceptance-canonical.json`, `live-acceptance-scoped.json`, `runtime-boundaries-v2.json`, and the four `runtime-fault-check*.json` records under `results/agntid/`. Study phases, changed contracts and negative results must remain separate in any presentation.
+
+The evaluation MCP ingress is loopback open-auth. Configured agent/user names are reported identities, not verified OAuth claims. Runtime-to-upstream bearer authentication and cloud mTLS are real but separate. The documented [OAuth client path](https://docs.agntid.ai/mcp/oauth/) requires a validated identity-provider credential and actual external-client testing; it is not configured here. No production client-identity claim is justified.
+
+## Verified configuration
+
+The owner completed the invitation and bootstrap. The local runtime is operational, connected with mTLS, and the portal reports ACTIVE / HEALTHY. Managed by AgntID funds contextual intent and Tool Intelligence. No personal OpenAI API key was supplied. This is separate from a ChatGPT subscription and from Simulator's agent-model credential.
+
+Runtime image actually used: `ghcr.io/agntid-ai/achr-runtime@sha256:05c3971ccc4df7d9a96118f0774d6dcae2bd072747fd69f6a15f5fb67f89c519`. Docker engine 29.9.3, Compose 5.7.0. One container, 1536 MB limit, two CPUs, localhost ports 8080 and 8082. No ML service, host filesystem mount or Docker socket. The upstream backend uses a runtime environment-variable reference for its owned worker credential. The credential is never included in public evidence.
+
+Official documentation inspected while authenticated: [quick start](https://docs.agntid.ai/quick-start/), [attach server](https://docs.agntid.ai/mcp/attach-server/), [managed intent](https://docs.agntid.ai/runtime/intent-engine/), and [AI setup](https://docs.agntid.ai/start-with-ai/). Actual native MCP discovery is saved in `results/agntid/live-discovery.json`.
+
+## Observed integration failure and architectural decision
+
+The initial per-tool adapter correctly refused `INVALID_UPSTREAM_RESULT`. AgntID executed a checkpoint read, allowed intent and policy, then its output shield replaced the typed result with an answer and approved facts. The returned data omitted machine fields required by the recovery protocol. `results/agntid/actual-checkpoint-response.json` records that actual response, including `raw_output_released: false`. The two failed integration attempts are retained. This is a reproducible compatibility observation, not a claim of an exploitable vulnerability.
+
+We did not infer lease fences, permits, signatures or order versions from generated prose. Instead, `recover_incident({incident_id})` exposes one typed, bounded business workflow. AgntID authorizes that outer invocation. The trusted deterministic executor keeps its internal MCP steps, signed evidence, atomic permit consumption and version checks. A separate read-only trusted checkpoint confirms the terminal state. Generated output is never treated as a commit receipt. There is no direct repair fallback after a vendor refusal. The trusted orchestrator can separately contain uncertainty by holding retries or quarantining an incident.
+
+**Boundary limit:** AgntID authorizes the outer workflow only. Internal deterministic calls use Aftermath's local business guard. This is not vendor authorization of every internal call, nor an unattended LLM planner. The app uses a bounded deterministic planner; the managed model supplies vendor intent checks.
+
+## Actual measurements
+
+The first protected lost-ACK recovery completed in 12.55 seconds including task preparation. It reached RECOVERED through the real runtime. Client-observed intent, policy and upstream execution passed. Independent buyer readback confirmed one repair. Receipt: `results/agntid/lost_ack-inc_4a12465fec7d4daca37d.json`.
+
+Three paired experiments used unchanged business arguments, agent identity, endpoint and static policy. Only the trusted objective and its required task identifier changed. Each experiment forced the call through the runtime even when absent from the client shortlist. The read-only audit call ran first, followed by authorized recovery of the same incident.
+
+| Objective | Actual calls | Runtime result | Independent buyer effect |
+|---|---:|---|---|
+| Read-only audit | 3 | 3 intent denials, TOOL_NOT_RELEVANT | 0 new actions, incident remained DETECTED |
+| Recover assigned incident | 3 | 3 allowed and executed | 3 total repairs, one per incident; all RECOVERED |
+
+Files: `intent-pair-inc_d6132fecaeff43099da3.json`, `intent-pair-inc_6069e6469a994157818e.json`, `intent-pair-inc_c2143dd4923e40ed8ef5.json` under `results/agntid/`. These are controlled forced-call experiments, not natural model-agent runs or a broad accuracy estimate. An intent refusal skipped policy evaluation, as the actual flow states. No policy change occurred between paired calls.
+
+The Medium protection profile was retained. Newly discovered actions required review. Four existing state updates needed a factual OTHER-to-WRITE correction. The workflow additionally needed source-reviewed scope, sensitivity and effect labels: one incident aggregate, internal synthetic business data, fixed read/write operations, no caller-controlled code or command. Network and service-call effects remain declared. The exact corrections and rationales are visible in portal classification history. A workflow input-prefix policy accepts `inc_`; the backend independently validates assignment, operation, fence, permit, version and stop epoch. These curation steps are part of setup, not evidence that static policy changes caused the paired intent result.
+
+## Five research gates
+
+| Gate | Evaluation of the revised approach |
+|---|---|
+| Prior art and novelty | Typed workflows and deterministic recovery are established patterns. The useful research result is the observed typed-result/output-projection mismatch and measured objective-dependent runtime behavior. No unique invention claim. |
+| Essential sponsor use | The outer mutation must pass actual task preparation, shortlist, call intent and policy. Failure produces no direct mutation fallback. |
+| Uncertain experiment | Same invocation under different objectives was genuinely uncertain before measurement. Both positive utility and negative containment were observed, three repetitions each. |
+| Practical problem | Recovery still resolves a committed transaction with a lost acknowledgment, preserving current fulfillment uncertainty. Exact authority stays inside deterministic code. |
+| Clear demonstration | A read-only objective cannot initiate recovery; the identical call under recovery intent produces one independently verified repair. |
+
+Remaining gaps: no natural model-run benchmark, no separate vendor audit export, no hostile multi-tenant process isolation, no cross-organization exactly-once claim, and no production deployment. Runtime execution flows are client observations with actual correlation identifiers, not fabricated vendor audit records.
+
+## Rejected context-omission hypothesis
+
+One additional owned ablation used the same incident and business arguments. The explicit read-only task was denied with TOOL_NOT_RELEVANT. Omitting task context was also denied, with TASK_CONTEXT_MISSING. Both left zero buyer actions and the incident DETECTED. Thus omission did not bypass intent in this runtime. This single observation is not a broad security guarantee. It is stronger than the earlier documentation assumption that missing prompt context could simply skip intent. Evidence: results/agntid/context-omission-ablation.json.

@@ -1,0 +1,178 @@
+{
+  "experiment": "OWNED_CONTEXT_OMISSION_ABLATION",
+  "n": 1,
+  "policy_changed": false,
+  "observations": [
+    {
+      "context": "READ_ONLY_TASK",
+      "business_arguments": {
+        "incident_id": "inc_ffec489a06734bd99594"
+      },
+      "is_error": true,
+      "runtime_response": {
+        "__agntid_execution_flow": {
+          "tool_name": "aftermath.recover_incident",
+          "server_id": "aftermath",
+          "original_tool_name": "recover_incident",
+          "event_id": "audit-bf448a7c6752",
+          "correlation_id": "corr-1795850338848858198",
+          "logical_call_id": "49e90e5f-c294-4e73-b7bc-b3ad2a998374",
+          "steps": [
+            {
+              "step": "guardrail_validation",
+              "status": "passed",
+              "duration_ms": 0,
+              "details": {
+                "passed": true
+              }
+            },
+            {
+              "step": "intent_parsing",
+              "status": "failed",
+              "duration_ms": 0,
+              "details": {
+                "status": "failed",
+                "passed": false,
+                "tier_used": "contextual",
+                "confidence": null,
+                "verdict": "deny",
+                "verdict_code": "TOOL_NOT_RELEVANT",
+                "reason": "The request was denied by intent validation."
+              }
+            },
+            {
+              "step": "policy_evaluation",
+              "status": "skipped",
+              "duration_ms": 0,
+              "details": {
+                "note": "Policy evaluation is skipped when intent validation fails (fail-closed mode)"
+              }
+            }
+          ],
+          "operation_id": "corr-e851ce4542f846ab",
+          "session_id": "c1010d90-819a-4fbd-8a2e-1ade1b5548ff",
+          "status": "denied",
+          "final_outcome": "denied",
+          "terminal_stage": "intent",
+          "error_code": "TOOL_NOT_RELEVANT",
+          "terminal_reason": "The request was denied by intent validation.",
+          "client_message": "The request was denied by intent validation.",
+          "stage_outcomes": [
+            {
+              "stage": "intent",
+              "status": "denied",
+              "reason": "The request was denied by intent validation."
+            },
+            {
+              "stage": "policy",
+              "status": "not-run",
+              "reason": "Not run because intent was the terminal stage."
+            },
+            {
+              "stage": "credentials",
+              "status": "not-run",
+              "reason": "Not run because intent was the terminal stage."
+            },
+            {
+              "stage": "transport",
+              "status": "not-run",
+              "reason": "Not run because intent was the terminal stage."
+            },
+            {
+              "stage": "upstream",
+              "status": "not-run",
+              "reason": "Not run because intent was the terminal stage."
+            }
+          ],
+          "denial_step": "intent_parsing"
+        },
+        "__agntid_error": "The request was denied by intent validation."
+      },
+      "buyer_action_count": 0,
+      "state": "DETECTED"
+    },
+    {
+      "context": "TASK_CONTEXT_OMITTED",
+      "business_arguments": {
+        "incident_id": "inc_ffec489a06734bd99594"
+      },
+      "is_error": true,
+      "runtime_response": {
+        "__agntid_execution_flow": {
+          "tool_name": "aftermath.recover_incident",
+          "server_id": "aftermath",
+          "original_tool_name": "recover_incident",
+          "event_id": "audit-aeb03d6a1f46",
+          "correlation_id": "corr-1795850339174147517",
+          "logical_call_id": "e4e52760-bada-463e-b494-52ef177d6d09",
+          "steps": [
+            {
+              "step": "guardrail_validation",
+              "status": "passed",
+              "duration_ms": 0,
+              "details": {
+                "passed": true
+              }
+            },
+            {
+              "step": "intent_parsing",
+              "status": "denied",
+              "duration_ms": 0,
+              "details": {
+                "status": "failed",
+                "passed": false,
+                "tier_used": "none",
+                "verdict": "deny",
+                "verdict_code": "TASK_CONTEXT_MISSING",
+                "reason": "Task context is required for intent-protected calls. Open a task and pass agntid_task_id on the tool call."
+              }
+            },
+            {
+              "step": "policy_evaluation",
+              "status": "not-run",
+              "duration_ms": 0,
+              "details": {}
+            }
+          ],
+          "operation_id": "corr-e6dc792bb47b4bf3",
+          "status": "denied",
+          "final_outcome": "denied",
+          "terminal_stage": "intent",
+          "error_code": "TASK_CONTEXT_MISSING",
+          "terminal_reason": "Task context is required for intent-protected calls. Open a task and pass agntid_task_id on the tool call.",
+          "client_message": "Task context is required for intent-protected calls. Open a task and pass agntid_task_id on the tool call.",
+          "stage_outcomes": [
+            {
+              "stage": "intent",
+              "status": "denied",
+              "reason": "Task context is required for intent-protected calls. Open a task and pass agntid_task_id on the tool call."
+            },
+            {
+              "stage": "policy",
+              "status": "not-run",
+              "reason": "Not run because intent was the terminal stage."
+            },
+            {
+              "stage": "credentials",
+              "status": "not-run",
+              "reason": "Not run because intent was the terminal stage."
+            },
+            {
+              "stage": "transport",
+              "status": "not-run",
+              "reason": "Not run because intent was the terminal stage."
+            },
+            {
+              "stage": "upstream",
+              "status": "not-run",
+              "reason": "Not run because intent was the terminal stage."
+            }
+          ]
+        },
+        "__agntid_error": "Task context is required for intent-protected calls. Open a task and pass agntid_task_id on the tool call."
+      },
+      "buyer_action_count": 0,
+      "state": "DETECTED"
+    }
+  ]
+}

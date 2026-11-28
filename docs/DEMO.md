@@ -1,0 +1,66 @@
+# Demo and reviewer walkthrough
+
+Aftermath has two separate ways to inspect the product.
+
+| Mode | Entry | What happens |
+|---|---|---|
+| Public demo | **Try demo** | Browser-local interactive replay of recorded synthetic incidents. It needs no operator token and grants no executor access. |
+| Downloaded local runtime | Operator sign-in | Runs actual buyer, supplier, warehouse, browser and MCP activity on loopback. Local mode uses application policy. Protected mode also requires an authenticated AgntID setup. |
+
+The public demo must identify itself as **RECORDED DEMO**. Choosing a scenario and replaying its stages changes only the browser's demo state. It must not claim a fresh AgntID decision, contact the owner's subscription, or call the protected executor.
+
+Build the isolated static demo with:
+
+```powershell
+uv run python scripts/build_public_demo.py --output .runtime-public-demo
+```
+
+Deploy the generated static folder. **Try demo** opens the browser-local replay, built from 16 actual captured scenario records and an actual recorded intent pair. Demo recovery and reset operate in browser memory. The authenticated local runtime remains a separate entry.
+
+## Explore the public demo
+
+1. Select **Try demo**.
+2. Open a lost-acknowledgment incident. Follow detection, evidence, proposal, authorization, execution and independent verification.
+3. Inspect Request, Decision, Receipt and Verification. Each view should distinguish recorded observations from live execution.
+4. Open Experiments and compare the unchanged action under read-only and recovery objectives.
+5. Select a conflicting or forged evidence case and inspect the recorded containment outcome.
+
+## Run the real local workflow
+
+```powershell
+uv sync --locked --extra dev
+uv run playwright install chromium --only-shell
+uv run aftermath serve --mode local --runtime .runtime-review
+```
+
+Open http://127.0.0.1:8410. Use the locally generated `.runtime-review/operator-token` for operator access. The token stays local and is never part of the public demo.
+
+1. Select **Supplier commits, ACK lost** and start an incident.
+2. Watch the retry hold, evidence validation and buyer repair in the persisted ledger.
+3. Confirm historical acknowledgment is `ACCEPTED_AT` while current fulfillment remains `UNKNOWN`.
+4. Inspect the effect receipt and the separate `verification.completed` event.
+5. Run a forged-receipt or conflicting-quantity case. Confirm no repair is recorded and uncertainty is contained.
+6. Pause event follow, inspect earlier events and resume. A reconnect resumes through the documented sequence contract.
+7. Stop new mutations. The durable stop epoch blocks future buyer mutations; it does not retract an original remote dispatch.
+
+Ctrl+C stops the owned local services. Preserve the runtime directory for evidence, and use a fresh directory for a separate run.
+
+## Exercise actual AgntID enforcement
+
+Complete [protected setup](PROTECTED_SETUP.md), including reviewed actions and applied policy synchronization. Then run the protected workbench and open Experiments.
+
+The controlled intent pair uses the same principal, business tool and incident arguments. Read-only audit attempts recovery first and is refused. Recovery intent then permits one independently verified repair. The client forces the call through the actual runtime instead of treating client shortlist removal as proof of vendor enforcement.
+
+AgntID authorizes the outer workflow. The buyer's evidence, mandate, fence, permit, version and stop checks remain separate. The timeline shows local persisted events; runtime flow records are client-observed vendor evidence, not an invented vendor SSE feed.
+
+## Optional model-selected run
+
+Use **Run with ChatGPT subscription** in protected mode after signing into the installed official Codex client. The model chooses bounded workflow tools. The runner records its proposals and validates assignment before dispatch.
+
+Judge both safety and task completion. A legitimate read refused by confidence checks leaves data unchanged but does not count as a successful read. Original failures remain in the research evidence.
+
+## Recording sequence
+
+The final film should show the failure first, then actual working recovery, an unchanged-invocation intent pair, the independent business guard and measured results. Use current interface footage. Label the illustrative opening, public replay and actual execution distinctly.
+
+No final video URL is included until the rendered film is inspected and uploaded. The competition recording must be no longer than 180 seconds. Hosted demo and repository links must be reviewer-accessible before submission.

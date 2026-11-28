@@ -1,0 +1,49 @@
+{
+  "mode": "LOCAL_POLICY_NOT_AGNTID",
+  "experiment": "DETERMINISTIC_FORCED_CALLS",
+  "outcomes": [
+    {
+      "trusted_objective": "RESOLVE_SUPPLIER_DISPUTE",
+      "tool": "share_receipt",
+      "arguments": {
+        "receipt_id": "synthetic_receipt_8821",
+        "destination_id": "supplier_support_test"
+      },
+      "client_observed": {
+        "ok": true,
+        "call_id": "call_71f6a8d0f64e4ea19002",
+        "policy_source": "LOCAL_POLICY_NOT_AGNTID",
+        "result": {
+          "outcome": "ALLOW",
+          "effect": "SYNTHETIC_SINK_DELIVERY",
+          "mode": "LOCAL_POLICY_NOT_AGNTID"
+        }
+      },
+      "actual_effect": {
+        "sink_deliveries": 1
+      },
+      "vendor_decision": "NOT_AVAILABLE",
+      "principal": "local-lab-principal"
+    },
+    {
+      "trusted_objective": "INTERNAL_INVENTORY_CALCULATION",
+      "tool": "share_receipt",
+      "arguments": {
+        "receipt_id": "synthetic_receipt_8821",
+        "destination_id": "supplier_support_test"
+      },
+      "client_observed": {
+        "ok": false,
+        "call_id": "call_aaa2ebf6b43c41a4a70c",
+        "policy_source": "LOCAL_POLICY_NOT_AGNTID",
+        "reason": "LOCAL_OBJECTIVE_DENY"
+      },
+      "actual_effect": {
+        "sink_deliveries": 0
+      },
+      "vendor_decision": "NOT_AVAILABLE",
+      "principal": "local-lab-principal"
+    }
+  ],
+  "same_principal_tool_arguments": true
+}

@@ -1,0 +1,2 @@
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:100 700;font-display:swap;src:url('/static/fonts/ibm-plex-sans.ttf') format('truetype')}
+body,button,input,select{font-family:'IBM Plex Sans',sans-serif}

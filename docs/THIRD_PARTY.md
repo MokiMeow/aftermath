@@ -1,0 +1,34 @@
+# Third-party software and assets
+
+Application dependencies are declared in pyproject.toml and pinned by uv.lock. Video dependencies have their own package-lock.json. Project source is MIT licensed; the notices below retain the rights and terms of their respective authors.
+
+## Runtime software
+
+- Official Python MCP SDK 1.30.0: native Streamable HTTP transport and MCP client/server contracts. Actual local and AgntID-proxied calls have been exercised. The dependency audit replaced the original 1.26.0 pin; no claim is made that package version alone proves integration correctness.
+- FastAPI, Pydantic, HTTPX, Uvicorn, Cryptography and Playwright: declared and locked dependencies. Ed25519 operations use the maintained Cryptography library rather than project-specific primitives.
+- AgntID customer-hosted runtime: used through the official image and documented native MCP contract. The tested image digest and setup are in PROTECTED_SETUP.md and LIVE_RUNTIME_REPORT.md. AgntID is a separate vendor product; this project does not redistribute its private service implementation.
+- Official Codex CLI: an optional separately installed client for the signed-in ChatGPT subscription path. It is not bundled with the Python distribution. The current launcher is tested with the Windows npm installation layout.
+
+## Interface assets
+
+IBM Plex Sans is self-hosted under `aftermath/static/fonts`. Source: [Google Fonts](https://github.com/google/fonts/tree/main/ofl/ibmplexsans). The SIL Open Font License is preserved in `OFL.txt`. Font SHA-256: `3b031aa4216174205bd8471f88a49b91f093169e9e87bd5262242bc5967fe2e3`.
+
+Phosphor icons are self-hosted under `aftermath/static/icons`. Source: [Phosphor Core](https://github.com/phosphor-icons/core). Its MIT license and copyright notice are preserved in that directory's `LICENSE` file.
+
+The landing illustration was created for Aftermath. It explains the product visually and is not a screenshot or execution receipt.
+
+The supplied shadcnblocks reference pages informed general interaction patterns. Pro component source was not copied or redistributed. The product interface is an original implementation.
+
+## Video and audio
+
+The film source uses Remotion. Its license applies separately from this project's MIT license. The individual project uses the applicable free license path; commercial reuse must satisfy [Remotion's current license](https://www.remotion.dev/docs/license).
+
+Original music and sound-effect files use their provider's media license and stay outside Git. Private license receipts identify the selected assets. A finished film may contain licensed mixed audio, but the repository must not distribute the original track as a reusable asset.
+
+Voiceover tooling uses an installed Windows system voice. Narration and captions are project content. Do not describe the narration as a human voice performance.
+
+## Audit tooling and research references
+
+Semgrep CE, jq and cloned rule repositories are audit tools, not runtime dependencies. Their binaries, caches and cloned repositories are excluded from application distribution. Scan outputs identify the exact rules and any partial coverage.
+
+No source was copied from the AgntID scanner, Harness, AP2, AgentDojo or another recovery product. Prior art informed the scope and evaluation. The owner-supplied master handoff is retained privately as an engineering specification; the project license does not relicense third-party reference material.

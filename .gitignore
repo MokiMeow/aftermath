@@ -1,0 +1,13 @@
+.runtime*/
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+dist/
+*.pyc
+*.key
+*.pem
+.env*
+node_modules/
+video/out/
+video/audio/

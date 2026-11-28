@@ -1,0 +1,7 @@
+{
+  "endpoint": "http://127.0.0.1:8082/mcp",
+  "agent_id": "aftermath-recovery",
+  "user_id": "synthetic-operator",
+  "require_intent": false,
+  "tool_map": {}
+}

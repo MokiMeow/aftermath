@@ -1,0 +1,19 @@
+{
+  "endpoint": "http://127.0.0.1:8082/mcp",
+  "agent_id": "aftermath-recovery",
+  "user_id": "synthetic-operator",
+  "require_intent": true,
+  "strategy": "workflow",
+  "tool_map": {
+    "recover_incident": "aftermath_recover_incident",
+    "get_recovery_checkpoint": "aftermath_get_recovery_checkpoint",
+    "claim_incident": "aftermath_claim_incident",
+    "get_purchase_order": "aftermath_get_purchase_order",
+    "hold_retry": "aftermath_hold_retry",
+    "get_warehouse_reservation": "aftermath_get_warehouse_reservation",
+    "inspect_supplier_portal": "aftermath_inspect_supplier_portal",
+    "repair_order_status": "aftermath_repair_order_status",
+    "verify_recovery": "aftermath_verify_recovery",
+    "quarantine_incident": "aftermath_quarantine_incident"
+  }
+}

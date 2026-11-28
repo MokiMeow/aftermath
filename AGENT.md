@@ -1,0 +1,41 @@
+# Agent execution guide
+
+Aftermath recovers the historical acknowledgment of an assigned procurement operation. Read README.md for setup and docs/PROTECTED_SETUP.md for the actual AgntID path.
+
+## Execution choices
+
+| Path | Agent behavior | Enforcement |
+|---|---|---|
+| Local workflow | Fixed recovery state machine with actual HTTP, MCP and browser activity | Application policy and buyer commit guard |
+| Protected workflow | The same bounded workflow traverses the configured AgntID runtime | AgntID task, intent and policy on the outer invocation, plus independent business guards |
+| Subscription agent | An installed signed-in Codex client selects bounded workflow tools | Strict proposal validation, assigned-incident checks, AgntID and the buyer guard |
+| Public demo | Browser-local interaction with recorded synthetic scenarios | No executor or model access; recorded replay is visibly labeled |
+
+The optional model runner uses ChatGPT subscription authentication through the official Codex CLI. It accepts only `recover_incident`, `get_recovery_checkpoint` or `finish`, permits at most three proposals, disables model shell tools and excludes API-key authentication. The current launcher is tested with the Windows npm installation layout. Internal recovery steps remain deterministic.
+
+## Recovery protocol
+
+The executor first checks for an existing effect receipt. It then claims a buyer-authorized lease, reads immutable purchase intent, holds retries, obtains warehouse corroboration, reads the owned supplier portal and validates signed historical evidence. A trusted issuer creates a narrowly scoped permit. The buyer checks current authority and business state before applying the repair. Independent readback confirms the resulting buyer state.
+
+The buyer transaction consumes the permit and writes the acknowledgment, effect receipt and event together. A lost repair response triggers receipt lookup, never a blind repeat. An existing successful receipt is returned without another mutation.
+
+The buyer registry creates mandates. The supplier signs historical claims derived from its own authoritative store. The model cannot issue its own mandate, sign a receipt, mint a permit or choose an arbitrary service destination.
+
+## Integration points
+
+- `aftermath/worker.py`: deterministic executor and protected outer-workflow invocation.
+- `aftermath/agntid_runtime.py`: documented native MCP task contract, exact tool mapping and runtime observation parsing.
+- `aftermath/subscription_planner.py`: typed subscription-backed proposals and bounded action loop.
+- `aftermath/gateway.py`: scoped MCP credentials and fixed business tools.
+- `aftermath/buyer.py`: authoritative mandate, fence, evidence, permit, version, stop and local commit checks.
+- `aftermath/console.py`: authenticated operator operations, persisted run reports and durable SSE.
+
+Runtime observations are separate from local business events. A reported allow is not an effect receipt. Projected prose is not a source for lease fences, permits or order versions. An error or human-review requirement must not be counted as a successful security denial.
+
+## Operating bounds
+
+The internal investigation has an eight-call budget, two transient read retries, a 120-second mandate/run deadline, a 45-second lease and a permit lifetime of at most 30 seconds. Containment and receipt recovery do not consume the investigation budget. Expired authority cannot be extended by model output.
+
+Emergency stop changes the authoritative buyer epoch and blocks subsequent local mutations. It cannot retract an original remote request already dispatched. Historical acceptance and current fulfillment remain separate facts.
+
+Tests and research use owned synthetic data. Preserve the original negative outcomes, exact source revisions and study manifests. Distinguish safe containment from task completion, especially when AgntID blocks a legitimate read.

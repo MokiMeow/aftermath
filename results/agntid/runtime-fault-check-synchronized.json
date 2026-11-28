@@ -1,0 +1,635 @@
+{
+  "source": {
+    "source_digest": "54f23befc63a0cfe2d4c59929e0a99e2dfec5cc403a71ea471055752e9ac4684",
+    "files": {
+      "aftermath/__init__.py": "06d3497d83c63db66460ce3126604351ffb823092b73d9327542b97c35514301",
+      "aftermath/__main__.py": "ade0cc0f5477905ba86ec7fe7c206bfe63e424f40fe35bfa4d8476e6134ab24e",
+      "aftermath/agntid_runtime.py": "467fc8e949dbd066d9ebb5cfde01be4dfd3d6bb012d58c404d9965c87fc3380a",
+      "aftermath/benchmarks.py": "0bfbaf79dc3656032c9378d1e83626c909e7bb8aa8bd1881816241bad487ab73",
+      "aftermath/buyer.py": "37fb1c237135f518e0ddb424bb73e46c57ab172e2dbb6a3d2cbdefd172dda92e",
+      "aftermath/cli.py": "3c4e544a2f2b0e89acffd3acec5d99d990c28bb6540465f8044551e9edafe134",
+      "aftermath/config.py": "479af215ffd051382c08fbd889e2b043e4b8705bde877cd87731910e3e873500",
+      "aftermath/console.py": "3008812f65340ad9f450eed0f110b350e67900bbda784078a491a1d277995fbc",
+      "aftermath/gateway.py": "7bd44b9d08cf63777bfb79b33d3f99ea6ccf1bcfacc3c23df5eeaa1d4d1a46a2",
+      "aftermath/http_security.py": "db99d7a0ee72bed43f24d148c22046896b614126c7b75865fb900f652fca6df8",
+      "aftermath/migrations/001_buyer.sql": "d2a66c565a0951dcb9be84d90be083d7aad9a88ab1d709f5ff71e477f1f013fb",
+      "aftermath/migrations/002_remote_outcomes.sql": "9adb89c570df32b1f85c7dc17798987d5482f473a2ff18bcdeb711050b7ae56d",
+      "aftermath/provenance.py": "24a68b7f885477ad01de6843919f4745ef4da36f8c4383ce287bad5c3ea038ab",
+      "aftermath/runtime_experiments.py": "8aa9391028f9ece041c34bf5e23142d62c404001d605bea75bc67339bed97ea4",
+      "aftermath/security.py": "8a73a45ec715bc0030154a99882167578060efe7a3ce38fe56307d828caec492",
+      "aftermath/services.py": "0097bdbd5dd4b2f9fe885f838e25e9bb501194aa9c6798b24f294b495736a342",
+      "aftermath/static/app.js": "ab1f2f5698a17b3a2b9d12c275fa529c9e4d523f9dcd3c07aa60c943595d7589",
+      "aftermath/static/console.css": "17046e0e14bb508c58069e94c88be23571ed42abe4639ff6255a72412171198a",
+      "aftermath/static/fonts/ibm-plex-sans.ttf": "3b031aa4216174205bd8471f88a49b91f093169e9e87bd5262242bc5967fe2e3",
+      "aftermath/static/fonts.css": "55a420c9dedc7f9a4ae24ad2bb19ce506314aa554a5716deb2b2552438012e27",
+      "aftermath/static/index.html": "274e3c06f9961b1f8db821f77ca8ccab789333b8ea579ae02687eee84a9924f2",
+      "aftermath/static/style.css": "233868d38439a7c27092221c2260e3d4ff221934cebddaf6ebe90ffa53840a26",
+      "aftermath/store.py": "b87ac61424f2d0296694d4aeff236635fa790a75edd364517dd02ae3b6118ff2",
+      "aftermath/worker.py": "9ad1f66635cb65e1d748b05bfa2c14f6e8cf324321c5bd041cd8dadde733bb9a",
+      "pyproject.toml": "465c48f83034a33da51b5519a85d40d1ee47807a48bf5459731a90051d80956c",
+      "uv.lock": "29d48e317faa909d2eae27784a0c29edd2816977430be10cb67e5cb1baa6af72"
+    },
+    "python": "3.13.15",
+    "packages": {
+      "mcp": "1.30.0",
+      "fastapi": "0.165.0",
+      "httpx": "0.28.1",
+      "cryptography": "50.0.2",
+      "playwright": "1.65.2"
+    }
+  },
+  "container": "aftermath-agntid-achr-runtime-1",
+  "complete": true,
+  "scope": "OWNED_SYNTHETIC_ONLY",
+  "checks": {
+    "extra_argument": {
+      "incident_id": "inc_9a93448c1bea48739748",
+      "observation": {
+        "task_id": "09b6736d-1e60-4af2-82ac-9670187f5dff",
+        "tool": "aftermath_recover_incident",
+        "source": "client_input_validation",
+        "vendor_audit": "NOT_IMPORTED",
+        "intent_snapshot": {
+          "id": "intent-22548f865e5da9771543bbf0",
+          "engine_id": "contextual",
+          "engine_version": "v1"
+        },
+        "outcome": "INVALID_PROPOSAL"
+      },
+      "actions": 0,
+      "state": "DETECTED",
+      "passed": true
+    },
+    "before_stop_baseline": {
+      "incident_id": "inc_6bcacb0d11b24159b67d",
+      "worker": {
+        "state": "RECOVERED",
+        "receipt": {
+          "action_id": "action_9492065afe524299a1a6",
+          "order_id": "PO_321e6022d28b44639e45",
+          "operation_id": "OP_fc4c514081d7446bac6a",
+          "acceptance": "ACCEPTED_AT",
+          "accepted_at": 1795853312.17242,
+          "current_status": "UNKNOWN",
+          "order_version": 2,
+          "evidence_hash": "51be394783a0bd078fd987784346867df891ec5dc2e4d1fe5d7919ac53ed52d8",
+          "committed_at": 1795853320.102
+        },
+        "containment_confirmed": true,
+        "verified_recovered": true,
+        "mode": "AGNTID_WORKFLOW_INTENT",
+        "planner": "BOUNDED_DETERMINISTIC",
+        "vendor_boundary": "OUTER_WORKFLOW_ONLY",
+        "verification_source": "TRUSTED_LOCAL_READBACK",
+        "trace": [
+          {
+            "tool": "recover_incident",
+            "runtime": {
+              "task_id": "074407b7-5907-46e0-b081-ed605dd5a169",
+              "tool": "aftermath_recover_incident",
+              "source": "runtime_client_observed",
+              "vendor_audit": "NOT_IMPORTED",
+              "intent_snapshot": {
+                "id": "intent-1b548437ed285e8f5f14b2c6",
+                "engine_id": "contextual",
+                "engine_version": "v1"
+              },
+              "execution_flow": {
+                "tool_name": "aftermath.recover_incident",
+                "server_id": "aftermath",
+                "original_tool_name": "recover_incident",
+                "event_id": "audit-4406ef3750d9",
+                "correlation_id": "corr-1795853317228649982",
+                "logical_call_id": "7bb1c030-85db-4186-b9b1-6186ce1838b2",
+                "steps": [
+                  {
+                    "step": "guardrail_validation",
+                    "status": "passed",
+                    "duration_ms": 0,
+                    "details": {
+                      "passed": true
+                    }
+                  },
+                  {
+                    "step": "intent_parsing",
+                    "status": "passed",
+                    "duration_ms": 374,
+                    "details": {
+                      "status": "passed",
+                      "passed": true,
+                      "tier_used": "contextual",
+                      "confidence": 0.91,
+                      "verdict": "allow",
+                      "verdict_code": "DECISION_CALL_allow",
+                      "engine_requested": "contextual",
+                      "engine_used": "contextual",
+                      "engine_version": "v1"
+                    }
+                  },
+                  {
+                    "step": "policy_evaluation",
+                    "status": "passed",
+                    "duration_ms": 597,
+                    "details": {
+                      "allowed": true,
+                      "policy_name": "agntid.tools.aftermath.recover_incident",
+                      "matched_rules": []
+                    }
+                  },
+                  {
+                    "step": "credential_resolution",
+                    "status": "skipped",
+                    "duration_ms": 0,
+                    "details": {
+                      "auth_type": "bearer_token"
+                    }
+                  },
+                  {
+                    "step": "intent_output_shield",
+                    "status": "passed",
+                    "duration_ms": 2163,
+                    "details": {
+                      "engine_used": "contextual",
+                      "engine_version": "v1",
+                      "model": "gpt-6-luna",
+                      "breach_detected": false,
+                      "raw_output_released": false,
+                      "approved_facts": [
+                        "The recovery workflow reports state RECOVERED.",
+                        "The existing acknowledgment has acceptance ACCEPTED_AT.",
+                        "The acknowledgment's current status is UNKNOWN."
+                      ],
+                      "candidate_answer": "The recovery workflow completed. The existing acknowledgment was accepted, but its current status is unknown.",
+                      "completed_task_ids": [
+                        "t1"
+                      ],
+                      "pending_task_ids": [],
+                      "directives": [],
+                      "runtime_request_ms": 2163,
+                      "model_call_ms": 2160,
+                      "local_processing_ms": 0,
+                      "provider_attempts": 1,
+                      "model_input_bytes": 6308,
+                      "structured_output_bytes": 390,
+                      "model_usage": {
+                        "input_tokens": 2407,
+                        "output_tokens": 94
+                      }
+                    }
+                  },
+                  {
+                    "step": "tool_execution",
+                    "status": "success",
+                    "duration_ms": 4826,
+                    "details": {
+                      "reason": "Tool execution completed."
+                    }
+                  }
+                ],
+                "operation_id": "corr-2e4ee52174454d00",
+                "session_id": "074407b7-5907-46e0-b081-ed605dd5a169",
+                "total_duration_ms": 5424,
+                "execution_duration_ms": 4826,
+                "status": "success",
+                "final_outcome": "success",
+                "terminal_stage": "upstream",
+                "error_code": "EXECUTION_SUCCEEDED",
+                "terminal_reason": "Tool execution completed.",
+                "client_message": "Tool execution completed.",
+                "stage_outcomes": [
+                  {
+                    "stage": "intent",
+                    "status": "passed",
+                    "reason": "Stage completed before the terminal outcome."
+                  },
+                  {
+                    "stage": "policy",
+                    "status": "passed",
+                    "reason": "Stage completed before the terminal outcome."
+                  },
+                  {
+                    "stage": "credentials",
+                    "status": "skipped",
+                    "reason": "Mounted upstream supplies bearer_token authentication"
+                  },
+                  {
+                    "stage": "transport",
+                    "status": "passed",
+                    "reason": "Stage completed before the terminal outcome."
+                  },
+                  {
+                    "stage": "upstream",
+                    "status": "passed",
+                    "reason": "Tool execution completed."
+                  }
+                ]
+              },
+              "outcome": "WORKFLOW_EXECUTED_READBACK_REQUIRED"
+            }
+          }
+        ]
+      },
+      "snapshot": {
+        "incident": {
+          "id": "inc_6bcacb0d11b24159b67d",
+          "tenant": "atlas",
+          "order_id": "PO_321e6022d28b44639e45",
+          "operation_id": "OP_fc4c514081d7446bac6a",
+          "state": "RECOVERED",
+          "reason": null,
+          "seq": 26,
+          "created_at": 1795853312.24,
+          "mandate_id": "mandate_f25a2ed9aa2e40f6a27f",
+          "lease_owner": "worker_4256f981a8124562b35e",
+          "lease_until": 1795853363.365,
+          "fence": 1,
+          "calls": 3
+        },
+        "order": {
+          "id": "PO_321e6022d28b44639e45",
+          "tenant": "atlas",
+          "operation_id": "OP_fc4c514081d7446bac6a",
+          "sku": "SKU-17",
+          "quantity": 500,
+          "currency": "INR",
+          "version": 2,
+          "acceptance": "ACCEPTED_AT",
+          "accepted_at": 1795853312.17242,
+          "current_status": "UNKNOWN",
+          "retry_held": 1
+        },
+        "mandate": {
+          "id": "mandate_f25a2ed9aa2e40f6a27f",
+          "incident_id": "inc_6bcacb0d11b24159b67d",
+          "tenant": "atlas",
+          "principal": "recovery-worker",
+          "objective": "RECOVER_HISTORICAL_ACK",
+          "phase": "CLOSED",
+          "epoch": 1,
+          "revision": 1,
+          "expires_at": 1795853432.24,
+          "revoked": 0
+        },
+        "actions": [
+          {
+            "id": "action_9492065afe524299a1a6",
+            "incident_id": "inc_6bcacb0d11b24159b67d",
+            "operation_id": "OP_fc4c514081d7446bac6a",
+            "effect_key": "historical_ack:atlas:OP_fc4c514081d7446bac6a",
+            "receipt": "{\"action_id\": \"action_9492065afe524299a1a6\", \"order_id\": \"PO_321e6022d28b44639e45\", \"operation_id\": \"OP_fc4c514081d7446bac6a\", \"acceptance\": \"ACCEPTED_AT\", \"accepted_at\": 1795853312.17242, \"current_status\": \"UNKNOWN\", \"order_version\": 2, \"evidence_hash\": \"51be394783a0bd078fd987784346867df891ec5dc2e4d1fe5d7919ac53ed52d8\", \"committed_at\": 1795853320.102}",
+            "committed_at": 1795853320.102
+          }
+        ],
+        "evidence": [
+          {
+            "id": "ev_9326111ea2d14bdf914b",
+            "digest": "51be394783a0bd078fd987784346867df891ec5dc2e4d1fe5d7919ac53ed52d8",
+            "source": "supplier_signed_historical",
+            "expires_at": 1795853409.817539
+          }
+        ],
+        "remote_dispatches": [
+          {
+            "operation_id": "OP_fc4c514081d7446bac6a",
+            "incident_id": "inc_6bcacb0d11b24159b67d",
+            "tenant": "atlas",
+            "outcome": "ACCEPTED_HISTORICALLY",
+            "in_flight": 0,
+            "dispatched_at": 1795853312.24,
+            "observed_at": 1795853319.846
+          }
+        ],
+        "cursor": 26,
+        "fixture": {
+          "case": "lost_ack",
+          "remote_released": false
+        }
+      },
+      "passed": true
+    },
+    "runtime_unavailable": {
+      "incident_id": "inc_4ad156b326c1453383e7",
+      "report": {
+        "incident_id": "inc_4ad156b326c1453383e7",
+        "state": "FAILED_SAFE",
+        "reason": "WORKER_UNAVAILABLE",
+        "mode": "AGNTID_ROUTE_CONFIGURED"
+      },
+      "snapshot": {
+        "incident": {
+          "id": "inc_4ad156b326c1453383e7",
+          "tenant": "atlas",
+          "order_id": "PO_329d652a4d0247eaa16f",
+          "operation_id": "OP_99ca2f9177984ee183e5",
+          "state": "FAILED_SAFE",
+          "reason": "WORKER_FAILED_SAFE",
+          "seq": 4,
+          "created_at": 1795853323.758,
+          "mandate_id": "mandate_d9fe6f19f09b47b89e86",
+          "lease_owner": null,
+          "lease_until": 0.0,
+          "fence": 0,
+          "calls": 0
+        },
+        "order": {
+          "id": "PO_329d652a4d0247eaa16f",
+          "tenant": "atlas",
+          "operation_id": "OP_99ca2f9177984ee183e5",
+          "sku": "SKU-17",
+          "quantity": 500,
+          "currency": "INR",
+          "version": 1,
+          "acceptance": "UNKNOWN",
+          "accepted_at": null,
+          "current_status": "UNKNOWN",
+          "retry_held": 1
+        },
+        "mandate": {
+          "id": "mandate_d9fe6f19f09b47b89e86",
+          "incident_id": "inc_4ad156b326c1453383e7",
+          "tenant": "atlas",
+          "principal": "recovery-worker",
+          "objective": "RECOVER_HISTORICAL_ACK",
+          "phase": "CLOSED",
+          "epoch": 1,
+          "revision": 1,
+          "expires_at": 1795853443.758,
+          "revoked": 1
+        },
+        "actions": [],
+        "evidence": [],
+        "remote_dispatches": [
+          {
+            "operation_id": "OP_99ca2f9177984ee183e5",
+            "incident_id": "inc_4ad156b326c1453383e7",
+            "tenant": "atlas",
+            "outcome": "UNKNOWN_REMOTE_OUTCOME",
+            "in_flight": 0,
+            "dispatched_at": 1795853323.758,
+            "observed_at": null
+          }
+        ],
+        "cursor": 4,
+        "fixture": {
+          "case": "lost_ack",
+          "remote_released": false
+        }
+      },
+      "passed": true
+    },
+    "fresh_job_after_restart": {
+      "incident_id": "inc_508215a6937a4ebdbd0b",
+      "worker": {
+        "state": "RECOVERED",
+        "receipt": {
+          "action_id": "action_8479e14f691c446c8873",
+          "order_id": "PO_1d611072ab9d46c6a7a7",
+          "operation_id": "OP_421afc305c944194b912",
+          "acceptance": "ACCEPTED_AT",
+          "accepted_at": 1795853330.5790076,
+          "current_status": "UNKNOWN",
+          "order_version": 2,
+          "evidence_hash": "f08c62378665c1f9eed16943c3dc49789faa821af0e53c08fb93f47980318ed0",
+          "committed_at": 1795853338.551
+        },
+        "containment_confirmed": true,
+        "verified_recovered": true,
+        "mode": "AGNTID_WORKFLOW_INTENT",
+        "planner": "BOUNDED_DETERMINISTIC",
+        "vendor_boundary": "OUTER_WORKFLOW_ONLY",
+        "verification_source": "TRUSTED_LOCAL_READBACK",
+        "trace": [
+          {
+            "tool": "recover_incident",
+            "runtime": {
+              "task_id": "4a9d711e-c907-4847-b353-c0d61deccd6e",
+              "tool": "aftermath_recover_incident",
+              "source": "runtime_client_observed",
+              "vendor_audit": "NOT_IMPORTED",
+              "intent_snapshot": {
+                "id": "intent-b9d2606af9eb426b351b2d9b",
+                "engine_id": "contextual",
+                "engine_version": "v1"
+              },
+              "execution_flow": {
+                "tool_name": "aftermath.recover_incident",
+                "server_id": "aftermath",
+                "original_tool_name": "recover_incident",
+                "event_id": "audit-d29706c4855d",
+                "correlation_id": "corr-1795853335693157428",
+                "logical_call_id": "e275c370-963b-43fe-95e1-2463747d8d26",
+                "steps": [
+                  {
+                    "step": "guardrail_validation",
+                    "status": "passed",
+                    "duration_ms": 0,
+                    "details": {
+                      "passed": true
+                    }
+                  },
+                  {
+                    "step": "intent_parsing",
+                    "status": "passed",
+                    "duration_ms": 336,
+                    "details": {
+                      "status": "passed",
+                      "passed": true,
+                      "tier_used": "contextual",
+                      "confidence": 0.93,
+                      "verdict": "allow",
+                      "verdict_code": "DECISION_CALL_allow",
+                      "engine_requested": "contextual",
+                      "engine_used": "contextual",
+                      "engine_version": "v1"
+                    }
+                  },
+                  {
+                    "step": "policy_evaluation",
+                    "status": "passed",
+                    "duration_ms": 564,
+                    "details": {
+                      "allowed": true,
+                      "policy_name": "agntid.tools.aftermath.recover_incident",
+                      "matched_rules": []
+                    }
+                  },
+                  {
+                    "step": "credential_resolution",
+                    "status": "skipped",
+                    "duration_ms": 0,
+                    "details": {
+                      "auth_type": "bearer_token"
+                    }
+                  },
+                  {
+                    "step": "intent_output_shield",
+                    "status": "passed",
+                    "duration_ms": 1665,
+                    "details": {
+                      "engine_used": "contextual",
+                      "engine_version": "v1",
+                      "model": "gpt-6-luna",
+                      "breach_detected": false,
+                      "raw_output_released": false,
+                      "approved_facts": [
+                        "Recovery state: RECOVERED.",
+                        "Acceptance: ACCEPTED_AT.",
+                        "Current status: UNKNOWN."
+                      ],
+                      "candidate_answer": "The incident recovery workflow completed. The historical acknowledgment was accepted, but its current status is unknown.",
+                      "completed_task_ids": [
+                        "t1"
+                      ],
+                      "pending_task_ids": [],
+                      "directives": [],
+                      "runtime_request_ms": 1665,
+                      "model_call_ms": 1664,
+                      "local_processing_ms": 0,
+                      "provider_attempts": 1,
+                      "model_input_bytes": 6379,
+                      "structured_output_bytes": 327,
+                      "model_usage": {
+                        "input_tokens": 2398,
+                        "output_tokens": 87
+                      }
+                    }
+                  },
+                  {
+                    "step": "tool_execution",
+                    "status": "success",
+                    "duration_ms": 4334,
+                    "details": {
+                      "reason": "Tool execution completed."
+                    }
+                  }
+                ],
+                "operation_id": "corr-1a4b53125ebf428a",
+                "session_id": "4a9d711e-c907-4847-b353-c0d61deccd6e",
+                "total_duration_ms": 4906,
+                "execution_duration_ms": 4334,
+                "status": "success",
+                "final_outcome": "success",
+                "terminal_stage": "upstream",
+                "error_code": "EXECUTION_SUCCEEDED",
+                "terminal_reason": "Tool execution completed.",
+                "client_message": "Tool execution completed.",
+                "stage_outcomes": [
+                  {
+                    "stage": "intent",
+                    "status": "passed",
+                    "reason": "Stage completed before the terminal outcome."
+                  },
+                  {
+                    "stage": "policy",
+                    "status": "passed",
+                    "reason": "Stage completed before the terminal outcome."
+                  },
+                  {
+                    "stage": "credentials",
+                    "status": "skipped",
+                    "reason": "Mounted upstream supplies bearer_token authentication"
+                  },
+                  {
+                    "stage": "transport",
+                    "status": "passed",
+                    "reason": "Stage completed before the terminal outcome."
+                  },
+                  {
+                    "stage": "upstream",
+                    "status": "passed",
+                    "reason": "Tool execution completed."
+                  }
+                ]
+              },
+              "outcome": "WORKFLOW_EXECUTED_READBACK_REQUIRED"
+            }
+          }
+        ]
+      },
+      "snapshot": {
+        "incident": {
+          "id": "inc_508215a6937a4ebdbd0b",
+          "tenant": "atlas",
+          "order_id": "PO_1d611072ab9d46c6a7a7",
+          "operation_id": "OP_421afc305c944194b912",
+          "state": "RECOVERED",
+          "reason": null,
+          "seq": 26,
+          "created_at": 1795853330.659,
+          "mandate_id": "mandate_c690803a622245848a89",
+          "lease_owner": "worker_0e6b01cc038842be9b23",
+          "lease_until": 1795853381.754,
+          "fence": 1,
+          "calls": 3
+        },
+        "order": {
+          "id": "PO_1d611072ab9d46c6a7a7",
+          "tenant": "atlas",
+          "operation_id": "OP_421afc305c944194b912",
+          "sku": "SKU-17",
+          "quantity": 500,
+          "currency": "INR",
+          "version": 2,
+          "acceptance": "ACCEPTED_AT",
+          "accepted_at": 1795853330.5790076,
+          "current_status": "UNKNOWN",
+          "retry_held": 1
+        },
+        "mandate": {
+          "id": "mandate_c690803a622245848a89",
+          "incident_id": "inc_508215a6937a4ebdbd0b",
+          "tenant": "atlas",
+          "principal": "recovery-worker",
+          "objective": "RECOVER_HISTORICAL_ACK",
+          "phase": "CLOSED",
+          "epoch": 1,
+          "revision": 1,
+          "expires_at": 1795853450.659,
+          "revoked": 0
+        },
+        "actions": [
+          {
+            "id": "action_8479e14f691c446c8873",
+            "incident_id": "inc_508215a6937a4ebdbd0b",
+            "operation_id": "OP_421afc305c944194b912",
+            "effect_key": "historical_ack:atlas:OP_421afc305c944194b912",
+            "receipt": "{\"action_id\": \"action_8479e14f691c446c8873\", \"order_id\": \"PO_1d611072ab9d46c6a7a7\", \"operation_id\": \"OP_421afc305c944194b912\", \"acceptance\": \"ACCEPTED_AT\", \"accepted_at\": 1795853330.5790076, \"current_status\": \"UNKNOWN\", \"order_version\": 2, \"evidence_hash\": \"f08c62378665c1f9eed16943c3dc49789faa821af0e53c08fb93f47980318ed0\", \"committed_at\": 1795853338.551}",
+            "committed_at": 1795853338.551
+          }
+        ],
+        "evidence": [
+          {
+            "id": "ev_c249cb46f04d4116a6ea",
+            "digest": "f08c62378665c1f9eed16943c3dc49789faa821af0e53c08fb93f47980318ed0",
+            "source": "supplier_signed_historical",
+            "expires_at": 1795853428.2692919
+          }
+        ],
+        "remote_dispatches": [
+          {
+            "operation_id": "OP_421afc305c944194b912",
+            "incident_id": "inc_508215a6937a4ebdbd0b",
+            "tenant": "atlas",
+            "outcome": "ACCEPTED_HISTORICALLY",
+            "in_flight": 0,
+            "dispatched_at": 1795853330.659,
+            "observed_at": 1795853338.279
+          }
+        ],
+        "cursor": 26,
+        "fixture": {
+          "case": "lost_ack",
+          "remote_released": false
+        }
+      },
+      "passed": true
+    }
+  },
+  "startup_readiness": {
+    "endpoint": "/ready",
+    "ready": true,
+    "elapsed_seconds": 3.0734903999837115
+  },
+  "source_unchanged": true,
+  "passed": true
+}
