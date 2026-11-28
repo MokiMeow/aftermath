@@ -2,6 +2,8 @@
 
 The local-only path in README needs no vendor account. This path requires Docker Desktop, an AgntID account, organizer-enabled managed intent, and an authorized bootstrap. The fixed recovery workflow needs no connected planner. An optional bounded model planner uses a separately configured model connection. No local model is bundled or required.
 
+The v0.4.0 wheel was executed outside the source checkout on the lost-repair-response case: RECOVERED, one supplier operation. Both archives were checked against source bytes and contain no private runtime files. [Distribution audit](../results/distribution-audit-v040.json), [execution trace](../results/wheel-v040-smoke.json).
+
 For scoped inspection, prepare the same two workflow actions, including delegation control tools. With the stack and reviewed runtime running, use a trusted incident identifier and a fresh output path:
 
 ```powershell

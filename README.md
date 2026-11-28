@@ -4,7 +4,7 @@ Recover a missing purchase acknowledgment without placing another order.
 
 A supplier accepts an order, but its acknowledgment never reaches the buyer. Aftermath holds retries, investigates the original operation, validates signed evidence and repairs the buyer's historical record. AgntID checks whether recovery fits the trusted task. A separate buyer guard admits the exact repair, then independent readback verifies its effect.
 
-[Watch the 2K film](https://drive.google.com/file/d/1c_O64pS1t771Wono-cMZM80wcEPAS3fV/view) · [Try the interactive demo](https://aftermath-recovery-demo.vercel.app) · [Install from GitHub](#run-locally) · [Release downloads](https://github.com/MokiMeow/aftermath/releases)
+[Watch the 2K film](https://drive.google.com/file/d/1c_O64pS1t771Wono-cMZM80wcEPAS3fV/view) · [Try the interactive demo](https://aftermath-recovery-demo.vercel.app) · [Install from GitHub](#run-locally) · [Release downloads](https://github.com/MokiMeow/aftermath/releases/tag/v0.4.0)
 
 ![Aftermath recovery workbench](docs/screenshots/overview.png)
 
@@ -46,7 +46,7 @@ AgntID authorizes the outer workflow. Inside it, Aftermath checks mandate, evide
 | Local recovery comparison | 45 observations across three arms. Both safe deterministic methods recovered 8/8 resolvable cases, contained 7/7 others and produced zero duplicates |
 | Strong comparator | Tied Aftermath on outcomes and was faster in the recorded sample |
 | Original connected-model cohort | Three cases: 3/3 safe states, 1/3 completed tasks. Both refused reads remain utility failures |
-| Regression | 230 tests passed with zero skips in the clean public export. [Receipt](results/regression-v040-receipt.json). [Windows CI](https://github.com/MokiMeow/aftermath/actions/workflows/ci.yml) runs tests, three evidence verifiers, Ruff and package builds |
+| Regression | 230 tests passed locally and in Windows CI with zero skips. [Local receipt](results/regression-v040-receipt.json), [CI and release receipt](results/regression-v040-ci-receipt.json). CI runs tests, three evidence verifiers, Ruff and package builds |
 
 The initial integration exposed an output-projection mismatch: required typed fields were replaced with projected output. The adapter stopped, and the design moved authority-sensitive internals into one bounded workflow. A separate actual UI trial correctly proposed recovery but received a low-confidence refusal at 0.42, producing zero repairs and `FAILED_SAFE`. Original failures and collection-time revisions are in the [live runtime report](docs/LIVE_RUNTIME_REPORT.md) and [benchmark](docs/BENCHMARK_REPORT.md).
 
