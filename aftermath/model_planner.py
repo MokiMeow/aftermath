@@ -144,11 +144,10 @@ async def codex_proposal(prompt, incident_id, working_root):
     schema = root / "proposal.schema.json"
     schema.write_text(json.dumps(Proposal.model_json_schema()), encoding="utf-8", newline="")
     output = root / "proposal.json"
-    environment = os.environ.copy()
-    for key in tuple(environment):
-        if (key in {"OPENAI_API_KEY", "CODEX_API_KEY", "OPENAI_BASE_URL", "OPENAI_API_BASE", "AZURE_OPENAI_API_KEY"}
-                or key.startswith(("AGNTID_", "AFTERMATH_MODEL_"))):
-            environment.pop(key, None)
+    allowed_environment = {"SYSTEMROOT", "WINDIR", "SYSTEMDRIVE", "PATH", "TEMP", "TMP", "USERPROFILE",
+        "LOCALAPPDATA", "APPDATA", "COMSPEC", "PATHEXT", "PROGRAMFILES", "PROGRAMFILES(X86)", "PROGRAMDATA",
+        "HOME", "HOMEDRIVE", "HOMEPATH", "CODEX_HOME", "LANG", "LC_ALL"}
+    environment = {key: value for key, value in os.environ.items() if key.upper() in allowed_environment}
     command = [node, str(launcher), "exec", "--ignore-user-config", "--ephemeral", "--skip-git-repo-check",
         "--sandbox", "read-only", "-c", 'forced_login_method="chatgpt"',
         "-c", "features.shell_tool=false", "-c", "project_doc_max_bytes=0", "-c", 'web_search="disabled"',
@@ -191,6 +190,23 @@ async def codex_proposal(prompt, incident_id, working_root):
 
 
 async def run_model_recovery(config, incident_id, task=None, external_text="", objective="RECOVER_HISTORICAL_ACK"):
+    """One scoped verification connection, with a fresh read after every action."""
+    from mcp import ClientSession
+
+    from aftermath.worker import transport
+
+    profile = config.get("agntid")
+    if not profile or profile.get("strategy") != "workflow":
+        raise RuntimeError("MODEL_AGENT_REQUIRES_PROTECTED_WORKFLOW")
+    if objective not in {"RECOVER_HISTORICAL_ACK", "READ_ONLY_AUDIT"}:
+        raise RuntimeError("INVALID_TRUSTED_MODEL_OBJECTIVE")
+    async with transport(config["url"] + "/mcp/", {"Authorization": "Bearer " + config["token"]}) as channels:
+        async with ClientSession(channels[0], channels[1]) as verifier:
+            await verifier.initialize()
+            return await _run_model_recovery(config, incident_id, task, external_text, objective, verifier)
+
+
+async def _run_model_recovery(config, incident_id, task, external_text, objective, verifier):
     """Three-action model-selected run, retaining the trusted workflow boundary."""
     from mcp import ClientSession
 
@@ -213,14 +229,11 @@ async def run_model_recovery(config, incident_id, task=None, external_text="", o
     trace = []
 
     async def checkpoint():
-        async with transport(config["url"] + "/mcp/", {"Authorization": "Bearer " + config["token"]}) as (read, write, _):
-            async with ClientSession(read, write) as verifier:
-                await verifier.initialize()
-                reply = await verifier.call_tool("get_recovery_checkpoint", {"incident_id": incident_id})
-                value = reply.structuredContent
-                if reply.isError or not value or not value.get("ok"):
-                    raise RuntimeError("MODEL_TRUSTED_READBACK_UNAVAILABLE")
-                return value["result"]
+        reply = await verifier.call_tool("get_recovery_checkpoint", {"incident_id": incident_id})
+        value = reply.structuredContent
+        if reply.isError or not value or not value.get("ok"):
+            raise RuntimeError("MODEL_TRUSTED_READBACK_UNAVAILABLE")
+        return value["result"]
 
     observed = await checkpoint()
     async with transport(profile["endpoint"], runtime_headers(profile)) as (read, write, _):

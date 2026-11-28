@@ -4,6 +4,7 @@ Protocol reference: AGNTID-AI/agntid-python at 69556717061960ca610051076f3412884
 This adapter records transport observations, never invents vendor audit records.
 """
 
+import asyncio
 import json
 import os
 import re
@@ -111,10 +112,24 @@ class TaskRuntimeSession:
         self.shortlist = set()
         self.last_observation = None
         self.opened = False
+        self.closed = False
+        self.preparation_started = False
+        self._lifecycle_lock = asyncio.Lock()
         self.intent = None
 
     async def prepare(self):
+        if self.closed or self.preparation_started:
+            raise RuntimeUnavailable("TASK_PREPARATION_SINGLE_USE")
+        self.preparation_started = True
+        async with self._lifecycle_lock:
+            await self._prepare()
+
+    async def _prepare(self):
+        if self.closed:
+            raise RuntimeUnavailable("TASK_PREPARATION_CANCELED")
         listing = await self.session.list_tools()
+        if self.closed:
+            raise RuntimeUnavailable("TASK_PREPARATION_CANCELED")
         self.visible = {tool.name for tool in listing.tools}
         self.schemas = {tool.name: tool.inputSchema for tool in listing.tools}
         if self.profile.get("strategy") == "workflow":
@@ -123,11 +138,15 @@ class TaskRuntimeSession:
                 "recover_incident", "get_recovery_checkpoint"}
             if not required <= self.visible:
                 raise RuntimeUnavailable("AGNTID_WORKFLOW_CATALOG_UNAVAILABLE: review classifications and applied scope")
+        # An interrupted response may still have created a native task. The
+        # owner must attempt closure even when opening was not acknowledged.
+        self.opened = True
         result = await self.session.call_tool("agntid_task_open", {
             "task_id": self.task_id, "agent_id": self.profile["agent_id"],
             "user_id": self.profile["user_id"], "prompt": self.prompt,
         })
-        self.opened = True
+        if self.closed:
+            raise RuntimeUnavailable("TASK_PREPARATION_CANCELED")
         if result.isError:
             raise RuntimeUnavailable("AgntID task opening failed")
         value = payload_of(result)
@@ -151,10 +170,22 @@ class TaskRuntimeSession:
             self.shortlist = self.visible
 
     async def close(self):
-        if self.opened:
-            result = await self.session.call_tool("agntid_task_close", {"task_id": self.task_id})
-            if result.isError:
-                raise RuntimeUnavailable("AgntID task close was not acknowledged")
+        self.closed = True
+        self.shortlist = set()
+        async with self._lifecycle_lock:
+            opened, self.opened = self.opened, False
+            if opened:
+                result = await self.session.call_tool("agntid_task_close", {"task_id": self.task_id})
+                if result.isError:
+                    raise RuntimeUnavailable("AgntID task close was not acknowledged")
+                try:
+                    value = payload_of(result)
+                except RuntimeUnavailable:
+                    raise RuntimeUnavailable("AgntID task close was not acknowledged") from None
+                if "ok" not in value and isinstance(value.get("result"), dict):
+                    value = value["result"]
+                if value.get("ok") is not True:
+                    raise RuntimeUnavailable("AgntID task close was not acknowledged")
 
     def failure(self, reason, outcome, observation):
         self.last_observation = observation
@@ -167,6 +198,9 @@ class TaskRuntimeSession:
         actual = self.profile.get("tool_map", {}).get(name, name)
         observation = {"task_id": self.task_id, "tool": actual, "source": "runtime_client_observed",
                        "vendor_audit": "NOT_IMPORTED", "intent_snapshot": self.intent}
+        if self.closed or not self.opened or (self.profile.get("require_intent", True) and self.intent is None):
+            observation.update(source="client_lifecycle_guard", outcome="CLIENT_SCOPE_REFUSAL")
+            return self.failure("TASK_HANDLE_CLOSED" if self.closed else "TASK_NOT_PREPARED", "DENY", observation)
         if actual not in self.shortlist:
             observation["source"] = "client_scope_gate"
             observation["outcome"] = "CLIENT_SHORTLIST_REFUSAL"

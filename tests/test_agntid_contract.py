@@ -1,5 +1,6 @@
 """Protocol contract tests with a labeled test double, never vendor results."""
 
+import asyncio
 import json
 from types import SimpleNamespace
 
@@ -52,6 +53,111 @@ async def test_prepared_task_binds_exact_call_and_closes():
     assert double.calls[-1][1]["agntid_task_id"] == client.task_id
     await client.close()
     assert double.calls[-1] == ("agntid_task_close", {"task_id": client.task_id})
+
+
+@pytest.mark.asyncio
+async def test_closed_handle_revokes_local_dispatch_before_transport():
+    double = ContractDouble()
+    client = TaskRuntimeSession(double, profile(), "Read assigned synthetic order")
+    await client.prepare()
+    await client.close()
+    count = len(double.calls)
+    reply = await client.call_tool("read", {"order_id": "synthetic"})
+    assert reply.isError and reply.structuredContent["reason"] == "TASK_HANDLE_CLOSED"
+    assert client.last_observation["source"] == "client_lifecycle_guard"
+    assert len(double.calls) == count
+    await client.close()
+    assert len(double.calls) == count
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("ack", [{"ok": False}, {"unexpected": "not an acknowledgement"}])
+async def test_close_requires_positive_ack_and_revokes_even_on_failure(ack):
+    class CloseDouble(ContractDouble):
+        async def call_tool(self, name, arguments):
+            if name == "agntid_task_close":
+                self.calls.append((name, arguments))
+                return result(ack)
+            return await super().call_tool(name, arguments)
+
+    double = CloseDouble()
+    client = TaskRuntimeSession(double, profile(), "Read assigned synthetic order")
+    await client.prepare()
+    with pytest.raises(RuntimeUnavailable, match="close"):
+        await client.close()
+    count = len(double.calls)
+    assert (await client.call_tool("read", {"order_id": "synthetic"})).isError
+    assert len(double.calls) == count
+
+
+@pytest.mark.asyncio
+async def test_task_preparation_is_single_use_after_failure():
+    double = ContractDouble(prepared=False)
+    client = TaskRuntimeSession(double, profile(), "Read only")
+    with pytest.raises(RuntimeUnavailable):
+        await client.prepare()
+    count = len(double.calls)
+    with pytest.raises(RuntimeUnavailable, match="SINGLE_USE"):
+        await client.prepare()
+    assert len(double.calls) == count
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("pause", ["catalog", "open"])
+async def test_close_racing_preparation_leaves_no_late_native_task(pause):
+    entered, resume = asyncio.Event(), asyncio.Event()
+
+    class PausedDouble(ContractDouble):
+        async def list_tools(self):
+            if pause == "catalog":
+                entered.set()
+                await resume.wait()
+            return await super().list_tools()
+
+        async def call_tool(self, name, arguments):
+            response = await super().call_tool(name, arguments)
+            if name == "agntid_task_open" and pause == "open":
+                entered.set()
+                await resume.wait()
+            return response
+
+    double = PausedDouble()
+    client = TaskRuntimeSession(double, profile(), "Read only")
+    preparing = asyncio.create_task(client.prepare())
+    await entered.wait()
+    closing = asyncio.create_task(client.close())
+    await asyncio.sleep(0)
+    resume.set()
+    outcomes = await asyncio.gather(preparing, closing, return_exceptions=True)
+    assert all(value is None or isinstance(value, RuntimeUnavailable) for value in outcomes)
+    await client.close()
+    names = [name for name, _ in double.calls]
+    assert names.count("agntid_task_open") == names.count("agntid_task_close")
+    assert not client.opened
+    assert (await client.call_tool("read", {"order_id": "synthetic"})).isError
+
+
+@pytest.mark.asyncio
+async def test_canceled_open_attempt_is_reconciled_by_close():
+    entered = asyncio.Event()
+
+    class PausedDouble(ContractDouble):
+        async def call_tool(self, name, arguments):
+            response = await super().call_tool(name, arguments)
+            if name == "agntid_task_open":
+                entered.set()
+                await asyncio.Event().wait()
+            return response
+
+    double = PausedDouble()
+    client = TaskRuntimeSession(double, profile(), "Read only")
+    preparing = asyncio.create_task(client.prepare())
+    await entered.wait()
+    preparing.cancel()
+    with pytest.raises(asyncio.CancelledError):
+        await preparing
+    await client.close()
+    assert [name for name, _ in double.calls] == ["agntid_task_open", "agntid_task_close"]
 
 
 @pytest.mark.asyncio

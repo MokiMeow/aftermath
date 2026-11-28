@@ -46,6 +46,10 @@ The executor has an eight-call investigation budget, two transient read retries,
 
 ## Task-aware execution
 
+Version 0.5.0 makes task handles single-use. Closure revokes local dispatch immediately, then coordinates with preparation under a per-handle lifecycle lock. A close during catalog discovery prevents a late open. A close during an opening request waits for preparation to release the lock and reconciles the attempted native task. A positive native close acknowledgement is required; an unconfirmed close never restores local authority. Closing the parent also revokes unused child handles. This prevents new dispatch, while already dispatched remote work still requires the separate buyer stop/epoch boundary.
+
+The connected model process inherits an explicit set of OS and authentication-location environment names. Unrelated database, cloud and service credentials are excluded. Each model job now keeps one trusted MCP verification connection, performs a fresh checkpoint after its action and again at completion, then closes the connection. State is never cached across those reads.
+
 Protected startup requires an explicit AgntID profile. Trusted code compiles the assigned task and exact incident into the runtime contract. It opens a fresh task, discovers mapped tools, checks task preparation and shortlist, invokes through the runtime and closes the task. A refusal or transport failure produces no direct repair fallback. The trusted orchestrator can still hold retries and contain uncertainty.
 
 The optional model selects a bounded action, not the internal investigation steps. Its typed objective is either recovery or read-only audit. Local admission refuses a write under read-only authority; a successful checkpoint plus trusted readback completes the audit. The controlled intent-pair experiment forces the unchanged invocation through AgntID, separately from that product filter.

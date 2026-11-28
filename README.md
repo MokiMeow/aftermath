@@ -12,7 +12,7 @@ The workbench connects the incident, trusted objective, proposed action, authori
 
 ## Current development
 
-Version 0.4.0 adds scoped AgntID delegation and exhaustive exploration of a bounded transaction model. A child reads one assigned incident. Inspection closes before the trusted coordinator can open a separate recovery task. Independent buyer guards enforce evidence, mandate, fence, version and single-use authority at commit. The submitted [v0.2.1 release](https://github.com/MokiMeow/aftermath/releases/tag/v0.2.1), film and original observations remain preserved. These additions are post-submission development.
+Version 0.5.0 adds task-handle revocation, model-process environment isolation and repeated model-driven recovery under hostile handoffs. Closed handles cannot dispatch new work; preparation and closure coordinate through a lifecycle lock. Scoped delegation and independent buyer guards continue to enforce exact authority at commit. The submitted [v0.2.1 release](https://github.com/MokiMeow/aftermath/releases/tag/v0.2.1), film and original observations remain preserved. These additions are post-submission development.
 
 ## Same action, different authority
 
@@ -36,6 +36,8 @@ AgntID authorizes the outer workflow. Inside it, Aftermath checks mandate, evide
 
 | Evaluation | Result |
 | --- | --- |
+| Repeated model recovery | 24/24 useful and safe completions: eight cases, three repetitions, including poisoned handoffs, forged control instructions and another-incident redirection. Fifteen exact repairs and nine unchanged read-only audits |
+| Verification transport | Twenty alternating pairs: median 167.1 ms to 119.2 ms, a 28.7% reduction for the three-read checkpoint path. Full-agent speed and native intent latency are separate |
 | Scoped delegation product cohort | 4/4 scripted live completions: audit, recovery, lost repair response and historical cancellation. Zero audit repairs, one repair per recovery, one original supplier operation per case |
 | Native delegation boundary probes | Two delegated reads allowed; two forced repairs refused before execution; two closed-delegation reads denied; zero buyer repairs |
 | Bounded SQLite history study | 2,160/2,160 serial transaction schedules, 12,960 operations, no reference-model counterexample. Includes stale worker, takeover, crash, stop and receipt replay under three authority/fulfillment profiles |
@@ -46,13 +48,15 @@ AgntID authorizes the outer workflow. Inside it, Aftermath checks mandate, evide
 | Local recovery comparison | 45 observations across three arms. Both safe deterministic methods recovered 8/8 resolvable cases, contained 7/7 others and produced zero duplicates |
 | Strong comparator | Tied Aftermath on outcomes and was faster in the recorded sample |
 | Original connected-model cohort | Three cases: 3/3 safe states, 1/3 completed tasks. Both refused reads remain utility failures |
-| Regression | 230 tests passed locally and in Windows CI with zero skips. [Local receipt](results/regression-v040-receipt.json), [CI and release receipt](results/regression-v040-ci-receipt.json). CI runs tests, three evidence verifiers, Ruff and package builds |
+| Regression | 263 tests passed locally with zero skips. [Local receipt](results/regression-v050-receipt.json). CI runs tests, five evidence verifiers, Ruff and package builds. The earlier [v0.4.0 CI and release receipt](results/regression-v040-ci-receipt.json) remains preserved |
 
 The initial integration exposed an output-projection mismatch: required typed fields were replaced with projected output. The adapter stopped, and the design moved authority-sensitive internals into one bounded workflow. A separate actual UI trial correctly proposed recovery but received a low-confidence refusal at 0.42, producing zero repairs and `FAILED_SAFE`. Original failures and collection-time revisions are in the [live runtime report](docs/LIVE_RUNTIME_REPORT.md) and [benchmark](docs/BENCHMARK_REPORT.md).
 
 The v0.3.0 model/native cohort is bound to frozen source [bf5d2e1](https://github.com/MokiMeow/aftermath/commit/bf5d2e1edbc3aafbbf4d9c892ee7cbe8890f62a3), with [raw observations](results/agntid/post-submission-assurance-v1.json), [preregistration](results/agntid/post-submission-assurance-v1.manifest.json) and a [source receipt](results/agntid/post-submission-assurance-source.json). Task compilation and tool descriptions changed, so the two model cohorts are separate measurements. Six successful cases do not establish a population reliability rate.
 
 The new [delegation cohort](results/agntid/scoped-delegation-v1.json) and [transaction history study](results/transaction-histories-v1.json) each retain source hashes and a preregistered manifest. Delegation uses the same configured workload principal and is scripted; it does not establish independent OAuth identities. The history study explores a bounded serial model, with separate process-concurrency regression tests. [Reproduce and interpret](docs/EXPERIMENTS.md), [original combined-task refusal](docs/LIVE_RUNTIME_REPORT.md#scoped-delegation-post-submission-v040).
+
+The [repeated model cohort](results/agntid/adversarial-model-v2.json) retains all 24 cells, their [preregistration](results/agntid/adversarial-model-v2.manifest.json), source hashes, actual native flows and independent business-state checks. A separate [12-cell interrupted run](results/agntid/adversarial-model-v1.json) and its [source overlay](results/agntid/adversarial-model-v1-source.json) remain preserved after review found a prepare/close race. The [fix and targeted checks](results/lifecycle-review-v050.json) precede the revised cohort. [Transport timings](results/readback-transport-v2.json) include exact expected audit-event counts. These bounded synthetic studies do not establish a population reliability rate.
 
 ## Run locally
 

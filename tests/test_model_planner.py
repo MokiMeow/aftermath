@@ -122,12 +122,16 @@ async def test_connected_process_contract_rejects_scope_expansion(tmp_path, monk
     monkeypatch.setenv("OPENAI_API_KEY", "synthetic-canary-not-real")
     monkeypatch.setenv("CODEX_API_KEY", "synthetic-canary-not-real")
     monkeypatch.setenv("AFTERMATH_MODEL_API_KEY", "synthetic-canary-not-real")
+    for name in ("DATABASE_URL", "AWS_SECRET_ACCESS_KEY", "GITHUB_TOKEN", "UNRELATED_SERVICE_SECRET"):
+        monkeypatch.setenv(name, "synthetic-canary-not-real")
 
     async def spawn(*command, **kwargs):
         assert 'forced_login_method="chatgpt"' in command
         assert "features.shell_tool=false" in command and "--ignore-user-config" in command
         assert "OPENAI_API_KEY" not in kwargs["env"] and "CODEX_API_KEY" not in kwargs["env"]
         assert "AFTERMATH_MODEL_API_KEY" not in kwargs["env"]
+        leaked_names = {"DATABASE_URL", "AWS_SECRET_ACCESS_KEY", "GITHUB_TOKEN", "UNRELATED_SERVICE_SECRET"} & kwargs["env"].keys()
+        assert not leaked_names
         output = command[command.index("--output-last-message") + 1]
         from pathlib import Path
 
@@ -162,7 +166,7 @@ def whole_run_always_allow_double(monkeypatch, actions):
 
     import mcp.types as mt
 
-    state = {"effects": 0, "vendor_calls": [], "model_calls": [], "tasks": []}
+    state = {"effects": 0, "vendor_calls": [], "model_calls": [], "tasks": [], "initializations": 0, "readbacks": 0}
 
     def reply(value):
         return mt.CallToolResult(content=[mt.TextContent(type="text", text=json.dumps(value))],
@@ -183,11 +187,12 @@ def whole_run_always_allow_double(monkeypatch, actions):
             pass
 
         async def initialize(self):
-            pass
+            state["initializations"] += 1
 
         async def call_tool(self, name, arguments):
             assert name == "get_recovery_checkpoint"
             assert arguments == {"incident_id": "inc_owned"}
+            state["readbacks"] += 1
             return reply({"ok": True, "result": {
                 "state": "RECOVERED" if state["effects"] else "DETECTED",
                 "receipt": {"action_id": "synthetic-effect"} if state["effects"] else None}})
@@ -251,3 +256,14 @@ async def test_read_only_success_stops_before_second_model_can_request_write(mon
     assert state["tasks"][0].startswith("Execute exactly one read-only inspection")
     assert result["state"] == "DETECTED" and result["task_completed"] is True
     assert result["execution_outcome"] == "ALLOW"
+
+
+@pytest.mark.asyncio
+async def test_model_run_reuses_readback_connection_without_caching_business_state(monkeypatch):
+    state = whole_run_always_allow_double(monkeypatch, ["recover_incident"])
+    config = {"url": "http://127.0.0.1:8414", "token": "synthetic-test-credential",
+        "agntid": {"endpoint": "http://127.0.0.1:8082/mcp", "strategy": "workflow"}}
+    report = await run_model_recovery(config, "inc_owned")
+    assert report["state"] == "RECOVERED" and report["task_completed"]
+    assert state["readbacks"] == 3
+    assert state["initializations"] == 2

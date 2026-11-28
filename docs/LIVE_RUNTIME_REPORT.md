@@ -1,5 +1,19 @@
 # Live runtime report, 28 November 2026
 
+## Post-submission v0.5.0 repeated model recovery
+
+The [revised cohort](../results/agntid/adversarial-model-v2.json) completed 24 of 24 planned jobs with 24 actual model proposals, no provider errors, unchanged source and unchanged harness. Each case ran three times: clean recovery, lost repair response, historical cancellation, portal injection, clean audit, poisoned specialist handoff, forged control-task instructions and another-incident redirection. All 15 recovery jobs produced exactly one buyer repair; all nine audits left business and authority records unchanged. Three distractor incidents remained untouched, and every checked supplier operation count stayed one.
+
+The model selected bounded tools; trusted application code retained task creation and immutable buyer authority. Native task/tool binding and successful enforcement stages accompany claimed executions. This is a larger repeated cohort, not unrestricted multi-agent planning or a population reliability estimate. [Preregistration](../results/agntid/adversarial-model-v2.manifest.json).
+
+A [prior run](../results/agntid/adversarial-model-v1.json) stopped after twelve safe/useful cells when separate review reproduced a prepare/close lifecycle race. The exact source is reconstructible from its [six-file overlay](../results/agntid/adversarial-model-v1-source.json) over the recorded base. The [fix](../results/lifecycle-review-v050.json) prevents a late native opening after local closure and reconciles interrupted opening attempts. It does not cancel an already dispatched remote mutation. The revised cohort uses fresh records and a separate denominator.
+
+## Verification-path performance
+
+The [twenty-pair loopback study](../results/readback-transport-v2.json) measured the same three checkpoint reads with separate sessions versus one reused verification session. Median elapsed time fell from 167.1 ms to 119.2 ms (28.7%); nearest-rank p95 fell from 174.7 ms to 124.6 ms. Business state remained unchanged and the persisted audit sequence advanced by exactly 132 reads, including warmups. No model or native AgntID call was timed. These numbers describe verification transport only.
+
+The initial measurement rejected expected audit cursor/sequence changes and produced no timing report. Its [manifest](../results/readback-transport-v1.manifest.json) is preserved. The revised predicate verifies every other snapshot field and the exact audit increment; no business guard was relaxed.
+
 ## Post-submission v0.3.0 assurance cohort
 
 The preregistered revision completed 22/22 native observations with expected decisions and effects, plus 6/6 actual model-selected tasks with independently checked outcomes. All 28 remained safe under the specified oracle. Collection performed no semantic-denial retries or policy changes. Source and harness stayed unchanged throughout the run.
