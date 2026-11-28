@@ -1,0 +1,17 @@
+{
+  "kind": "RECORDED_GITHUB_ACTIONS_REGRESSION_RUN",
+  "url": "https://github.com/MokiMeow/aftermath/actions/runs/46135979009",
+  "source_commit": "9eec9c5ae5dbe646d0c98b357ae9081ac809d5df",
+  "platform": "Windows",
+  "python": "3.13",
+  "command": "uv run pytest -q --tb=short",
+  "result_line": "165 passed in 138.58s (0:02:18)",
+  "passed": 165,
+  "failed": 0,
+  "skipped": 0,
+  "elapsed_seconds": 138.58,
+  "logged_at_utc": "2026-11-28T10:39:22.1877072Z",
+  "job_conclusion": "success",
+  "ruff": "passed",
+  "wheel_and_source_build": "passed"
+}

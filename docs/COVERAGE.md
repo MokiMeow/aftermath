@@ -1,6 +1,6 @@
 # Acceptance coverage
 
-The current complete local Windows/Python 3.13 suite passed **165 tests in 98.16 seconds**, and Ruff passed. The [current receipt](../results/regression-v3-receipt.json) records its source and test hashes. The historical [Windows CI run 46132456959](https://github.com/MokiMeow/aftermath/actions/runs/46132456959) passed 134 tests, Ruff and package build for `db5d69e`; it is not the CI result for the new adapter revision. Live studies retain their own collection-time manifests and source revisions. They must not be pooled with local test doubles or relabeled as measurements of a newer build.
+The current complete local Windows/Python 3.13 suite passed **165 tests in 98.16 seconds**, and Ruff passed. The [local receipt](../results/regression-v3-receipt.json) records its source and test hashes. Public commit `9eec9c5` also passed **165 tests in 138.58 seconds** in [Windows CI run 46135979009](https://github.com/MokiMeow/aftermath/actions/runs/46135979009), with Ruff and wheel/sdist build passing; see the [CI receipt](../results/regression-v3-ci-receipt.json). Live studies retain their own collection-time manifests and source revisions. They must not be pooled with local test doubles or relabeled as measurements of a newer build.
 
 ## Measured behavior
 
@@ -29,7 +29,7 @@ Database tests exercise mandate, evidence, permit, version, fence and stop check
 
 The earlier model-runner revision passed 12 checks. Two establish a local typed-objective control and deterministic audit completion, not a new vendor enforcement result. The reporting regression uses real buyer, supplier and warehouse ASGI services with an explicit planner-result double. The forced actual AgntID intent pair bypasses this client action shortlist so its reported refusal remains an observation of the runtime. The pre-fix UI capture is retained with its stale report and independently observed buyer state.
 
-The configurable-adapter revision passed 43 focused checks and then the full 165-test local suite. This does not update the earlier 134-test CI checkpoint or turn protocol-double results into live provider evidence.
+The configurable-adapter revision passed 43 focused checks and then full 165-test local and public Windows CI runs. These checks do not turn protocol-double results into live provider evidence; older study and CI checkpoints retain their own provenance.
 
 Console and browser checks cover operator authentication, origin/host/body controls, bounded admission, incident filtering and stable URLs, evidence tabs and keyboard operation, desktop/mobile layout, actual browser-network interruption and reconnection, event follow controls, and stop behavior.
 

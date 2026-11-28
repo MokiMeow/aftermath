@@ -1,0 +1,23 @@
+{
+  "version": "0.2.1",
+  "built_from": "clean public export",
+  "source_commit": "9eec9c5ae5dbe646d0c98b357ae9081ac809d5df",
+  "wheel_import_outside_checkout": true,
+  "smoke_case": "lost_repair_ack",
+  "smoke_state": "RECOVERED",
+  "supplier_operation_count": 1,
+  "trace": "wheel-v021-smoke.json",
+  "private_runtime_paths_in_distributions": [],
+  "artifacts": [
+    {
+      "file": "aftermath_recovery-0.2.1-py3-none-any.whl",
+      "bytes": 1780629,
+      "sha256": "dbad50504a85da5dda4ea9bef57b4acef4c8660a804dc4f9809f3149d75a2229"
+    },
+    {
+      "file": "aftermath_recovery-0.2.1.tar.gz",
+      "bytes": 2312376,
+      "sha256": "8f83805d89c2eeb8ebf4c6dd02ae829dd7e4d72ee82d0e74eabf202314345cc6"
+    }
+  ]
+}

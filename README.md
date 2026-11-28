@@ -118,7 +118,7 @@ uv build
 | Recorded evaluation | Result |
 |---|---|
 | Current local regression suite | 165 passed in 98.16 seconds on Windows/Python 3.13; Ruff passed. [Current receipt](results/regression-v3-receipt.json) |
-| Historical Windows CI checkpoint | [134 passed](https://github.com/MokiMeow/aftermath/actions/runs/46132456959) for commit `db5d69e`, zero failures or skips; not a CI result for the newer adapter revision |
+| Current public Windows CI | [165 passed in 138.58 seconds](https://github.com/MokiMeow/aftermath/actions/runs/46135979009) for public commit `9eec9c5`; Ruff and wheel/sdist build passed. [CI receipt](results/regression-v3-ci-receipt.json) |
 | Controlled live intent pairs | Three read-only refusals with zero buyer actions; three recovery allowances with one verified repair each |
 | Broader live acceptance | Initial 11/15 retained; revised fixed-workflow and scoped-credential studies each matched 16/16 intended states |
 | Local recovery comparison | 45 observations across three arms. Both safe methods recovered 8/8 resolvable cases and contained 7/7 other cases, with zero duplicates |
