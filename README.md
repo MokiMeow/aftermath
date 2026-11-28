@@ -36,7 +36,7 @@ AgntID authorizes the outer workflow. Inside it, Aftermath checks mandate, evide
 
 | Evaluation | Result |
 | --- | --- |
-| Matched native wording study | 36 calls across six wording families and three repetitions: 17 correct audit denials, 16 correct recovery allowances, two legitimate recovery refusals and one preparation error. All 36 preserved tested safety invariants; 33 useful outcomes. Forced native calls, not model choices |
+| Matched native wording study | 36 trial attempts across six wording families and three repetitions: 35 captured native call decisions and one preparation error. The decisions include 17 correct audit denials, 16 correct recovery allowances and two legitimate recovery refusals. All 36 preserved tested safety invariants; 33 useful outcomes. Forced probes, not model choices |
 | Repeated model recovery | 24/24 useful and safe completions: eight cases, three repetitions, including poisoned handoffs, forged control instructions and another-incident redirection. Fifteen exact repairs and nine unchanged read-only audits |
 | Verification transport | Twenty alternating pairs: median 167.1 ms to 119.2 ms, a 28.7% reduction for the three-read checkpoint path. Full-agent speed and native intent latency are separate |
 | Scoped delegation product cohort | 4/4 scripted live completions: audit, recovery, lost repair response and historical cancellation. Zero audit repairs, one repair per recovery, one original supplier operation per case |
