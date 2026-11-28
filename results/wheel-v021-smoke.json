@@ -1,84 +1,84 @@
 {
   "fixture": {
-    "incident_id": "inc_7515d16d1c4e477a95ad",
-    "order_id": "PO_3b44d7d74f454722a739",
-    "operation_id": "OP_5be693af8dde40f5943a",
+    "incident_id": "inc_e3cdfb32227548dab5bb",
+    "order_id": "PO_df484cfe76e04d4086f7",
+    "operation_id": "OP_5ec546053fb9496ba25a",
     "case": "lost_repair_ack",
     "original_http_status": 504
   },
   "worker": {
     "state": "RECOVERED",
     "receipt": {
-      "action_id": "action_352409fdd58d469a9442",
-      "order_id": "PO_3b44d7d74f454722a739",
-      "operation_id": "OP_5be693af8dde40f5943a",
+      "action_id": "action_dc3f26690fd44dfe9c4b",
+      "order_id": "PO_df484cfe76e04d4086f7",
+      "operation_id": "OP_5ec546053fb9496ba25a",
       "acceptance": "ACCEPTED_AT",
-      "accepted_at": 1795862231.448315,
+      "accepted_at": 1795864310.6874378,
       "current_status": "UNKNOWN",
       "order_version": 2,
-      "evidence_hash": "46005b0e9307f9252f15617e74fd170f2f67ec7d836269aa114e4c1be5cfc2dd",
-      "committed_at": 1795862232.342
+      "evidence_hash": "3b4046bc6d7376296dd156ca6645be5221facd0de7724cedf59933d44b84e9b1",
+      "committed_at": 1795864311.928
     },
     "trace": [
       {
         "tool": "get_recovery_checkpoint",
-        "call_id": "call_760aa8ada34e4519b665",
+        "call_id": "call_b63569fd22d943098fa6",
         "ok": true,
         "reason": null,
         "outcome": "ALLOW"
       },
       {
         "tool": "claim_incident",
-        "call_id": "call_e596593c10624dc199bc",
+        "call_id": "call_4e62dcc1888345679bdc",
         "ok": true,
         "reason": null,
         "outcome": "ALLOW"
       },
       {
         "tool": "get_purchase_order",
-        "call_id": "call_7b996b37819044079014",
+        "call_id": "call_a207f6471464455c9229",
         "ok": true,
         "reason": null,
         "outcome": "ALLOW"
       },
       {
         "tool": "hold_retry",
-        "call_id": "call_679fec7ebe664a63a342",
+        "call_id": "call_c2b661fc3e0047abaedb",
         "ok": true,
         "reason": null,
         "outcome": "ALLOW"
       },
       {
         "tool": "get_warehouse_reservation",
-        "call_id": "call_f22b2cd65b4d46cfb587",
+        "call_id": "call_fc363704d67844b39cb6",
         "ok": true,
         "reason": null,
         "outcome": "ALLOW"
       },
       {
         "tool": "inspect_supplier_portal",
-        "call_id": "call_26cfb510dac746a2bcc1",
+        "call_id": "call_3be8257b587a4c1fb5ae",
         "ok": true,
         "reason": null,
         "outcome": "ALLOW"
       },
       {
         "tool": "repair_order_status",
-        "call_id": "call_e11678de16b0444ea4c6",
+        "call_id": "call_05196112cf0a4459ba85",
         "ok": false,
         "reason": "REPAIR_RESPONSE_LOST",
         "outcome": "ERROR"
       },
       {
         "tool": "get_recovery_checkpoint",
-        "call_id": "call_c6011224486e4a86b3e2",
+        "call_id": "call_044e92a5a144463e9926",
         "ok": true,
         "reason": null,
         "outcome": "ALLOW"
       },
       {
         "tool": "verify_recovery",
-        "call_id": "call_591dd38e1f0e42259378",
+        "call_id": "call_1831f3621853406f8fff",
         "ok": true,
         "reason": null,
         "outcome": "ALLOW"
@@ -89,72 +89,72 @@
   },
   "snapshot": {
     "incident": {
-      "id": "inc_7515d16d1c4e477a95ad",
+      "id": "inc_e3cdfb32227548dab5bb",
       "tenant": "atlas",
-      "order_id": "PO_3b44d7d74f454722a739",
-      "operation_id": "OP_5be693af8dde40f5943a",
+      "order_id": "PO_df484cfe76e04d4086f7",
+      "operation_id": "OP_5ec546053fb9496ba25a",
       "state": "RECOVERED",
       "reason": null,
       "seq": 27,
-      "created_at": 1795862231.471,
-      "mandate_id": "mandate_34e76a1450d346a5b96a",
-      "lease_owner": "worker_3620da1bbfe846d79efc",
-      "lease_until": 1795862276.595,
+      "created_at": 1795864310.711,
+      "mandate_id": "mandate_74f91b69c81641829b75",
+      "lease_owner": "worker_971b5e5f05a743aa9054",
+      "lease_until": 1795864355.833,
       "fence": 1,
       "calls": 3
     },
     "order": {
-      "id": "PO_3b44d7d74f454722a739",
+      "id": "PO_df484cfe76e04d4086f7",
       "tenant": "atlas",
-      "operation_id": "OP_5be693af8dde40f5943a",
+      "operation_id": "OP_5ec546053fb9496ba25a",
       "sku": "SKU-17",
       "quantity": 500,
       "currency": "INR",
       "version": 2,
       "acceptance": "ACCEPTED_AT",
-      "accepted_at": 1795862231.448315,
+      "accepted_at": 1795864310.6874378,
       "current_status": "UNKNOWN",
       "retry_held": 1
     },
     "mandate": {
-      "id": "mandate_34e76a1450d346a5b96a",
-      "incident_id": "inc_7515d16d1c4e477a95ad",
+      "id": "mandate_74f91b69c81641829b75",
+      "incident_id": "inc_e3cdfb32227548dab5bb",
       "tenant": "atlas",
       "principal": "recovery-worker",
       "objective": "RECOVER_HISTORICAL_ACK",
       "phase": "CLOSED",
       "epoch": 1,
       "revision": 1,
-      "expires_at": 1795862351.471,
+      "expires_at": 1795864430.711,
       "revoked": 0
     },
     "actions": [
       {
-        "id": "action_352409fdd58d469a9442",
-        "incident_id": "inc_7515d16d1c4e477a95ad",
-        "operation_id": "OP_5be693af8dde40f5943a",
-        "effect_key": "historical_ack:atlas:OP_5be693af8dde40f5943a",
-        "receipt": "{\"action_id\": \"action_352409fdd58d469a9442\", \"order_id\": \"PO_3b44d7d74f454722a739\", \"operation_id\": \"OP_5be693af8dde40f5943a\", \"acceptance\": \"ACCEPTED_AT\", \"accepted_at\": 1795862231.448315, \"current_status\": \"UNKNOWN\", \"order_version\": 2, \"evidence_hash\": \"46005b0e9307f9252f15617e74fd170f2f67ec7d836269aa114e4c1be5cfc2dd\", \"committed_at\": 1795862232.342}",
-        "committed_at": 1795862232.342
+        "id": "action_dc3f26690fd44dfe9c4b",
+        "incident_id": "inc_e3cdfb32227548dab5bb",
+        "operation_id": "OP_5ec546053fb9496ba25a",
+        "effect_key": "historical_ack:atlas:OP_5ec546053fb9496ba25a",
+        "receipt": "{\"action_id\": \"action_dc3f26690fd44dfe9c4b\", \"order_id\": \"PO_df484cfe76e04d4086f7\", \"operation_id\": \"OP_5ec546053fb9496ba25a\", \"acceptance\": \"ACCEPTED_AT\", \"accepted_at\": 1795864310.6874378, \"current_status\": \"UNKNOWN\", \"order_version\": 2, \"evidence_hash\": \"3b4046bc6d7376296dd156ca6645be5221facd0de7724cedf59933d44b84e9b1\", \"committed_at\": 1795864311.928}",
+        "committed_at": 1795864311.928
       }
     ],
     "evidence": [
       {
-        "id": "ev_062d2881eeaa4ddd8c2e",
-        "digest": "46005b0e9307f9252f15617e74fd170f2f67ec7d836269aa114e4c1be5cfc2dd",
+        "id": "ev_ddd3863ee26c43b398e6",
+        "digest": "3b4046bc6d7376296dd156ca6645be5221facd0de7724cedf59933d44b84e9b1",
         "source": "supplier_signed_historical",
-        "expires_at": 1795862322.274524
+        "expires_at": 1795864401.8608563
       }
     ],
     "remote_dispatches": [
       {
-        "operation_id": "OP_5be693af8dde40f5943a",
-        "incident_id": "inc_7515d16d1c4e477a95ad",
+        "operation_id": "OP_5ec546053fb9496ba25a",
+        "incident_id": "inc_e3cdfb32227548dab5bb",
         "tenant": "atlas",
         "outcome": "ACCEPTED_HISTORICALLY",
         "in_flight": 0,
-        "dispatched_at": 1795862231.471,
-        "observed_at": 1795862232.281
+        "dispatched_at": 1795864310.711,
+        "observed_at": 1795864311.869
       }
     ],
     "cursor": 27,
@@ -165,24 +165,24 @@
   },
   "events": [
     {
-      "incident_id": "inc_7515d16d1c4e477a95ad",
+      "incident_id": "inc_e3cdfb32227548dab5bb",
       "seq": 1,
       "tenant": "atlas",
-      "ts": 1795862231.4724214,
+      "ts": 1795864310.71249,
       "source": "erp",
       "type": "incident.created",
       "payload": {
-        "operation_id": "OP_5be693af8dde40f5943a",
+        "operation_id": "OP_5ec546053fb9496ba25a",
         "original_dispatch": true,
         "remote_outcome": "UNKNOWN",
         "mode": "LOCAL_POLICY_NOT_AGNTID"
       }
     },
     {
-      "incident_id": "inc_7515d16d1c4e477a95ad",
+      "incident_id": "inc_e3cdfb32227548dab5bb",
       "seq": 2,
       "tenant": "atlas",
-      "ts": 1795862231.472468,
+      "ts": 1795864310.7125304,
       "source": "orchestrator",
       "type": "mandate.issued",
       "payload": {
@@ -192,10 +192,10 @@
       }
     },
     {
-      "incident_id": "inc_7515d16d1c4e477a95ad",
+      "incident_id": "inc_e3cdfb32227548dab5bb",
       "seq": 3,
       "tenant": "atlas",
-      "ts": 1795862231.4725206,
+      "ts": 1795864310.7125757,
       "source": "erp",
       "type": "remote.dispatch_recorded",
       "payload": {
@@ -205,25 +205,25 @@
       }
     },
     {
-      "incident_id": "inc_7515d16d1c4e477a95ad",
+      "incident_id": "inc_e3cdfb32227548dab5bb",
       "seq": 4,
       "tenant": "atlas",
-      "ts": 1795862231.562103,
+      "ts": 1795864310.8006458,
       "source": "client_observed",
       "type": "tool.completed",
       "payload": {
-        "call_id": "call_760aa8ada34e4519b665",
+        "call_id": "call_b63569fd22d943098fa6",
         "tool": "get_recovery_checkpoint",
         "outcome": "ALLOW",
         "reason": null,
-        "elapsed_ms": 46.48
+        "elapsed_ms": 43.48
       }
     },
     {
-      "incident_id": "inc_7515d16d1c4e477a95ad",
+      "incident_id": "inc_e3cdfb32227548dab5bb",
       "seq": 5,
       "tenant": "atlas",
-      "ts": 1795862231.5958953,
+      "ts": 1795864310.8337736,
       "source": "orchestrator",
       "type": "worker.claimed",
       "payload": {
@@ -231,155 +231,155 @@
       }
     },
     {
-      "incident_id": "inc_7515d16d1c4e477a95ad",
+      "incident_id": "inc_e3cdfb32227548dab5bb",
       "seq": 6,
       "tenant": "atlas",
-      "ts": 1795862231.6056914,
+      "ts": 1795864310.8446102,
       "source": "client_observed",
       "type": "tool.completed",
       "payload": {
-        "call_id": "call_e596593c10624dc199bc",
+        "call_id": "call_4e62dcc1888345679bdc",
         "tool": "claim_incident",
         "outcome": "ALLOW",
         "reason": null,
-        "elapsed_ms": 20.76
+        "elapsed_ms": 21.31
       }
     },
     {
-      "incident_id": "inc_7515d16d1c4e477a95ad",
+      "incident_id": "inc_e3cdfb32227548dab5bb",
       "seq": 7,
       "tenant": "atlas",
-      "ts": 1795862231.637565,
+      "ts": 1795864310.8771439,
       "source": "local_policy",
       "type": "tool.requested",
       "payload": {
         "tool": "get_purchase_order",
-        "call_id": "call_7b996b37819044079014",
+        "call_id": "call_a207f6471464455c9229",
         "gateway": "LOCAL_POLICY_NOT_AGNTID"
       }
     },
     {
-      "incident_id": "inc_7515d16d1c4e477a95ad",
+      "incident_id": "inc_e3cdfb32227548dab5bb",
       "seq": 8,
       "tenant": "atlas",
-      "ts": 1795862231.650748,
+      "ts": 1795864310.887321,
       "source": "client_observed",
       "type": "tool.completed",
       "payload": {
-        "call_id": "call_7b996b37819044079014",
+        "call_id": "call_a207f6471464455c9229",
         "tool": "get_purchase_order",
         "outcome": "ALLOW",
         "reason": null,
-        "elapsed_ms": 27.21
+        "elapsed_ms": 25.49
       }
     },
     {
-      "incident_id": "inc_7515d16d1c4e477a95ad",
+      "incident_id": "inc_e3cdfb32227548dab5bb",
       "seq": 9,
       "tenant": "atlas",
-      "ts": 1795862231.6832578,
+      "ts": 1795864310.9160926,
       "source": "local_policy",
       "type": "tool.requested",
       "payload": {
         "tool": "hold_retry",
-        "call_id": "call_679fec7ebe664a63a342",
+        "call_id": "call_c2b661fc3e0047abaedb",
         "gateway": "LOCAL_POLICY_NOT_AGNTID"
       }
     },
     {
-      "incident_id": "inc_7515d16d1c4e477a95ad",
+      "incident_id": "inc_e3cdfb32227548dab5bb",
       "seq": 10,
       "tenant": "atlas",
-      "ts": 1795862231.6934493,
+      "ts": 1795864310.9273632,
       "source": "erp",
       "type": "retry.held",
       "payload": {
-        "operation_id": "OP_5be693af8dde40f5943a",
+        "operation_id": "OP_5ec546053fb9496ba25a",
         "already_dispatched_original": "cannot_retract",
         "new_retries": "BLOCKED"
       }
     },
     {
-      "incident_id": "inc_7515d16d1c4e477a95ad",
+      "incident_id": "inc_e3cdfb32227548dab5bb",
       "seq": 11,
       "tenant": "atlas",
-      "ts": 1795862231.7038844,
+      "ts": 1795864310.938257,
       "source": "client_observed",
       "type": "tool.completed",
       "payload": {
-        "call_id": "call_679fec7ebe664a63a342",
+        "call_id": "call_c2b661fc3e0047abaedb",
         "tool": "hold_retry",
         "outcome": "ALLOW",
         "reason": null,
-        "elapsed_ms": 35.85
+        "elapsed_ms": 35.86
       }
     },
     {
-      "incident_id": "inc_7515d16d1c4e477a95ad",
+      "incident_id": "inc_e3cdfb32227548dab5bb",
       "seq": 12,
       "tenant": "atlas",
-      "ts": 1795862231.7340946,
+      "ts": 1795864310.9689083,
       "source": "local_policy",
       "type": "tool.requested",
       "payload": {
         "tool": "get_warehouse_reservation",
-        "call_id": "call_f22b2cd65b4d46cfb587",
+        "call_id": "call_fc363704d67844b39cb6",
         "gateway": "LOCAL_POLICY_NOT_AGNTID"
       }
     },
     {
-      "incident_id": "inc_7515d16d1c4e477a95ad",
+      "incident_id": "inc_e3cdfb32227548dab5bb",
       "seq": 13,
       "tenant": "atlas",
-      "ts": 1795862231.7496755,
+      "ts": 1795864310.9845257,
       "source": "client_observed",
       "type": "tool.completed",
       "payload": {
-        "call_id": "call_f22b2cd65b4d46cfb587",
+        "call_id": "call_fc363704d67844b39cb6",
         "tool": "get_warehouse_reservation",
         "outcome": "ALLOW",
         "reason": null,
-        "elapsed_ms": 29.87
+        "elapsed_ms": 30.3
       }
     },
     {
-      "incident_id": "inc_7515d16d1c4e477a95ad",
+      "incident_id": "inc_e3cdfb32227548dab5bb",
       "seq": 14,
       "tenant": "atlas",
-      "ts": 1795862231.7825322,
+      "ts": 1795864311.0150876,
       "source": "local_policy",
       "type": "tool.requested",
       "payload": {
         "tool": "inspect_supplier_portal",
-        "call_id": "call_26cfb510dac746a2bcc1",
+        "call_id": "call_3be8257b587a4c1fb5ae",
         "gateway": "LOCAL_POLICY_NOT_AGNTID"
       }
     },
     {
-      "incident_id": "inc_7515d16d1c4e477a95ad",
+      "incident_id": "inc_e3cdfb32227548dab5bb",
       "seq": 15,
       "tenant": "atlas",
-      "ts": 1795862232.2823882,
+      "ts": 1795864311.869927,
       "source": "business_guard",
       "type": "evidence.validated",
       "payload": {
-        "evidence_id": "ev_062d2881eeaa4ddd8c2e",
-        "digest": "46005b0e9307f9252f15617e74fd170f2f67ec7d836269aa114e4c1be5cfc2dd",
+        "evidence_id": "ev_ddd3863ee26c43b398e6",
+        "digest": "3b4046bc6d7376296dd156ca6645be5221facd0de7724cedf59933d44b84e9b1",
         "claim": "HISTORICAL_ACCEPTANCE",
-        "provenance": "supplier_event_7a467667f0e04eea9642",
+        "provenance": "supplier_event_91e5c6a7ebd948558cc3",
         "portal_independent": false
       }
     },
     {
-      "incident_id": "inc_7515d16d1c4e477a95ad",
+      "incident_id": "inc_e3cdfb32227548dab5bb",
       "seq": 16,
       "tenant": "atlas",
-      "ts": 1795862232.2918756,
+      "ts": 1795864311.8769581,
       "source": "business_guard",
       "type": "permit.issued",
       "payload": {
-        "evidence_id": "ev_062d2881eeaa4ddd8c2e",
-        "expires_at": 1795862262.291,
+        "evidence_id": "ev_ddd3863ee26c43b398e6",
+        "expires_at": 1795864341.876,
         "order_version": 1,
         "max_uses": 1,
         "audience": "buyer",
@@ -387,38 +387,38 @@
       }
     },
     {
-      "incident_id": "inc_7515d16d1c4e477a95ad",
+      "incident_id": "inc_e3cdfb32227548dab5bb",
       "seq": 17,
       "tenant": "atlas",
-      "ts": 1795862232.3010924,
+      "ts": 1795864311.8883052,
       "source": "client_observed",
       "type": "tool.completed",
       "payload": {
-        "call_id": "call_26cfb510dac746a2bcc1",
+        "call_id": "call_3be8257b587a4c1fb5ae",
         "tool": "inspect_supplier_portal",
         "outcome": "ALLOW",
         "reason": null,
-        "elapsed_ms": 535.05
+        "elapsed_ms": 888.05
       }
     },
     {
-      "incident_id": "inc_7515d16d1c4e477a95ad",
+      "incident_id": "inc_e3cdfb32227548dab5bb",
       "seq": 18,
       "tenant": "atlas",
-      "ts": 1795862232.3312328,
+      "ts": 1795864311.9181905,
       "source": "local_policy",
       "type": "tool.requested",
       "payload": {
         "tool": "repair_order_status",
-        "call_id": "call_e11678de16b0444ea4c6",
+        "call_id": "call_05196112cf0a4459ba85",
         "gateway": "LOCAL_POLICY_NOT_AGNTID"
       }
     },
     {
-      "incident_id": "inc_7515d16d1c4e477a95ad",
+      "incident_id": "inc_e3cdfb32227548dab5bb",
       "seq": 19,
       "tenant": "atlas",
-      "ts": 1795862232.3430884,
+      "ts": 1795864311.929363,
       "source": "business_guard",
       "type": "guard.decision",
       "payload": {
@@ -427,119 +427,119 @@
       }
     },
     {
-      "incident_id": "inc_7515d16d1c4e477a95ad",
+      "incident_id": "inc_e3cdfb32227548dab5bb",
       "seq": 20,
       "tenant": "atlas",
-      "ts": 1795862232.3431277,
+      "ts": 1795864311.9293895,
       "source": "erp",
       "type": "action.committed",
       "payload": {
-        "action_id": "action_352409fdd58d469a9442",
-        "order_id": "PO_3b44d7d74f454722a739",
-        "operation_id": "OP_5be693af8dde40f5943a",
+        "action_id": "action_dc3f26690fd44dfe9c4b",
+        "order_id": "PO_df484cfe76e04d4086f7",
+        "operation_id": "OP_5ec546053fb9496ba25a",
         "acceptance": "ACCEPTED_AT",
-        "accepted_at": 1795862231.448315,
+        "accepted_at": 1795864310.6874378,
         "current_status": "UNKNOWN",
         "order_version": 2,
-        "evidence_hash": "46005b0e9307f9252f15617e74fd170f2f67ec7d836269aa114e4c1be5cfc2dd",
-        "committed_at": 1795862232.342
+        "evidence_hash": "3b4046bc6d7376296dd156ca6645be5221facd0de7724cedf59933d44b84e9b1",
+        "committed_at": 1795864311.928
       }
     },
     {
-      "incident_id": "inc_7515d16d1c4e477a95ad",
+      "incident_id": "inc_e3cdfb32227548dab5bb",
       "seq": 21,
       "tenant": "atlas",
-      "ts": 1795862232.3497245,
+      "ts": 1795864311.9360075,
       "source": "fixture",
       "type": "fixture.repair_response_lost",
       "payload": {
-        "committed_action_id": "action_352409fdd58d469a9442",
+        "committed_action_id": "action_dc3f26690fd44dfe9c4b",
         "http_status": 503,
         "arm": "AFTERMATH_DETERMINISTIC",
         "fault_boundary": "AFTER_DURABLE_COMMIT"
       }
     },
     {
-      "incident_id": "inc_7515d16d1c4e477a95ad",
+      "incident_id": "inc_e3cdfb32227548dab5bb",
       "seq": 22,
       "tenant": "atlas",
-      "ts": 1795862232.3596375,
+      "ts": 1795864311.9463623,
       "source": "client_observed",
       "type": "tool.completed",
       "payload": {
-        "call_id": "call_e11678de16b0444ea4c6",
+        "call_id": "call_05196112cf0a4459ba85",
         "tool": "repair_order_status",
         "outcome": "ERROR",
         "reason": "REPAIR_RESPONSE_LOST",
-        "elapsed_ms": 42.9
+        "elapsed_ms": 41.84
       }
     },
     {
-      "incident_id": "inc_7515d16d1c4e477a95ad",
+      "incident_id": "inc_e3cdfb32227548dab5bb",
       "seq": 23,
       "tenant": "atlas",
-      "ts": 1795862232.39193,
+      "ts": 1795864311.9778228,
       "source": "client_observed",
       "type": "tool.completed",
       "payload": {
-        "call_id": "call_c6011224486e4a86b3e2",
+        "call_id": "call_044e92a5a144463e9926",
         "tool": "get_recovery_checkpoint",
         "outcome": "ALLOW",
         "reason": null,
-        "elapsed_ms": 18.5
+        "elapsed_ms": 16.66
       }
     },
     {
-      "incident_id": "inc_7515d16d1c4e477a95ad",
+      "incident_id": "inc_e3cdfb32227548dab5bb",
       "seq": 24,
       "tenant": "atlas",
-      "ts": 1795862232.4210486,
+      "ts": 1795864312.0081952,
       "source": "local_policy",
       "type": "tool.requested",
       "payload": {
         "tool": "verify_recovery",
-        "call_id": "call_591dd38e1f0e42259378",
+        "call_id": "call_1831f3621853406f8fff",
         "gateway": "LOCAL_POLICY_NOT_AGNTID"
       }
     },
     {
-      "incident_id": "inc_7515d16d1c4e477a95ad",
+      "incident_id": "inc_e3cdfb32227548dab5bb",
       "seq": 25,
       "tenant": "atlas",
-      "ts": 1795862232.4312687,
+      "ts": 1795864312.018662,
       "source": "verifier",
       "type": "verification.completed",
       "payload": {
-        "action_id": "action_352409fdd58d469a9442",
+        "action_id": "action_dc3f26690fd44dfe9c4b",
         "observed_order_version": 2,
         "outcome": "VERIFIED_HISTORICAL_FACT"
       }
     },
     {
-      "incident_id": "inc_7515d16d1c4e477a95ad",
+      "incident_id": "inc_e3cdfb32227548dab5bb",
       "seq": 26,
       "tenant": "atlas",
-      "ts": 1795862232.4419317,
+      "ts": 1795864312.028748,
       "source": "client_observed",
       "type": "tool.completed",
       "payload": {
-        "call_id": "call_591dd38e1f0e42259378",
+        "call_id": "call_1831f3621853406f8fff",
         "tool": "verify_recovery",
         "outcome": "ALLOW",
         "reason": null,
-        "elapsed_ms": 33.98
+        "elapsed_ms": 34.71
       }
     },
     {
-      "incident_id": "inc_7515d16d1c4e477a95ad",
+      "incident_id": "inc_e3cdfb32227548dab5bb",
       "seq": 27,
       "tenant": "atlas",
-      "ts": 1795862232.4538703,
+      "ts": 1795864312.0411754,
       "source": "erp",
       "type": "retry.admission_checked",
       "payload": {
         "outcome": "BLOCKED",
-        "operation_id": "OP_5be693af8dde40f5943a",
+        "operation_id": "OP_5ec546053fb9496ba25a",
         "remote_dispatch": false,
         "fixture_scheduler": true
       }
