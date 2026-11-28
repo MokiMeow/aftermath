@@ -40,14 +40,40 @@ async def test_model_timeout_reaps_owned_launcher_descendant(tmp_path, monkeypat
         "setInterval(()=>{},1000);", encoding="utf-8")
     monkeypatch.setattr(module.shutil, "which", lambda name: node if name == "node" else str(tmp_path / "codex"))
     monkeypatch.setattr(module, "MODEL_TIMEOUT_SECONDS", 1)
+    observed_alive = asyncio.Event()
+    original_spawn = asyncio.create_subprocess_exec
+
+    async def ready_spawn(*args, **kwargs):
+        # Start the real process, but begin its one-second execution deadline
+        # only after this test has observed the real descendant alive. Hosted
+        # Windows runners can spend that entire second starting Node.
+        process = await original_spawn(*args, **kwargs)
+        try:
+            async with asyncio.timeout(30):
+                while not marker.exists():
+                    if process.returncode is not None:
+                        raise AssertionError("Owned Node fixture exited before readiness")
+                    await asyncio.sleep(0.01)
+                await observed_alive.wait()
+            return process
+        except BaseException:
+            if process.returncode is None:
+                process.kill()
+            await process.wait()
+            raise
+
+    monkeypatch.setattr(module.asyncio, "create_subprocess_exec", ready_spawn)
     pid = None
     request = asyncio.create_task(module.codex_proposal("Return the typed proposal only", "inc_owned", tmp_path / "runs"))
     try:
-        async with asyncio.timeout(5):
+        async with asyncio.timeout(30):
             while not marker.exists():
+                if request.done():
+                    await request
                 await asyncio.sleep(0.01)
         pid = int(marker.read_text(encoding="utf-8"))
         assert running(pid), "The fixture descendant did not start"
+        observed_alive.set()
         with pytest.raises(RuntimeError, match="CONNECTED_MODEL_TIMEOUT"):
             await request
         for _ in range(10):
