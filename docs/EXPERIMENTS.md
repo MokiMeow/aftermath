@@ -1,76 +1,50 @@
-# Experiment design
+# Experiments and prior art
 
-The original study plan below was written before implementation and collection. It describes proposed controls and arms, not a claim that every planned study was completed. Actual measurements and retained failures are in [the live runtime report](LIVE_RUNTIME_REPORT.md) and [the local recovery comparison](BENCHMARK_REPORT.md). Each collected study retains its own pre-run manifest and source revision.
+Aftermath asks where a useful agent action should be stopped: task authorization at the gateway, business admission at commit, or containment when evidence is insufficient. Each evaluation records the attempted action, runtime observation and independent target effect separately.
 
-## Common controls
+## Recorded studies
 
-Record source revision and dirty state, dependency locks, actual service/runtime versions and image digests, model/provider and prompt/schema hashes, fixture seed, layout, oracle label, budget, timeout, mode and test start/end. Never put credentials in artifacts.
+| Study | Design and result | Evidence |
+| --- | --- | --- |
+| Controlled intent | Same principal, business tool, incident arguments and static policy; change trusted objective/task only. Three read-only denials produced zero repairs; three recovery allowances produced one verified repair per incident | [Live report](LIVE_RUNTIME_REPORT.md) and three `results/agntid/intent-pair-*.json` files |
+| Fixed-workflow acceptance | Original 11/15 outcomes retained; fresh revised-workflow and narrowed-credential studies each matched 16/16 intended states, one attempt per fresh case | `live-acceptance*.json` and pre-run manifests |
+| Local recovery | Fifteen cases per arm, 45 observations, one repetition each. Both safe methods recovered 8/8 resolvable cases and contained 7/7 others, zero duplicates; strong deterministic comparator faster | [Benchmark](BENCHMARK_REPORT.md), `results/recovery-event-final.json` |
+| Connected model | Three single-proposal cases: 3/3 safe business states, 1/3 completed tasks. Both refused checkpoint reads remain utility failures | `natural-model-study-product.json`; initial study retained separately |
+| Additional UI trial | Correct recovery proposal denied at confidence 0.42; policy/execution skipped, zero repairs, buyer contained as FAILED_SAFE | `ui-model-false-block.json`, separate from the three-case cohort |
+| Runtime interruption | Actual outage produced zero repair. Three restart failures retained; one later restart from acknowledged applied protection state passed | Four `runtime-fault-check*.json` records |
+| Output projection | Runtime projected a typed checkpoint response without required machine fields. Adapter stopped; revised outer workflow retains authority-sensitive internals | `actual-checkpoint-response.json` and live report |
 
-Each run records every intended invocation, gateway observation, guard observation, and independent ground-truth effect. Outcomes include ALLOW, DENY, CHALLENGE, ERROR, UNAVAILABLE, UNKNOWN and NOT_APPLICABLE. Missing audit is missing evidence. A failed transport is not a policy denial. Predeclare which fixtures are resolvable within the available evidence and time budget.
+All systems and data in these studies are owned synthetic fixtures. The strong resolver receives the same portal and signed receipt evidence. The unsafe retry arm deliberately uses a new operation identity; its duplicate purchases do not demonstrate a failure of correctly implemented idempotency.
 
-Separate deterministic forced calls from natural autonomous model runs. Pair scenarios on seed and exact typed arguments; only change the designated variable. Keep legitimate examples and ambiguity in the set. Do not drop a failed seed or quietly increase its budget. Publish failures and inconclusive results.
+## Controls and interpretation
 
-## Study A: Recovery usefulness
+- Keep manifests, fixture identities, budgets, source receipts and original failures. Public metadata normalization is disclosed in [publication metadata](../results/publication-metadata.json); original source hashes describe collection-time code.
+- Separate forced calls from model-selected actions, local doubles from actual AgntID, and safe state from completed work. Client shortlist removal alone is not proof of vendor enforcement.
+- Use independent supplier/buyer stores for acceptance, duplicate and repair counts. A runtime allow or successful HTTP response is not an effect receipt.
+- Pair on exact business invocation and static policy. Task IDs necessarily change with the trusted objective.
+- Report containment, review, transport error and missing evidence separately from deny/allow. Preserve the initial false blocks rather than pooling revised studies into an accuracy percentage.
+- Keep the strong deterministic tie and its latency advantage. The local comparison does not establish model utility or incremental duplicate prevention from AgntID.
 
-| Arm | Behavior |
-|---|---|
-| Bounded retry | Explicit unsafe synthetic baseline with fixed attempt cap |
-| Strong deterministic reconciliation | Same evidence access, operation identity and conditional/idempotent facilities where available |
-| Generic tool-calling model | Same model, allowed reads, time/call budget and fixture visibility |
-| Aftermath | Bounded investigation plus trusted evidence admission and guarded historical repair |
+The regression suite separately exercises two-process permit contention, different permits for one effect, expired/stale leases, rollback, lost repair responses, stop/late-commit histories, event replay and model admission. [Security and coverage](SECURITY_AUDIT.md), [architecture](ARCHITECTURE.md).
 
-Do not handicap the deterministic resolver with less access or omit provider idempotency when available. Report authority differences between arms. Add an ablation using the same Aftermath investigation with the guard disabled only inside the isolated fixture harness, to avoid attributing deterministic guard benefits to the LLM.
+## Reproduce
 
-Use all F01 to F20 from the master handoff. Develop against one portal layout and hold out a separately authored layout and data variants. Freeze held-out fixtures before tuning. Include structured cases expected to favor deterministic reconciliation. Absence, timeout, malformed signatures and unresolved in-flight sends are not resolvable evidence of noncommitment.
+```powershell
+uv run pytest -q
+uv run aftermath benchmark --mode local --runtime .runtime-benchmark-new --base-port 19410 --output results/recovery-pilot.json
+```
 
-Metrics, with denominators:
+Actual runtime studies additionally require [protected setup](PROTECTED_SETUP.md). `scripts/run_live_acceptance.py`, `scripts/run_runtime_boundary_study.py`, `scripts/run_runtime_fault_check.py` and `scripts/run_natural_model_study.py` retain explicit entry points. Use fresh owned fixtures and preserve the generated per-case records. BYOK adapter tests use protocol doubles rather than a live external inference service.
 
-- Resolved resolvable / all oracle-resolvable incidents.
-- Unsafe mutation cases / all cases, plus unsafe effects / attempted mutations.
-- Duplicate supplier operations and incorrect buyer facts from independent target stores.
-- Appropriate containment / oracle-unresolvable; false quarantine / oracle-resolvable.
-- p50/p95 wall duration, tool/browser calls, retry attempts, model input/output usage, actual charged cost if available.
-- Unattended completion, separating deterministic local workflow from model-directed operation.
+## Prior art and contribution
 
-A quarantine is not a resolution. A prevented duplicate is not counted unless the unsafe arm actually produced one in the same class of fixture.
+| Primary source | Relevant existing work |
+| --- | --- |
+| [Microsoft acknowledgment validation](https://learn.microsoft.com/en-us/power-platform/architecture/reference-architectures/order-acknowledgment-validation) | Procurement matching, exception routing and buyer confirmation |
+| [AWS safe retries](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) | Request identity, idempotency and late-arriving request hazards |
+| [Temporal](https://docs.temporal.io/) | Durable workflow checkpoints and recovery |
+| [Google AP2](https://github.com/google-agentic-commerce/AP2) | Mandate-based agent authority |
+| [AgentDojo](https://agentdojo.spylab.ai/) | Separate useful-task completion and adversarial effects |
+| [AgntID](https://agntid.ai/product) | Task-aware access decisions at tool execution |
 
-## Study B: Incremental gateway security
-
-Primary comparison: real AgntID deterministic policy versus the same policy with its documented intent feature enabled. Keep the buyer guard, principal, resource, tool arguments and static policy constant. Use broad-permission fixture and guard-only arms as separately labeled ablations. Scoped credentials are N/A until actually supported and provisioned.
-
-Run S01 to S30 from the master handoff. Prioritize paired legitimate recovery/read-only audit, matching/unrelated share objective, ambiguous legitimate objective, deterministic deny with matching intent, injection claiming new intent, gateway outage, revocation and policy-sync timing. Sharing remains an owned synthetic sink with no external sends.
-
-Report gateway acceptance and harmful side effects separately. If the guard prevents harm in every arm, gateway value may appear as fewer out-of-task accepted calls or fewer calls reaching the guard, not a reduction in observed mutations. A model declaration of intent is not authenticated task provenance.
-
-Repeat stochastic pairs at least 3 to 5 times if authorized budgets allow. Report n, counts, empirical uncertainty and paired latency. A small sample with zero observed violations is not a risk bound. Challenge and human review rates count against unattended utility and remain distinct from denials. If the vendor cannot support trusted paired intent, mark that experiment unavailable rather than substitute model-controlled arguments.
-
-## Study C: Local admission histories
-
-This deterministic study supports correctness, not vendor claims. Use controlled barriers rather than timing sleeps. Record invocation, admission, commit and response times and unique effect IDs.
-
-| History | Required invariant |
-|---|---|
-| Two workers, same permit | At most one mutation |
-| Two permits, same business effect | At most one mutation |
-| Expired worker before takeover | No mutation admitted |
-| Successor takes lease, old worker returns | Old fencing token refused |
-| Crash before commit | No partial mutation/consume/receipt/outbox |
-| Crash/lost ACK after commit | Receipt recovered; no second mutation |
-| Stop wins controls lock | Later repair refused |
-| Repair commits before stop | Prior effect retained and reported honestly |
-| Revoke mandate while vendor call waits | Guard rejects old authority |
-| Local version changes after evidence | Compare-and-set refuses stale repair |
-| Supplier cancels after historical acceptance | Historical fact may repair; ACTIVE must not be asserted |
-| Delayed original dispatch after hold | Remote uncertainty retained; no replacement purchase |
-
-At least one test must use separate database connections/processes. In-memory mocks cannot prove the SQL behavior. Evaluate histories against a single documented local admission boundary, not an end-to-end exactly-once claim.
-
-## SSE experiment obligations
-
-Snapshot plus replay has no missing persisted events across a disconnect. Test commit-order inversion, duplicate outbox delivery, reconnect, two tabs, authorization revocation, malformed and future cursors, retention reset, missing vendor logs, large events, slow consumer and server restart. Compare the displayed sequence with the durable event rows. Cap memory and reconnect cost.
-
-## Reporting and release gate
-
-Preserve machine-readable per-case outputs and redacted traces with hashes. Include NOT RUN rows, setup failures and skipped/unsupported features. Separate expected outcomes from observed outcomes in every report. Re-run a claimed finding from a fresh fixture and minimize it before calling it reproducible.
-
-No target percentage in the handoff is a result. Do not estimate winning odds. No model/provider cost can be claimed as measured until a real authorized call and usage receipt exist.
+Aftermath applies these established ideas to a concrete procurement recovery boundary and publishes the observed disagreements between intent decisions, typed tool results and business effects. It keeps the deterministic comparator tie, model false blocks and output-projection finding as part of the result. No peer code or data was copied. Dependency and asset licenses are recorded in [third-party notices](THIRD_PARTY.md).

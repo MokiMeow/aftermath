@@ -1,0 +1,16 @@
+{
+  "recorded_at_utc": "2026-11-28T11:24:11.379944+00:00",
+  "public_video_url": "https://drive.google.com/file/d/1c_O64pS1t771Wono-cMZM80wcEPAS3fV/view",
+  "file_name": "Aftermath - Intent-Aware Recovery - Demo.mp4",
+  "mime_type": "video/mp4",
+  "source_sha256": "98f31d3901649d82bdfcfacdc62bf84223fa5b284d28944918625f62c0e6969a",
+  "source_bytes": 11817855,
+  "drive_metadata_size_bytes": 11817855,
+  "public_permission": {
+    "type": "anyone",
+    "role": "reader"
+  },
+  "permission_verified": "Drive sharing UI and connected Drive permission metadata",
+  "playback_verified": "Drive preview advanced to 0:36 of 2:51 and was paused",
+  "sign_in_required": false
+}

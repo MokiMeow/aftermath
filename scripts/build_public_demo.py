@@ -6,6 +6,8 @@ import json
 import shutil
 from pathlib import Path
 
+PUBLIC_FILM_URL = "https://drive.google.com/file/d/1c_O64pS1t771Wono-cMZM80wcEPAS3fV/view"
+
 
 def build(output: Path, film: Path | None = None):
     if film is not None:
@@ -47,7 +49,9 @@ def build(output: Path, film: Path | None = None):
     (static / "demo-recordings.json").write_text(json.dumps(payload,separators=(",",":")),encoding="utf-8",newline="")
     output=output.resolve()
     output.mkdir(parents=True,exist_ok=True)
-    shutil.copytree(static,output / "static",dirs_exist_ok=True)
+    shutil.copytree(static,output / "static",dirs_exist_ok=True,ignore=shutil.ignore_patterns("film.html"))
+    # A reused output directory must not retain a previous optional video bundle.
+    (output / "static/film.html").unlink(missing_ok=True)
     index=(static / "index.html").read_text(encoding="utf-8")
     index=index.replace('<head>','<head><script src="/demo-config.js"></script>',1)
     if '/static/demo-client.js' not in index:
@@ -59,7 +63,14 @@ def build(output: Path, film: Path | None = None):
         target = output / "aftermath-demo-2k.mp4"
         if film != target:
             shutil.copyfile(film, target)
-    (output / "vercel.json").write_text(json.dumps({"cleanUrls":True,"headers":[{"source":"/(.*)","headers":[
+    else:
+        (output / "film.html").unlink(missing_ok=True)
+        (output / "aftermath-demo-2k.mp4").unlink(missing_ok=True)
+    redirects = [] if film is not None else [
+        {"source": "/film", "destination": PUBLIC_FILM_URL, "permanent": False},
+        {"source": "/film.html", "destination": PUBLIC_FILM_URL, "permanent": False},
+    ]
+    (output / "vercel.json").write_text(json.dumps({"cleanUrls":True,"redirects":redirects,"headers":[{"source":"/(.*)","headers":[
         {"key":"X-Content-Type-Options","value":"nosniff"},{"key":"Referrer-Policy","value":"no-referrer"},
         {"key":"Permissions-Policy","value":"camera=(), microphone=(), geolocation=()"},
         {"key":"Content-Security-Policy","value":"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'"}]}]},indent=2),encoding="utf-8",newline="")

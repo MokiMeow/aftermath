@@ -1,88 +1,68 @@
-# Architecture decision log
+# Architecture
 
-Proposed on 25 November 2026. All decisions below are design, not implemented guarantees. The master handoff remains the acceptance specification.
+Aftermath repairs the buyer's record of an existing supplier operation. It separates task authorization, business admission and independent effect verification.
 
-## D01: Separate historical acceptance from current fulfillment
+## Services and authority
 
-Store an immutable supplier acceptance fact with operation ID, authoritative receipt identity and event time. Keep current fulfillment status separate. Recovering a lost acknowledgment must not mark a subsequently canceled order ACTIVE. Preserve the buyer's immutable intent snapshot, not a quantity copied from portal text.
+| Component | Owns |
+| --- | --- |
+| Operator console | Authenticated task submission, incident views, persisted reports and event streaming |
+| Model planner, optional | A strict proposal for the assigned incident; no business credentials |
+| AgntID runtime | Task preparation, intent and policy for the outer workflow invocation |
+| MCP gateway | Two runtime-facing business tools: `recover_incident` and `get_recovery_checkpoint` |
+| Recovery executor | Fixed investigation using buyer, supplier, warehouse and the owned supplier browser portal |
+| Buyer | Purchase intent, mandate, retry hold, lease/fence, evidence admission, permit, stop epoch, repair and effect receipt |
+| Supplier | Original operation and signed historical acceptance claims derived from its store |
+| Warehouse | Corroborating reservation data, including its shared provenance |
 
-For current-state mutation, require a cooperating provider's conditional operation/fence that actually protects the relevant state. A supplier GET followed by an ERP write is not distributed atomicity. Without cooperation, quarantine that objective. Historical acceptance repair remains possible after cancellation when its historical evidence is valid.
+Buyer, supplier and warehouse use separate stores and service credentials. An internal gateway credential performs recovery primitives; the credential exposed to AgntID cannot call claim or repair primitives directly.
 
-## D02: Put authoritative admission state at the ERP commit boundary
+## Recovery flow
 
-The worker proposes; the buyer admits. Buyer database owns mandates, their current phase/revocation, permits, controls/epochs, worker lease fencing, retry holds, effect ledger and transactional outbox. A separate worker database may hold convenience checkpoints, but cannot be authoritative for mutation admission.
+1. Look up an existing effect receipt before retrying work.
+2. Claim the assigned incident with a buyer-issued lease and increasing fence.
+3. Hold future retries and read the original purchase intent.
+4. Collect warehouse corroboration and inspect the fixed supplier portal with Playwright.
+5. Compare typed browser fields with the signed supplier receipt, exact order and operation.
+6. Issue a short-lived permit bound to the evidence digest and current buyer authority.
+7. Apply the historical acknowledgment under the buyer guard.
+8. Independently reread the buyer and record verification.
 
-Reason: consuming a permit in the worker store and changing the ERP in another store leaves a crash gap. Copying a stop epoch or mandate into the ERP without a synchronization protocol also leaves a revocation gap. The proposed co-location removes these local gaps without claiming cross-organization atomicity.
+Conflicting, invalid or unavailable proof produces containment. A hold cannot retract an already dispatched original request. A lost local repair response triggers receipt lookup rather than a replacement purchase.
 
-Supplier and warehouse retain separate stores and service credentials. Supplier signer derives claims from its authoritative operation store; no endpoint signs an arbitrary model-supplied claim. The agent cannot access the signer, issuer, fixture controller, databases, or internal service credentials directly.
+Historical acceptance and current fulfillment are stored separately. Evidence that a supplier accepted an order at an earlier time does not establish that the order is still active.
 
-## D03: Define the local linearization boundary
+## Buyer commit boundary
 
-For a repair transaction, take locks in one documented order: tenant controls, mandate, lease/run, order, permit, effect ledger. Check the durable current authority while holding these locks. Validate exact tenant/principal/resource/operation/action, objective and phase, policy revision, deadline, epoch, live lease/fencing token, retry hold, evidence binding, expected buyer version and unused permit.
+SQLite `BEGIN IMMEDIATE` serializes admission and mutation. The repair checks current mandate, phase, policy revision, expiry, stop epoch, lease owner/fence, order version, retry hold, receipt binding and an unused permit. Permit consumption, acknowledgment repair, effect receipt and event are written in the same transaction. The business-effect key prevents two permits from recording the same repair.
 
-Apply the internal acknowledgment fact, consume the permit, write the receipt and effect key, and append the outbox entry in the same transaction. A uniqueness constraint on the business effect key prevents two different permits from producing the same repair. One transaction rollback must roll back all four effects. Do not hold database locks during network calls, browser work or model inference.
+Stop changes the authoritative buyer epoch through the same admission boundary. An earlier committed repair remains recorded; later repair admission sees the changed epoch. Browser, model and network operations occur outside the write transaction.
 
-Stop takes the same controls lock and atomically changes stopped state and epoch. A repair linearized before stop can complete; one admitted after stop must fail. Repeated stop requests must be idempotent. No stop claim extends to already dispatched remote work.
+The executor has an eight-call investigation budget, two transient read retries, a 120-second run/mandate deadline, a 45-second lease and a permit lifetime of at most 30 seconds. Late worker output cannot renew authority. A successor obtains a new fence and reconciles any existing receipt.
 
-Expiry uses trusted database time at admission. Bound transaction duration and document admission-time expiry semantics. A token that expires after the admission check does not retroactively undo a committed transaction. Test clock/deadline boundaries explicitly.
+## Task-aware execution
 
-## D04: Make retries outcome-aware
+Protected startup requires an explicit AgntID profile. Trusted code compiles the assigned task and exact incident into the runtime contract. It opens a fresh task, discovers mapped tools, checks task preparation and shortlist, invokes through the runtime and closes the task. A refusal or transport failure produces no direct repair fallback. The trusted orchestrator can still hold retries and contain uncertainty.
 
-The retry scheduler and hold installer must synchronize on the same operation record in the buyer store. If a send was already dispatched, a later hold cannot retract it. Record this uncertainty.
+The optional model selects a bounded action, not the internal investigation steps. Its typed objective is either recovery or read-only audit. Local admission refuses a write under read-only authority; a successful checkpoint plus trusted readback completes the audit. The controlled intent-pair experiment forces the unchanged invocation through AgntID, separately from that product filter.
 
-An absent supplier record is not proof of noncommitment. A delayed original request can still commit later. Reissue is P1 and requires durable deduplication for the same operation or a provider guarantee that excludes late commitment. The P0 agent never creates a replacement order.
+The original per-tool integration encountered output projection that omitted required typed fields. The revised `recover_incident` workflow keeps permits, signatures and version checks inside trusted code. [Actual observations](LIVE_RUNTIME_REPORT.md).
 
-After a lost local repair response, query the effect receipt. An already-consumed permit may return its existing receipt through a separate read-only path, but cannot authorize another mutation. A closed mandate must not block authorized read-only receipt recovery.
+## Event and report flow
 
-## D05: Fence stale workers at the buyer
+The buyer allocates event sequence and commits its event under the same write transaction. Console snapshots and replay use the persisted sequence; reconnect resumes after the recorded cursor. Streams enforce operator authorization, bounded reads and explicit reset when history is unavailable.
 
-Atomic lease claims issue monotonically increasing fencing tokens. The guard checks both token ownership and unexpired lease using current buyer state. A stale worker must fail even before a successor starts. An EXECUTING checkpoint is reconciled against the effect ledger after takeover; it is never treated as permission to repeat.
+The workbench keeps request, runtime decision, local guard outcome, effect receipt and verification distinct. If containment follows an unsuccessful worker, its report preserves the worker's original state and records the buyer's confirmed final state separately.
 
-Browser and model timeouts consume budgets but cannot renew authority. Late results from an old epoch or lease cannot issue or consume a new permit. The same applies to queued gateway approvals and vendor policy sync delays.
+The public demo is an isolated browser-memory replay of captured synthetic runs. The downloaded local/protected runtime performs actual service, MCP and browser operations. [Walkthrough](DEMO.md), [security boundaries](SECURITY_AUDIT.md).
 
-## D06: Treat evidence as typed claims
+## Code map
 
-Bind receipt signature, issuer/audience, exact operation, order, tenant, intended SKU/quantity/currency, authoritative event time, claim type, version, expiry and provenance. Use an audited signature library and pin one algorithm per issuer. Unknown issuer, algorithm, field or claim class fails closed. Canonical bytes and parsing rules need explicit tests.
-
-Raw browser text is untrusted evidence, not authority. Browser extraction produces a candidate normalized claim, which a trusted verifier compares with the authoritative receipt. Warehouse reservations derived from the supplier event are correlated corroboration, not a second independent proof. Conflicting authoritative evidence quarantines the incident.
-
-Initially use opaque server-side permits. Only introduce signed portable permits if a concrete service boundary requires them. A permit reference is not a bearer bypass: authenticated executor and current server-side checks remain mandatory.
-
-## D07: Keep gateway and local enforcement distinct
-
-Default protected startup rejects missing/incompatible runtime configuration. Local research uses an explicit separate startup profile and label. No runtime switch from protected to local/off is exposed to the agent or console. Policy inputs derived by trusted code cannot be replaced by optional model arguments. Allowed arguments must be the arguments actually executed, with strict typed canonical comparison where a callback is used.
-
-Live integration status requires an observed authenticated call, authentic vendor decision evidence if available, and downstream state verification. Transport errors, challenges and missing audit remain separate outcomes. No local code may emit a vendor decision ID supplied by the model.
-
-## D08: Make SSE resume consistent with commit order
-
-Use persisted per-run event sequence allocated under a run-row lock within the same event transaction. A bare database sequence is insufficient: sequence allocation order can differ from commit order, allowing a high cursor to skip a late commit with a lower ID.
-
-Read snapshot and high-water cursor from one consistent database snapshot; then replay strictly after that cursor. Treat notifications as wakeups only; the ledger is the source of truth. Outbox imports retain original source sequence but receive a local durable delivery sequence. Idempotent import keys prevent duplicates.
-
-SSE uses same-origin authenticated access or fetch streaming with authorization headers. Never include bearer credentials or permits in URLs/events. Revalidate access periodically and on revocation, page by bounded batches, cap event bytes, heartbeat while idle, and disconnect slow readers with a resumable cursor. Missing retained history produces an explicit reset/snapshot response, not silent loss.
-
-## D09: Minimize machinery and laptop load
-
-Keep the proposed Python/FastAPI/official MCP SDK, PostgreSQL, and a lightweight console unless the actual runtime requires another stack. A simple React/Vite console is a viable reduction from Next.js because server rendering adds little to a local operations workbench. Choose after runtime access and eligibility, not by generating two implementations.
-
-No Kafka, Redis, vector database, Kubernetes cluster, or cloud deployment unless access makes it necessary. Do not start Docker/WSL for this project under the laptop's current ZKAuth-only Docker rule. Request a specific exception only if essential; otherwise assess a project-local PostgreSQL process after distribution/license review. SQLite can support local experiments but cannot certify PostgreSQL concurrency behavior.
-
-Use an isolated headless browser restricted to the owned portal at the process/network boundary as well as request routing. Block downloads, popups, service workers and redirects outside the allowlist. Request routing alone is not proof of network isolation.
-
-The UI uses a neutral base and green accent; unknown states use neutral styling plus explicit text. Source labels must carry meaning without relying on color. No gold/amber, purple/violet, or emoji icons, consistent with the laptop UI rule.
-
-## Assumption register
-
-| Assumption challenged | Revised position | Proof still required |
-|---|---|---|
-| Three evidence sources provide independence | Trace shared provenance; source count is not independence | Correlated and conflicting evidence tests |
-| Signed receipt proves business truth | Authenticates an issuer; a faulty issuer can still be wrong | Issuer trust model and negative fixtures |
-| Short permit TTL solves races | Current locked state and fencing solve local admission | Concurrent replay and stop histories |
-| SSE ID implies safe replay | Commit-consistent ordering and snapshot cursor are required | Inverted commit-order test |
-| Worker cancellation stops effects | Cancellation is best effort outside buyer boundary | In-flight outcome reconciliation |
-| Runtime allow means action succeeded | Gateway, guard and effect are separate observations | Correlated real traces |
-| More LLM reasoning improves recovery | Only retain measured benefit over strong deterministic resolver | Held-out layout comparison |
-| Latest MCP SDK will interoperate | Vendor-supported revision determines the pin | Real handshake and tool tests |
-
-These are proposed fixes and test obligations, not discovered exploitable product vulnerabilities.
+| File | Responsibility |
+| --- | --- |
+| `aftermath/worker.py` | Bounded recovery and protected outer workflow |
+| `aftermath/agntid_runtime.py` | Native MCP task contract and runtime observations |
+| `aftermath/model_planner.py` | Connected-client/BYOK proposal adapters and bounded model loop |
+| `aftermath/gateway.py` | Scoped MCP ingress and business-tool dispatch |
+| `aftermath/buyer.py`, `aftermath/store.py` | Authority, evidence, atomic admission and event ledger |
+| `aftermath/console.py` | Operator API, saved reports and authenticated SSE |

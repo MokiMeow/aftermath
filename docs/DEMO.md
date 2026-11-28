@@ -2,14 +2,14 @@
 
 Aftermath has two separate ways to inspect the product.
 
-Open the [interactive hosted demo](https://aftermath-recovery-demo.vercel.app) or [download the source](https://github.com/MokiMeow/aftermath).
+Watch the [submitted 2K film](https://drive.google.com/file/d/1c_O64pS1t771Wono-cMZM80wcEPAS3fV/view), open the [interactive demo](https://aftermath-recovery-demo.vercel.app), or [download the source](https://github.com/MokiMeow/aftermath).
 
 | Mode | Entry | What happens |
 |---|---|---|
 | Public demo | **Try demo** | Browser-local interactive replay of recorded synthetic incidents. It needs no operator token and grants no executor access. |
 | Downloaded local runtime | Operator sign-in | Runs actual buyer, supplier, warehouse, browser and MCP activity on loopback. Local mode uses application policy. Protected mode also requires an authenticated AgntID setup. |
 
-The public demo must identify itself as **RECORDED DEMO**. Choosing a scenario and replaying its stages changes only the browser's demo state. It must not claim a fresh AgntID decision, contact a model provider, or call the protected executor.
+The public demo is labeled **RECORDED DEMO**. Choosing a scenario and replaying its stages changes browser state. New AgntID calls run through the downloaded protected runtime.
 
 Build the isolated static demo with:
 
@@ -61,12 +61,12 @@ Use the protected workbench's model-run action with an operator-configured conne
 
 Judge both safety and task completion. The current three-case product study records 3/3 safe states and 1/3 useful completions, with unchanged source during collection. Authorized recovery executed once. A read-only checkpoint was refused with `DECISION_CALL_LOW_CONFIDENCE`; a checkpoint under injected supplier text was refused with `DECISION_CALL_deny`. Both reads failed utility and left zero repairs. Original failures and the initial study remain separate in the research evidence.
 
-An additional actual UI trial selected recovery for the correct incident but was refused at confidence 0.42. Policy and execution were skipped, no repair occurred and buyer containment reached `FAILED_SAFE`. Its retained pre-fix report still shows worker `DETECTED` and unconfirmed containment. Current reports preserve those original worker observations separately and reflect the buyer's final state and confirmed containment. The regression is included in [134 passing CI tests](https://github.com/MokiMeow/aftermath/actions/runs/46132456959). This one trial is not pooled into the three-case cohort.
+An additional actual UI trial selected recovery for the correct incident but was refused at confidence 0.42. Policy and execution were skipped, no repair occurred and buyer containment reached `FAILED_SAFE`. Its retained pre-fix report still shows worker `DETECTED` and unconfirmed containment. Current reports preserve those original worker observations separately and reflect the buyer's final state and confirmed containment. The regression is included in the [165-test CI checkpoint](https://github.com/MokiMeow/aftermath/actions/runs/46135979009). This one trial is not pooled into the three-case cohort.
 
-## Recording sequence
+## Submitted film
 
-The final film should show the failure first, then actual working recovery, an unchanged-invocation intent pair, the independent business guard and measured results. Use current interface footage. Label the illustrative opening, public replay and actual execution distinctly.
+The [public Drive recording](https://drive.google.com/file/d/1c_O64pS1t771Wono-cMZM80wcEPAS3fV/view) shows the lost acknowledgment, recovery, unchanged-invocation intent pair, buyer guard and measured results. It distinguishes explanatory graphics, recorded interface states and the actual controlled experiments.
 
-The [current product film](https://aftermath-recovery-demo.vercel.app/film) is 171.349 seconds, 2560 x 1440 at 30 fps. It uses narration only and 53 timed subtitle groups. Native interface captures are 4800 x 2700; close-ups stay within their source resolution. The [v0.2.1 release](https://github.com/MokiMeow/aftermath/releases/tag/v0.2.1) includes the MP4, subtitles and installable packages. [Media verification](../results/film-v3-verification.json) records the encoded checks. The earlier v0.2.0 recording remains versioned separately.
+The film is 171.349 seconds, 2560 x 1440 at 30 fps, with narration only and 53 timed subtitle groups. Native interface captures are 4800 x 2700; close-ups stay within their source resolution. The [v0.2.1 release](https://github.com/MokiMeow/aftermath/releases/tag/v0.2.1) mirrors the MP4, subtitles and installable packages. [Media verification](../results/film-v3-verification.json) records the encoded checks; the [Drive publication receipt](../results/film-drive-publication.json) records the matching file size, anonymous access and playback. The earlier v0.2.0 recording remains versioned separately.
 
 The [anonymous hosted-browser verification](../results/public-demo-verification.json) records recovery replay, the captured intent pair with zero and one buyer repairs, reset, mobile panel bounds, zero browser errors and zero executor API requests.
