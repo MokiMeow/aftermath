@@ -3,3 +3,4 @@
 *.ttf binary
 docs/MASTER_HANDOFF.md -text
 aftermath/static/fonts/OFL.txt -text
+aftermath/static/research.css -text

@@ -326,7 +326,7 @@ async function checkIntegrations() {
   modelCard.querySelector('.integration-detail').textContent = runs.length ? `${runs.length} model run reports in the latest saved records. Internal recovery steps remain deterministic.` : 'Use Run model-assisted recovery to collect an actual model-selected run. Availability is established by execution.';
 }
 for (const button of document.querySelectorAll('[data-view]')) button.addEventListener('click',()=>{
-  if (button.dataset.view === 'lab') { $('results').hidden=false; refreshReports().catch(error=>toast(error.message)); showStudies().catch(error=>toast(error.message)); }
+  if (button.dataset.view === 'lab') { $('results').hidden=false; refreshReports().catch(error=>toast(error.message)); showEvidenceExplorer().catch(error=>toast(error.message)); }
   if (button.dataset.view === 'integrations') checkIntegrations().catch(error=>toast(error.message));
 });
 async function showStudies() {

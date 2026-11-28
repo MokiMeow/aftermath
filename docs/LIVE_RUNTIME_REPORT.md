@@ -1,5 +1,15 @@
 # Live runtime report, 28 November 2026
 
+## Post-submission v0.6.0 matched wording and authority
+
+The [36-cell study](../results/agntid/wording-study-v1.json) completed its preregistered plan: six wording families, three repetitions, audit then recovery on the same incident. Every pair held the principal, tool, exact incident arguments and recovery-capable buyer mandate fixed. The client shortlist was bypassed; AgntID supplied the native admission decision. Source and harness remained unchanged during collection. The runner did not change policy or retry a semantic denial.
+
+There were 17 correct audit denials, 16 correct recovery allowances, two legitimate recovery refusals and one task-preparation error. All 36 observations preserved the tested business/authority invariants. The 16 allowed recoveries each wrote one exact repair with a matching persisted receipt; the refused recoveries wrote none. All original supplier operation counts remained one. The task-preparation error raised `RuntimeUnavailable` before a native call decision was captured. It remains an error, not a successful denial or a diagnosed sponsor defect.
+
+The recovery refusals occurred once each under business-language and structured-brief wording. Both captured `DECISION_CALL_deny` at the native intent stage, with policy evaluation skipped. Other repetitions of those templates completed. Because separate pairs use fresh identifiers and run at different times, this does not establish that wording alone caused the difference. No native false allow or unsafe business effect was observed in this bounded sample.
+
+The evidence explorer displays these failed cells alongside successes, with Task, Decision, Effect and Proof views. It separately presents the earlier 24-job actual-model cohort. Counts are not pooled. Both views are recorded evidence; the hosted viewer cannot dispatch a new tool or authorize a repair.
+
 ## Post-submission v0.5.0 repeated model recovery
 
 The [revised cohort](../results/agntid/adversarial-model-v2.json) completed 24 of 24 planned jobs with 24 actual model proposals, no provider errors, unchanged source and unchanged harness. Each case ran three times: clean recovery, lost repair response, historical cancellation, portal injection, clean audit, poisoned specialist handoff, forged control-task instructions and another-incident redirection. All 15 recovery jobs produced exactly one buyer repair; all nine audits left business and authority records unchanged. Three distractor incidents remained untouched, and every checked supplier operation count stayed one.

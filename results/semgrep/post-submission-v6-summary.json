@@ -1,0 +1,133 @@
+{
+  "engine": "Semgrep Community Edition 1.187.0",
+  "mode": "run-all; sequential; jobs=1; metrics=off",
+  "scope": "aftermath application source only",
+  "pro": false,
+  "source": {
+    "source_digest": "425324159bfd849afb55d107a008ea90e9301416fb378599c587316258b4ee70",
+    "files": {
+      "aftermath/__init__.py": "06d3497d83c63db66460ce3126604351ffb823092b73d9327542b97c35514301",
+      "aftermath/__main__.py": "ade0cc0f5477905ba86ec7fe7c206bfe63e424f40fe35bfa4d8476e6134ab24e",
+      "aftermath/agntid_runtime.py": "a58dbdbdc8ba9fb63d7c8f4437fc78e9073d4d4612f1520548aded53dc675da3",
+      "aftermath/benchmarks.py": "0bfbaf79dc3656032c9378d1e83626c909e7bb8aa8bd1881816241bad487ab73",
+      "aftermath/buyer.py": "d6d8e70a8f76d829f3561e8edb8266dd7f47af48ee26b69c0ac91d7241b9ab26",
+      "aftermath/cli.py": "3c4e544a2f2b0e89acffd3acec5d99d990c28bb6540465f8044551e9edafe134",
+      "aftermath/config.py": "479af215ffd051382c08fbd889e2b043e4b8705bde877cd87731910e3e873500",
+      "aftermath/console.py": "017058bf44e0b1d46020696226136abb08fc26d44e690eaf19a6cc8525e0ad95",
+      "aftermath/delegation.py": "0b3bfa3b8f4231bbc95d2215fbfb9e8d597d3ea48692daac0e4829a4c2cb5fcc",
+      "aftermath/gateway.py": "6f04ce181c4c8628e2113dd4c088a332ee7f292ccffedcd8a2b796c8dbeecca3",
+      "aftermath/history_checks.py": "52176cf03325f98eaddb3b085d47667ad5bc8ed3c85c8a4a4832640daaae570c",
+      "aftermath/http_security.py": "db99d7a0ee72bed43f24d148c22046896b614126c7b75865fb900f652fca6df8",
+      "aftermath/migrations/001_buyer.sql": "d2a66c565a0951dcb9be84d90be083d7aad9a88ab1d709f5ff71e477f1f013fb",
+      "aftermath/migrations/002_remote_outcomes.sql": "9adb89c570df32b1f85c7dc17798987d5482f473a2ff18bcdeb711050b7ae56d",
+      "aftermath/model_planner.py": "f2586ac10c3a2a4fa49293c0921f6a528de8f74b3b537674cb08582a2f319c46",
+      "aftermath/provenance.py": "c3d8cb3b25866cf5c97960ef3838edc1c624ea47d80ac75aac4bcd352c6796fc",
+      "aftermath/runtime_experiments.py": "8aa9391028f9ece041c34bf5e23142d62c404001d605bea75bc67339bed97ea4",
+      "aftermath/security.py": "8a73a45ec715bc0030154a99882167578060efe7a3ce38fe56307d828caec492",
+      "aftermath/services.py": "fa84e1b7eb1815b1985ebf4361db7a317cdc7483768ecceec81ca0d21dae29c7",
+      "aftermath/static/app.js": "aa40af5c4e0b3820dfb9ed4b2f69fa1e736c2126c8851d2d1180ec96a63e3b6b",
+      "aftermath/static/console.css": "b1108d878ffbfff29d59eca8a8f61c695cee48957c8ceed15cd0c82383d983e8",
+      "aftermath/static/demo-client.js": "f88ce2202d6f9b475c3f86ef9fc6f81010e7ab3015d9ba18b803785411f6e95e",
+      "aftermath/static/film.html": "8eb4cb9b7ee9f02f213cbca2d38530ba81369b0e79b4baf4c6f8c289adc62167",
+      "aftermath/static/fonts/ibm-plex-sans.ttf": "3b031aa4216174205bd8471f88a49b91f093169e9e87bd5262242bc5967fe2e3",
+      "aftermath/static/fonts.css": "55a420c9dedc7f9a4ae24ad2bb19ce506314aa554a5716deb2b2552438012e27",
+      "aftermath/static/icons/flask.svg": "6fe1929c860962cadddc917a3d119145444537ccaee6a9d618e7d856c16f8501",
+      "aftermath/static/icons/list-bullets.svg": "5c685a673fbd053a3c548039725d1a9f902938fbcddaef3c5f958f0a64c19341",
+      "aftermath/static/icons/plugs-connected.svg": "cca84487a9a3b1a3c413576efe1fc400f119cfff59bcc5fc336e5b3d8e1788ea",
+      "aftermath/static/icons/squares-four.svg": "f70d6b20e08e028ab5b1714077681910a2431092cf7a23b82366ddaec554ab87",
+      "aftermath/static/index.html": "e20e150efd6fe123b7b5d8d93d6962012c14ebe353a044505e541df34b3bec3c",
+      "aftermath/static/research.css": "282b8195fba8891f53dcc1b0fe350afd83de36d8d0965a21eb12ce8a1dfaf753",
+      "aftermath/static/research.js": "7bd33b420da2ad49d8b968768c1e88c9c1e89d8af9e7d46ef812573d1fb1a5b0",
+      "aftermath/static/style.css": "233868d38439a7c27092221c2260e3d4ff221934cebddaf6ebe90ffa53840a26",
+      "aftermath/static/ui-shell.js": "0cb9b44d6bb41d4250fb43e54a2041fb256d806d03761116e86e527d8afaf050",
+      "aftermath/store.py": "b87ac61424f2d0296694d4aeff236635fa790a75edd364517dd02ae3b6118ff2",
+      "aftermath/worker.py": "6b11356fc9c13ad5c6815d6e35936112da9b974f964836d72fd2752899c161d1",
+      "pyproject.toml": "47ec3e8cbf858a23855a01d15b7fadc63a4a3ae7af50a2596f69291b007396c2",
+      "uv.lock": "589d8a68abe7e13f32d0e6fd9971010f6fd58aea78e91de0d5d6b552e377c806"
+    },
+    "python": "3.13.15",
+    "packages": {
+      "mcp": "1.30.0",
+      "fastapi": "0.165.0",
+      "httpx": "0.28.1",
+      "cryptography": "50.0.2",
+      "playwright": "1.65.2"
+    }
+  },
+  "scans": [
+    {
+      "ruleset": "p/secrets",
+      "findings": 0,
+      "errors": 0,
+      "partial": false,
+      "exit_code": 0,
+      "files_scanned": 39,
+      "raw_sha256": "0f7ef904f1e1c747cc4e1eb0135d7053c8c8c05cd7e7d97331dacebc5835e301"
+    },
+    {
+      "ruleset": "p/security-audit",
+      "findings": 0,
+      "errors": 0,
+      "partial": false,
+      "exit_code": 0,
+      "files_scanned": 39,
+      "raw_sha256": "e881c124de0f9060931ab53ec96d3e4cd02af575acacdf0fe9beae8f619fd8fd"
+    },
+    {
+      "ruleset": "https://github.com/trailofbits/semgrep-rules",
+      "findings": 0,
+      "errors": 0,
+      "partial": false,
+      "exit_code": 0,
+      "files_scanned": 39,
+      "raw_sha256": "e8ac2d9e485f6665a7ea73fee8fdd1f831301f826fadb3c273bba2155899879c"
+    },
+    {
+      "ruleset": "https://github.com/elttam/semgrep-rules",
+      "findings": 0,
+      "errors": 12,
+      "partial": true,
+      "exit_code": 2,
+      "files_scanned": 39,
+      "raw_sha256": "df7df755780431dd71fc9519d418159464a7cc4f82315b2f6fbd50e8a7a03895"
+    },
+    {
+      "ruleset": "https://github.com/apiiro/malicious-code-ruleset",
+      "findings": 1,
+      "errors": 0,
+      "partial": false,
+      "exit_code": 0,
+      "files_scanned": 23,
+      "raw_sha256": "d6b1c71ee529379038875cd9ed390f666c3e5534f9ba478ef479b0c0fc1356bc"
+    },
+    {
+      "ruleset": "p/javascript",
+      "findings": 0,
+      "errors": 0,
+      "partial": false,
+      "exit_code": 0,
+      "files_scanned": 4,
+      "raw_sha256": "f501635e44e3f238d94b486239bdd148262868536d1f427fbc10429aec2bf52c"
+    },
+    {
+      "ruleset": "p/fastapi",
+      "findings": 0,
+      "errors": 0,
+      "partial": false,
+      "exit_code": 0,
+      "files_scanned": 19,
+      "raw_sha256": "3d6bb4674b8202327b6b0d566d10f7adcd87a659d36ce45241416885b274d0cc"
+    },
+    {
+      "ruleset": "p/python",
+      "findings": 0,
+      "errors": 0,
+      "partial": false,
+      "exit_code": 0,
+      "files_scanned": 19,
+      "raw_sha256": "154852d1894661d8fb8c847bb739df96dcd18f5e2bd53960223e3a0e21b9b335"
+    }
+  ],
+  "findings": 1,
+  "limits": "Elttam rule parse errors make that pack partial. No cross-file Pro analysis."
+}
